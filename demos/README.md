@@ -2,6 +2,7 @@
 
 Entwürfe für die Betriebe aus `../leads/rodgau-gastronomie.csv`.
 
+- **Alle Demos in einer Datei:** `alle-demos.html` – funktioniert ohne Internet und ohne weitere Dateien, z. B. in der Claude-App. Links Liste, oben Umschalter Handy/Desktop, Pfeiltasten blättern.
 - **Übersicht:** `index.html` öffnen
 - **Einzelne Demo:** `sites/<name>/index.html`
 - **Neu bauen:** `python3 demos/build.py` (nur Python, keine weiteren Pakete)

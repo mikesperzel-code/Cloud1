@@ -4,6 +4,7 @@
 Aufruf:  python3 demos/build.py
 Ergebnis: demos/sites/<slug>/index.html und demos/index.html (Übersicht)
 """
+import base64
 import html
 import json
 import re
@@ -380,8 +381,8 @@ def page(b):
 
     ctas = [f'<a class="btn primary" href="tel:{tel(phone)}">{icon("phone")}{esc(cta_label)}</a>']
     if order:
-        ctas.append(f'<a class="btn ghost" href="{esc(order)}" rel="noopener">{icon("bag")}Online bestellen</a>')
-    ctas.append(f'<a class="btn ghost" href="{esc(route)}" rel="noopener">{icon("route")}Route planen</a>')
+        ctas.append(f'<a class="btn ghost" href="{esc(order)}" target="_blank" rel="noopener">{icon("bag")}Online bestellen</a>')
+    ctas.append(f'<a class="btn ghost" href="{esc(route)}" target="_blank" rel="noopener">{icon("route")}Route planen</a>')
 
     chips = [f'<span>{icon("pin")}{esc(first)}</span>', f'<span>{icon("phone")}{esc(phone)}</span>']
     if len(b["locations"]) > 1:
@@ -391,7 +392,7 @@ def page(b):
              for loc in b["locations"]]
     facts.append(f'<li>{icon("phone")}<span><a href="tel:{tel(phone)}">{esc(phone)}</a></span></li>')
     if insta:
-        facts.append(f'<li>{icon("insta")}<span><a href="https://www.instagram.com/{esc(insta)}/" rel="noopener">@{esc(insta)}</a></span></li>')
+        facts.append(f'<li>{icon("insta")}<span><a href="https://www.instagram.com/{esc(insta)}/" target="_blank" rel="noopener">@{esc(insta)}</a></span></li>')
 
     highlights = "".join(
         f'<div class="card"><div class="badge">{icon(ic)}</div><h3>{esc(h)}</h3><p>{esc(p)}</p></div>'
@@ -405,10 +406,10 @@ def page(b):
     for loc in b["locations"]:
         label = loc.get("label", "Adresse")
         contact.append(f'<div>{icon("pin")}<div><small>{esc(label)}</small>{esc(loc["addr"])}<br>'
-                       f'<a href="{esc(maps(name, loc["addr"]))}" rel="noopener">Auf der Karte öffnen →</a></div></div>')
+                       f'<a href="{esc(maps(name, loc["addr"]))}" target="_blank" rel="noopener">Auf der Karte öffnen →</a></div></div>')
     contact.append(f'<div>{icon("phone")}<div><small>Telefon</small><a href="tel:{tel(phone)}">{esc(phone)}</a></div></div>')
     if insta:
-        contact.append(f'<div>{icon("insta")}<div><small>Instagram</small><a href="https://www.instagram.com/{esc(insta)}/" rel="noopener">@{esc(insta)}</a></div></div>')
+        contact.append(f'<div>{icon("insta")}<div><small>Instagram</small><a href="https://www.instagram.com/{esc(insta)}/" target="_blank" rel="noopener">@{esc(insta)}</a></div></div>')
 
     about = "".join(f"<p>{esc(p)}</p>" for p in b["about"])
     brand_icon = {"eis": "ice", "doener": "flame", "grill": "flame", "turkish": "flame", "kneipe": "mug", "gaststaette": "mug"}.get(b["theme"], "star")
@@ -466,7 +467,7 @@ def page(b):
   <div class="box"><h3>Öffnungszeiten</h3>{hours_block(b)}</div>
   <div class="box" id="kontakt"><h3>Kontakt & Anfahrt</h3>
     <div class="contact-list">{''.join(contact)}</div>
-    <div class="cta"><a class="btn primary" href="tel:{tel(phone)}">{icon("phone")}{esc(cta_label)}</a><a class="btn soft" href="{esc(route)}" rel="noopener">{icon("route")}Route planen</a></div>
+    <div class="cta"><a class="btn primary" href="tel:{tel(phone)}">{icon("phone")}{esc(cta_label)}</a><a class="btn soft" href="{esc(route)}" target="_blank" rel="noopener">{icon("route")}Route planen</a></div>
   </div>
 </div></section>
 </main>
@@ -474,7 +475,7 @@ def page(b):
   <span>© <span data-year>2026</span> {esc(name)} · {esc(first)}</span>
   <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a></span>
 </div></footer>
-<div class="mbar"><a class="btn primary" href="tel:{tel(phone)}">{icon("phone")}Anrufen</a><a class="btn soft" href="{esc(route)}" rel="noopener">{icon("route")}Route</a></div>
+<div class="mbar"><a class="btn primary" href="tel:{tel(phone)}">{icon("phone")}Anrufen</a><a class="btn soft" href="{esc(route)}" target="_blank" rel="noopener">{icon("route")}Route</a></div>
 <script>
 (function(){{var d=(new Date().getDay()+6)%7,r=document.querySelector('tr[data-day="'+d+'"]');if(r)r.classList.add('today');
 var y=document.querySelector('[data-year]');if(y)y.textContent=new Date().getFullYear();}})();
@@ -526,6 +527,143 @@ h2 span{{font-size:13px;color:var(--muted);border:1px solid var(--line);border-r
 """
 
 
+FONT_LINK = '<link rel="stylesheet" href="../../assets/fonts.css">'
+
+
+def embedded_fonts():
+    css = (ROOT / "assets" / "fonts.css").read_text(encoding="utf-8")
+    def inline(m):
+        data = base64.b64encode((ROOT / "assets" / m.group(1)).read_bytes()).decode()
+        return f"url(data:font/woff2;base64,{data})"
+    return re.sub(r"url\((fonts/[\w.-]+\.woff2)\)", inline, css)
+
+
+def gallery(items):
+    """Eine einzige, in sich geschlossene Datei mit allen Demos (für die Vorschau in der Claude-App)."""
+    fonts = embedded_fonts()
+    demos = []
+    for b in items:
+        t = THEMES[b["theme"]]
+        demos.append(dict(slug=b["slug"], name=b["name"], prio=b["prio"], category=b["category"],
+                          district=b.get("district", ""), accent=t["accent"],
+                          html=page(b).replace(FONT_LINK, "<!--FONTS-->")))
+    data = json.dumps(dict(fonts=fonts, demos=demos), ensure_ascii=False).replace("</", "<\\/")
+    return """<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Demo-Websites Rodgau</title>
+<style id="fonts"></style>
+<style>
+:root{--bg:#F4F2EE;--panel:#FFFFFF;--ink:#1D1B18;--muted:#6B665E;--line:#E2DDD4;--sel:#1D1B18;--on-sel:#FFFFFF;--stage:#E8E4DC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151412;--panel:#1E1C19;--ink:#F1EEE8;--muted:#A39C91;--line:#34302B;--sel:#F1EEE8;--on-sel:#151412;--stage:#0E0D0C}}
+:root[data-theme="dark"]{--bg:#151412;--panel:#1E1C19;--ink:#F1EEE8;--muted:#A39C91;--line:#34302B;--sel:#F1EEE8;--on-sel:#151412;--stage:#0E0D0C}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:100%}
+aside{border-right:1px solid var(--line);background:var(--panel);overflow:auto;padding:18px 12px 24px}
+aside h1{font:700 19px/1.2 'Fraunces',Georgia,serif;margin:0 6px 4px}
+aside p{margin:0 6px 14px;color:var(--muted);font-size:13px}
+aside h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 6px 6px}
+aside button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:8px 10px;border-radius:10px;cursor:pointer}
+aside button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+aside button[aria-current="true"]{background:var(--sel);color:var(--on-sel)}
+aside button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+aside .dot{width:10px;height:10px;border-radius:50%;flex:none}
+aside .n{font-weight:600;display:block}
+aside small{display:block;opacity:.7;font-size:12px}
+main{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.bar .title{font-weight:700;font-size:15px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar select{display:none;font:inherit;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button,.nav button{all:unset;cursor:pointer;padding:7px 12px;font-weight:600;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--on-sel)}
+.nav{display:inline-flex;gap:4px}
+.nav button{border:1px solid var(--line);border-radius:10px;padding:7px 11px}
+.seg button:focus-visible,.nav button:focus-visible{outline:2px solid var(--ink)}
+.stage{background:var(--stage);overflow:auto;position:relative}
+.frame{margin:18px auto;background:#fff;box-shadow:0 12px 40px -12px rgba(0,0,0,.35);transform-origin:top left}
+.frame.phone{width:390px;height:780px;border-radius:28px;overflow:hidden;border:8px solid #111}
+.frame iframe{border:0;display:block;width:100%;height:100%;background:#fff}
+@media (max-width:820px){
+  body{grid-template-columns:minmax(0,1fr)}
+  aside{display:none}
+  .bar select{display:block;flex:1 1 220px}
+  .bar .title{display:none}
+}
+</style></head>
+<body>
+<aside aria-label="Alle Demos"><h1>Demo-Websites Rodgau</h1><p>Entwürfe – nur zur Ansicht, nicht veröffentlicht.</p><div id="list"></div></aside>
+<main>
+  <div class="bar">
+    <select id="pick" aria-label="Demo auswählen"></select>
+    <span class="title" id="title"></span>
+    <span class="seg" role="group" aria-label="Ansicht"><button type="button" data-mode="phone">Handy</button><button type="button" data-mode="desktop">Desktop</button></span>
+    <span class="nav"><button type="button" id="prev" aria-label="Vorherige Demo">←</button><button type="button" id="next" aria-label="Nächste Demo">→</button></span>
+  </div>
+  <div class="stage" id="stage"><div class="frame" id="frame"><iframe id="view" title="Demo-Vorschau"></iframe></div></div>
+</main>
+<noscript><p style="padding:20px">Bitte JavaScript aktivieren, um die Demos anzuzeigen.</p></noscript>
+<script id="data" type="application/json">""" + data + """</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  document.getElementById('fonts').textContent = D.fonts;
+  var demos = D.demos, cur = 0, mode = null;
+  var GROUPS = {A:'A – Top-Kandidaten', B:'B – Gute Kandidaten', C:'C – Weitere'};
+  var list = document.getElementById('list'), pick = document.getElementById('pick');
+  ['A','B','C'].forEach(function(g){
+    var h = document.createElement('h2'); h.textContent = GROUPS[g]; list.appendChild(h);
+    var og = document.createElement('optgroup'); og.label = GROUPS[g]; pick.appendChild(og);
+    demos.forEach(function(d, i){
+      if (d.prio !== g) return;
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
+      b.innerHTML = '<span class="dot"></span><span><span class="n"></span><small></small></span>';
+      b.querySelector('.dot').style.background = d.accent;
+      b.querySelector('.n').textContent = d.name;
+      b.querySelector('small').textContent = d.category + (d.district ? ' · ' + d.district : '');
+      b.addEventListener('click', function(){ show(i); });
+      list.appendChild(b);
+      var o = document.createElement('option'); o.value = i; o.textContent = d.name; og.appendChild(o);
+    });
+  });
+  pick.addEventListener('change', function(){ show(+pick.value); });
+  var stage = document.getElementById('stage'), frame = document.getElementById('frame'), view = document.getElementById('view');
+  function fit(){
+    if (mode === 'desktop') {
+      var W = 1280, avail = stage.clientWidth - 36, s = Math.min(1, avail / W);
+      frame.style.width = W + 'px'; frame.style.height = Math.round((stage.clientHeight - 36) / s) + 'px';
+      frame.style.transform = 'scale(' + s + ')'; frame.style.marginLeft = Math.max(18, (stage.clientWidth - W * s) / 2) + 'px';
+      frame.style.marginBottom = (-(1 - s) * frame.offsetHeight + 18) + 'px';
+    } else {
+      frame.style.width = ''; frame.style.height = ''; frame.style.transform = ''; frame.style.marginLeft = ''; frame.style.marginBottom = '';
+    }
+  }
+  function setMode(m){
+    mode = m; frame.className = 'frame' + (m === 'phone' ? ' phone' : '');
+    document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === m); });
+    fit();
+  }
+  function show(i){
+    cur = (i + demos.length) % demos.length; var d = demos[cur];
+    view.srcdoc = d.html.replace('<!--FONTS-->', '<style>' + D.fonts + '</style>');
+    document.getElementById('title').textContent = d.name;
+    pick.value = cur;
+    list.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-current', +b.dataset.i === cur); });
+    var active = list.querySelector('button[aria-current="true"]'); if (active && active.scrollIntoView) active.scrollIntoView({block:'nearest'});
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); }); });
+  document.getElementById('prev').addEventListener('click', function(){ show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function(){ show(cur + 1); });
+  document.addEventListener('keydown', function(e){ if (e.target.tagName === 'SELECT') return; if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  window.addEventListener('resize', fit);
+  setMode(stage.clientWidth >= 1000 ? 'desktop' : 'phone');
+  show(demos.indexOf(demos.filter(function(d){ return d.prio === 'A'; })[0]));
+})();
+</script>
+</body></html>
+"""
+
+
 def main():
     items = json.loads((ROOT / "data" / "betriebe.json").read_text(encoding="utf-8"))
     for b in items:
@@ -533,6 +671,7 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page(b), encoding="utf-8")
     (ROOT / "index.html").write_text(overview(items), encoding="utf-8")
+    (ROOT / "alle-demos.html").write_text(gallery(items), encoding="utf-8")
     print(f"{len(items)} Demo-Websites erstellt in {ROOT / 'sites'}")
 
 
