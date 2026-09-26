@@ -1,6 +1,7 @@
 /* ==========================================================
    Restaurant Dalmatia – Stylesheet
-   Schriften werden lokal geladen (kein Google-Fonts-Server, DSGVO-freundlich).
+   Schriften werden lokal geladen (kein Google-Fonts-Server, DSGVO-freundlich)
+   und sind auf die Zeichen für Deutsch und Kroatisch reduziert.
    ========================================================== */
 
 @font-face {
@@ -9,7 +10,7 @@
   font-display: swap;
   font-weight: 100 900;
   src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: "Fraunces";
@@ -17,7 +18,7 @@
   font-display: swap;
   font-weight: 100 900;
   src: url("../fonts/fraunces-latin-ext-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-017F;
 }
 @font-face {
   font-family: "Fraunces";
@@ -25,7 +26,7 @@
   font-display: swap;
   font-weight: 100 900;
   src: url("../fonts/fraunces-latin-wght-italic.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: "Fraunces";
@@ -33,7 +34,7 @@
   font-display: swap;
   font-weight: 100 900;
   src: url("../fonts/fraunces-latin-ext-wght-italic.woff2") format("woff2-variations");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-017F;
 }
 @font-face {
   font-family: "Figtree";
@@ -41,7 +42,7 @@
   font-display: swap;
   font-weight: 300 900;
   src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
 }
 @font-face {
   font-family: "Figtree";
@@ -49,7 +50,7 @@
   font-display: swap;
   font-weight: 300 900;
   src: url("../fonts/figtree-latin-ext-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-017F;
 }
 
 :root {
@@ -459,6 +460,26 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 }
 .hero-card-note { margin: 0; font-size: .95rem; color: rgba(255, 255, 255, .78); }
 
+.hero-stars {
+  position: absolute;
+  inset: 0 0 38% 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  background-image: radial-gradient(1.6px 1.6px at 6% 14%, rgba(255,255,255,0.9), transparent), radial-gradient(1.2px 1.2px at 12% 38%, rgba(255,255,255,0.7), transparent), radial-gradient(1.4px 1.4px at 19% 9%, rgba(255,255,255,0.8), transparent), radial-gradient(1px 1px at 24% 27%, rgba(255,255,255,0.6), transparent), radial-gradient(1.6px 1.6px at 31% 16%, rgba(255,255,255,0.9), transparent), radial-gradient(1.1px 1.1px at 37% 44%, rgba(255,255,255,0.6), transparent), radial-gradient(1.2px 1.2px at 43% 8%, rgba(255,255,255,0.7), transparent), radial-gradient(1.5px 1.5px at 49% 31%, rgba(255,255,255,0.85), transparent), radial-gradient(1px 1px at 55% 19%, rgba(255,255,255,0.6), transparent), radial-gradient(1.4px 1.4px at 61% 6%, rgba(255,255,255,0.8), transparent), radial-gradient(1.2px 1.2px at 66% 36%, rgba(255,255,255,0.7), transparent), radial-gradient(1.6px 1.6px at 72% 14%, rgba(255,255,255,0.9), transparent), radial-gradient(1px 1px at 78% 28%, rgba(255,255,255,0.6), transparent), radial-gradient(1.3px 1.3px at 84% 9%, rgba(255,255,255,0.75), transparent), radial-gradient(1.2px 1.2px at 89% 40%, rgba(255,255,255,0.7), transparent), radial-gradient(1.5px 1.5px at 94% 20%, rgba(255,255,255,0.85), transparent), radial-gradient(1px 1px at 97% 6%, rgba(255,255,255,0.6), transparent), radial-gradient(1px 1px at 3% 48%, rgba(255,255,255,0.5), transparent), radial-gradient(1px 1px at 28% 55%, rgba(255,255,255,0.5), transparent), radial-gradient(1.1px 1.1px at 58% 52%, rgba(255,255,255,0.55), transparent), radial-gradient(1px 1px at 86% 58%, rgba(255,255,255,0.5), transparent);
+}
+.hero { transition: background-color 1.5s; }
+.hero .sun, .hero .glow, .hero .shimmer { transition: fill 1.5s, opacity 1.5s, stroke 1.5s; }
+.hero.is-night {
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgba(31, 93, 128, .32), transparent 60%),
+    linear-gradient(180deg, #071b2c 0%, #0a2c45 55%, #11405d 100%);
+}
+.hero.is-night .hero-stars { opacity: 1; }
+.hero.is-night .sun { fill: #e8eef1; }
+.hero.is-night .glow { opacity: .28; }
+.hero.is-night .shimmer { stroke: #dfe8ec; }
+
 .hero-scene {
   position: absolute;
   left: 0; right: 0;
@@ -627,6 +648,61 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 }
 .fact-title { font-weight: 700; color: var(--sea-deep); }
 .fact-text { font-size: .95rem; color: var(--ink-soft); }
+
+/* ---------- Beliebt bei unseren Gästen ---------- */
+.favorites { padding-top: 0; }
+.favorites-head { max-width: 660px; margin: 0 auto clamp(32px, 4vw, 48px); text-align: center; }
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dish {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 24px 26px;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.dish:hover, .dish:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 1px 2px rgba(10, 42, 62, .06), 0 20px 40px -20px rgba(10, 42, 62, .35);
+}
+.dish-img {
+  width: min(200px, 72%);
+  height: auto;
+  margin-bottom: 16px;
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.dish:hover .dish-img { transform: rotate(-8deg) scale(1.03); }
+.dish-name {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--sea-deep);
+}
+.dish-text { margin: 0 0 16px; color: var(--ink-soft); }
+.dish-link {
+  margin-top: auto;
+  color: var(--red-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+/* die ganze Karte ist klickbar */
+.dish-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.dish-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dish-link:focus-visible { outline: none; }
+.dish:has(.dish-link:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
+.favorites-note { margin: 18px 0 0; text-align: center; font-size: .85rem; color: var(--ink-muted); }
 
 /* ---------- Speisekarte ---------- */
 .menu { padding-top: clamp(40px, 6vw, 72px); }
@@ -1089,6 +1165,40 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .legend-holiday { background: repeating-linear-gradient(45deg, var(--gold) 0 3px, rgba(189, 138, 51, .35) 3px 6px); }
 .legend-now { width: 2px; height: 16px; border-radius: 2px; background: #fff; }
 .week-fallback { font-size: 1.15rem; color: #fff; }
+
+/* Besuch planen */
+.datecheck {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 40px;
+  padding: 22px 24px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .06);
+}
+.datecheck[hidden] { display: none; }
+.datecheck-label {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+}
+.datecheck-label .icon { width: 22px; height: 22px; color: var(--sun); }
+.datecheck-input {
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 1rem/1.2 var(--font-body);
+}
+.datecheck-result { margin: 0; color: rgba(255, 255, 255, .86); }
+.datecheck-result strong { color: #fff; }
 .week-fallback a { color: var(--sun); font-weight: 700; }
 
 /* ---------- Anfahrt ---------- */
@@ -1572,10 +1682,37 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   }
   .menu-nav::-webkit-scrollbar { display: none; }
   .map-minor { display: none; }
+  .favorites-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 18px;
+    scrollbar-width: none;
+  }
+  .favorites-grid::-webkit-scrollbar { display: none; }
+  .dish { scroll-snap-align: center; }
+  .datecheck { grid-template-columns: minmax(0, 1fr); }
   .map-pin-label { right: auto; left: 0; top: -4.6em; transform: translateX(-50%); }
   .cta-phone { width: 100%; align-items: center; }
   .location-actions .btn { flex: 1 1 auto; }
   .week-time { font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero.is-night .hero-stars { animation: twinkle 6s ease-in-out infinite alternate; }
+}
+@keyframes twinkle { to { opacity: .55; } }
+
+/* Windows-Kontrastmodus: Balken und Markierungen sichtbar halten */
+@media (forced-colors: active) {
+  .seg, .legend-bar, .now, .now::before, .status-dot, .map-stop b, .map-pin::before { forced-color-adjust: none; }
+  .seg, .legend-bar { background: Highlight !important; }
+  .now, .now::before { background: CanvasText; }
+  .status-dot { background: CanvasText !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1594,7 +1731,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   .section { padding-block: 24px; }
   .fact, .info-card, .lex, .way, .menu-card, .map-frame { box-shadow: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
-  .menu-nav, .header-status { display: none !important; }
+  .menu-nav, .header-status, .favorites, .datecheck, .hero-stars { display: none !important; }
   .map { break-inside: avoid; }
   details { break-inside: avoid; }
   details > p { display: block; }

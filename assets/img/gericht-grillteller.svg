@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <title>Gemischter Grillteller (Illustration)</title>
+  <ellipse cx="120" cy="206" rx="86" ry="10" fill="#0a2a3e" opacity=".08"/>
+  <circle cx="120" cy="120" r="104" fill="#fffdf8" stroke="#e0d5bf" stroke-width="2"/>
+  <circle cx="120" cy="120" r="82" fill="none" stroke="#ede5d5" stroke-width="2"/>
+  <!-- Steak -->
+  <path d="M60 104c4-22 28-34 52-30 22 4 34 20 30 38-4 20-26 30-50 28-22-2-36-16-32-36z" fill="#9c5a3a"/>
+  <path d="M68 108c4-16 22-26 42-22 16 4 26 16 22 30" fill="none" stroke="#b9774f" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#5e3218" stroke-width="4" stroke-linecap="round" opacity=".8">
+    <path d="M76 90 96 130"/><path d="M96 82 118 128"/><path d="M116 80 134 116"/>
+  </g>
+  <!-- Ćevapčići -->
+  <g transform="rotate(-18 150 150)">
+    <rect x="112" y="130" width="62" height="16" rx="8" fill="#8a4b2a"/>
+    <rect x="116" y="150" width="62" height="16" rx="8" fill="#7d4325"/>
+    <rect x="112" y="170" width="62" height="16" rx="8" fill="#8a4b2a"/>
+    <g stroke="#b9774f" stroke-width="2.5" stroke-linecap="round"><path d="M120 134h40M124 154h40M120 174h40"/></g>
+    <g stroke="#4a2410" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M134 130v16M152 130v16M138 150v16M156 150v16M134 170v16M152 170v16"/></g>
+  </g>
+  <!-- Zwiebelringe -->
+  <g fill="none" stroke-width="4">
+    <ellipse cx="164" cy="86" rx="20" ry="14" stroke="#e9dcc2"/>
+    <ellipse cx="164" cy="86" rx="12" ry="8" stroke="#c9a3b6"/>
+    <ellipse cx="180" cy="104" rx="14" ry="10" stroke="#e9dcc2"/>
+  </g>
+  <!-- Paprika -->
+  <path d="M74 150c10-4 22 0 26 10-8 6-22 6-28-2z" fill="#b3232d"/>
+  <path d="M82 164c10-2 20 4 20 14-10 2-20-2-22-10z" fill="#5f7a3a"/>
+</svg>

@@ -6,10 +6,11 @@ ErrorDocument 404 /404.html
 # Richtige Dateitypen
 AddType image/svg+xml .svg
 AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
 
 # Komprimierung (macht z. B. den Lageplan rund dreimal kleiner)
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml text/plain
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml text/plain application/manifest+json
 </IfModule>
 
 # Zwischenspeichern im Browser

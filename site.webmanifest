@@ -1,0 +1,16 @@
+{
+  "name": "Restaurant Dalmatia – Rodgau-Jügesheim",
+  "short_name": "Dalmatia",
+  "description": "Kroatische und Balkan-Küche direkt am Rathaus in Rodgau-Jügesheim.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f6f1e7",
+  "theme_color": "#f6f1e7",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

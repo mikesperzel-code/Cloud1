@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <title>Dorade vom Grill (Illustration)</title>
+  <defs>
+    <clipPath id="body"><path d="M58 120c22-34 58-50 96-50 26 0 46 16 60 50-14 34-34 50-60 50-38 0-74-16-96-50z"/></clipPath>
+  </defs>
+  <ellipse cx="120" cy="206" rx="86" ry="10" fill="#0a2a3e" opacity=".08"/>
+  <circle cx="120" cy="120" r="104" fill="#fffdf8" stroke="#e0d5bf" stroke-width="2"/>
+  <circle cx="120" cy="120" r="82" fill="none" stroke="#ede5d5" stroke-width="2"/>
+  <!-- Fisch -->
+  <path d="M60 120 26 92c-3 18-3 38 0 56z" fill="#c9893f"/>
+  <path d="M58 120c22-34 58-50 96-50 26 0 46 16 60 50-14 34-34 50-60 50-38 0-74-16-96-50z" fill="#d9a45a"/>
+  <g clip-path="url(#body)">
+    <path d="M58 132c30 18 70 30 156 6v40H58z" fill="#e8c287"/>
+    <g stroke="#7a4a22" stroke-width="5" stroke-linecap="round" opacity=".75">
+      <path d="M92 70 72 170"/><path d="M122 66 102 172"/><path d="M152 66 132 172"/><path d="M182 70 162 172"/>
+    </g>
+  </g>
+  <path d="M104 76c14-18 36-24 56-18-12 4-24 12-30 22z" fill="#c9893f"/>
+  <path d="M168 88c8 10 10 22 4 34" fill="none" stroke="#a86b30" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="190" cy="110" r="7" fill="#fffdf8"/>
+  <circle cx="191" cy="110" r="3.5" fill="#16222b"/>
+  <!-- Zitrone -->
+  <circle cx="176" cy="170" r="20" fill="#f4d35e" stroke="#e0b53a" stroke-width="3"/>
+  <g stroke="#e0b53a" stroke-width="2"><path d="M176 152v36M158 170h36M163 157l26 26M189 157l-26 26"/></g>
+  <circle cx="176" cy="170" r="4" fill="#fbe8a6"/>
+  <!-- Petersilie -->
+  <g fill="#5f7a3a">
+    <path d="M70 168c-6-10 2-20 12-16 4 8-2 16-12 16z"/>
+    <path d="M84 176c0-12 12-16 18-8-2 8-10 12-18 8z"/>
+    <path d="M66 184c2-10 14-10 16-2-4 6-12 6-16 2z"/>
+  </g>
+</svg>

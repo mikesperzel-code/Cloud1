@@ -319,6 +319,10 @@
       status.querySelector(".status-text").textContent = status.hasAttribute("data-short") ? s.short : s.text;
     });
 
+    /* Nachts (21:30–6:00 Uhr) zeigt die Küstenszene Mond und Sterne */
+    var hero = document.querySelector("[data-hero]");
+    if (hero) hero.classList.toggle("is-night", now.minutes >= 21 * 60 + 30 || now.minutes < 6 * 60);
+
     if (!CONFIG_OK) return;
 
     /* Heute (Karte im Kopfbereich) */
@@ -492,6 +496,52 @@
     }
   }
 
+  /* ---------- Besuch planen: Öffnungszeiten für ein bestimmtes Datum ---------- */
+
+  var fullDate = null;
+  try {
+    fullDate = new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  } catch (e) { /* Fallback unten */ }
+
+  function describeDate(n, today) {
+    var h = hoursFor(n);
+    var label = fullDate ? fullDate.format(dateOf(n)) : DAY_NAMES[weekdayOf(n)] + ", " + fmtShort(n);
+    var text;
+    if (h.kind === "exception") {
+      text = (h.note ? h.note + ": " : "") + (h.slots.length ? "geöffnet " + fmtSlots(h.slots, " und ") + " Uhr." : "geschlossen.");
+    } else if (h.kind === "holiday") {
+      text = h.note + " (Feiertag). Regulär geöffnet " + fmtSlots(h.slots, " und ") + " Uhr – an Feiertagen können die Zeiten abweichen, bitte kurz anrufen.";
+    } else {
+      text = h.slots.length ? "Geöffnet " + fmtSlots(h.slots, " und ") + " Uhr." : "Ruhetag – an diesem Tag ist geschlossen.";
+    }
+    if (n < today) text = "Dieses Datum liegt in der Vergangenheit. " + text;
+    return { label: label, text: text, open: h.slots.length > 0 };
+  }
+
+  function setupDatecheck(now) {
+    var box = document.querySelector("[data-datecheck-box]");
+    var input = document.querySelector("[data-datecheck]");
+    var out = document.querySelector("[data-datecheck-result]");
+    if (!box || !input || !out || !CONFIG_OK) return;
+    var iso = function (n) { var d = dateOf(n); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); };
+    input.min = iso(now.n);
+    input.max = iso(now.n + 365);
+    input.value = iso(now.n);
+    var render = function () {
+      var n = parseDate(input.value);
+      out.textContent = "";
+      if (isNaN(n)) return;
+      var r = describeDate(n, nowInBerlin().n);
+      out.classList.toggle("is-open", r.open);
+      out.appendChild(el("strong", null, r.label + ": "));
+      out.appendChild(document.createTextNode(r.text));
+    };
+    input.addEventListener("input", render);
+    input.addEventListener("change", render);
+    render();
+    box.hidden = false;
+  }
+
   /* ---------- Tooltip für die Wochen-Zeitleiste ---------- */
 
   var week = document.querySelector("[data-week]");
@@ -547,6 +597,7 @@
   renderSummaries();
   updateStructuredData(start);
   update();
+  setupDatecheck(start);
   setInterval(update, 60 * 1000);
   /* nach dem Aufwachen eines Tabs sofort aktualisieren */
   document.addEventListener("visibilitychange", function () { if (!document.hidden) update(); });

@@ -9,13 +9,14 @@ impressum.html      Impressum (Vorlage, muss ergänzt werden)
 datenschutz.html    Datenschutzerklärung (Vorlage, muss ergänzt werden)
 404.html            Fehlerseite „Seite nicht gefunden“ (ohne externe Dateien)
 robots.txt          Erlaubt Suchmaschinen das Indexieren
+site.webmanifest    Name und Symbol, wenn jemand die Seite auf den Handy-Startbildschirm legt
 .htaccess           Für Apache-Webhoster: 404-Seite, Komprimierung, Browser-Cache
 assets/css/         Stylesheet
 assets/js/oeffnungszeiten.js   ÖFFNUNGSZEITEN, Urlaub & Sonderzeiten – die einzige Stelle zum Ändern
 assets/js/main.js   Öffnungsstatus, Zeitleisten, Hinweis-Banner, Feiertage, Drucken, Mobilmenü
 assets/fonts/       Lokal eingebundene Schriften (Fraunces, Figtree – SIL OFL)
-assets/img/         Favicon, iPhone-Icon, Vorschaubild für WhatsApp/Facebook (share.jpg),
-                    Lageplan der Ortsmitte (lageplan.svg)
+assets/img/         Favicon und App-Symbole, Vorschaubild für WhatsApp/Facebook (share.jpg),
+                    Lageplan der Ortsmitte (lageplan.svg), Zeichnungen der beliebten Gerichte (gericht-*.svg)
 ```
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.
@@ -36,6 +37,8 @@ Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
   Die Quellenangabe „© OpenStreetMap-Mitwirkende (ODbL)“ unter der Karte muss stehen bleiben.
 - Gerichte: Namen aus den Fotos im Google-Profil und von speisekarte.menu (Cordon Bleu, Dalmatia-Teller,
   Mediterraner Teller, Kartoffelbrei, Calamari; dort auch: veganes Angebot sehr begrenzt). Preise waren online nirgends zu finden.
+- „Beliebt bei unseren Gästen“: Dorade und Palatschinken sind im Google-Profil als „Beliebt“ markiert,
+  der Grillteller steht bei speisekarte.menu unter „Popular Items“. Die Bilder sind Zeichnungen, keine Fotos.
 - Lexikon (Aussprache, Begriffe) und Dalmatien-Text: allgemeines Wissen, keine Aussagen über das Restaurant
 - Instagram: [@restaurant_dalmatia_](https://www.instagram.com/restaurant_dalmatia_/)
 
@@ -65,6 +68,24 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 - Gesetzliche Feiertage in Hessen werden automatisch erkannt. Ohne eigenen Eintrag steht dort
   „Feiertag – Zeiten können abweichen“ (die Balken sind dann schraffiert).
 - Für Google werden Ausnahmen als `specialOpeningHoursSpecification` mitgeliefert.
+
+## Kleine Extras
+
+- **Besuch planen:** Unter den Öffnungszeiten kann man ein Datum wählen und sieht sofort, ob geöffnet ist –
+  inklusive Ausnahmen und hessischer Feiertage.
+- **Nacht-Stimmung:** Zwischen 21:30 und 6:00 Uhr zeigt die Küstenszene Mond und Sterne statt Sonnenuntergang.
+- **Bewegung:** Boot, Wasser und das Einblenden der Abschnitte sind abgeschaltet, wenn im Gerät
+  „Bewegung reduzieren“ eingestellt ist.
+
+## Qualität (gemessen mit Google Lighthouse und axe-core)
+
+| | Leistung | Barrierefreiheit | Best Practices | SEO |
+|---|---|---|---|---|
+| Handy (mit Komprimierung wie beim Webhoster) | 98 | 100 | 100 | 100 |
+| Computer | 99 | 100 | 100 | 100 |
+
+axe-core meldet auf allen Seiten 0 Verstöße. Die Schriften sind auf die Zeichen für Deutsch und Kroatisch
+reduziert (rund 150 KB statt 190 KB).
 
 ## Speisekarte drucken
 

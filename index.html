@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="assets/css/style.css">
 
   <meta property="og:type" content="website">
@@ -42,7 +43,20 @@
     "geo": { "@type": "GeoCoordinates", "latitude": 50.02553, "longitude": 8.88375 },
     "acceptsReservations": true,
     "paymentAccepted": "Kreditkarte",
-    "sameAs": ["https://www.instagram.com/restaurant_dalmatia_/"]
+    "sameAs": ["https://www.instagram.com/restaurant_dalmatia_/"],
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Sitzplätze im Freien", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Zum Mitnehmen", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Bedienung am Tisch", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Bar vor Ort", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Rollstuhlgerechte Sitzgelegenheiten", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Rollstuhlgerechter Parkplatz", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Kinderfreundlich", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Hochstühle", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Speisekarte für Kinder", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Hunde erlaubt", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Kostenlose Parkplätze", "value": true }
+    ]
   }
   </script>
 </head>
@@ -170,7 +184,8 @@
 
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <div class="hero-stars" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Restaurant · Rodgau-Jügesheim</p>
@@ -209,8 +224,8 @@
 
       <!-- Dalmatinische Küste in der Abenddämmerung – breite Bildschirme -->
       <svg class="hero-scene hero-scene-wide" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-        <rect x="0" y="0" width="1440" height="360" fill="url(#glow)"/>
-        <circle cx="720" cy="250" r="54" fill="#f4cf8e"/>
+        <rect class="glow" x="0" y="0" width="1440" height="360" fill="url(#glow)"/>
+        <circle class="sun" cx="720" cy="250" r="54" fill="#f4cf8e"/>
         <path fill="#285f80" d="M0 250V232c70-10 150-14 230-4 70 9 130 16 200 22z"/>
         <path fill="#285f80" d="M860 250c70-14 150-24 240-18 70 5 130-12 210-8 60 3 100 10 130 14v12z"/>
         <path fill="#1f5070" d="M300 250c50-9 110-12 170-6 30 3 50 5 70 6z"/>
@@ -227,8 +242,8 @@
       </svg>
       <!-- Dieselbe Szene, enger gestellt für Handys -->
       <svg class="hero-scene hero-scene-narrow" viewBox="0 0 720 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-        <rect x="0" y="0" width="720" height="360" fill="url(#glow)"/>
-        <circle cx="360" cy="250" r="50" fill="#f4cf8e"/>
+        <rect class="glow" x="0" y="0" width="720" height="360" fill="url(#glow)"/>
+        <circle class="sun" cx="360" cy="250" r="50" fill="#f4cf8e"/>
         <path fill="#285f80" d="M150 250c40-9 90-12 140-6 20 2 40 4 50 6z"/>
         <path fill="#285f80" d="M430 250c40-10 90-15 150-11 50 3 100 6 140 7v4z"/>
         <rect x="0" y="250" width="720" height="110" fill="url(#sea)"/>
@@ -288,6 +303,38 @@
           <span class="fact-text">Einfach kurz anrufen</span>
         </li>
       </ul>
+    </section>
+
+    <!-- ============ BELIEBT ============
+         Quelle: „Beliebt“-Markierungen im Google-Profil (Dorade, Palatschinken) und „Popular Items“ bei speisekarte.menu (Grillteller). -->
+    <section class="section favorites" aria-labelledby="fav-title">
+      <div class="wrap">
+        <div class="favorites-head">
+          <p class="eyebrow eyebrow-red">Omiljeno</p>
+          <h2 id="fav-title" class="section-title">Beliebt bei unseren Gästen</h2>
+        </div>
+        <ul class="favorites-grid reveal" role="list">
+          <li class="dish">
+            <img class="dish-img" src="assets/img/gericht-dorade.svg" width="240" height="240" alt="" loading="lazy" decoding="async">
+            <h3 class="dish-name">Dorade vom Grill</h3>
+            <p class="dish-text">Die Goldbrasse vom Grill – an der Adria ein Klassiker.</p>
+            <a class="dish-link" href="#karte-fisch">Fisch &amp; Meeresfrüchte <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="dish">
+            <img class="dish-img" src="assets/img/gericht-grillteller.svg" width="240" height="240" alt="" loading="lazy" decoding="async">
+            <h3 class="dish-name">Gemischter Grillteller</h3>
+            <p class="dish-text">Verschiedene Grillspezialitäten auf einem Teller.</p>
+            <a class="dish-link" href="#karte-grill">Vom Grill <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="dish">
+            <img class="dish-img" src="assets/img/gericht-palatschinken.svg" width="240" height="240" alt="" loading="lazy" decoding="async">
+            <h3 class="dish-name">Palatschinken</h3>
+            <p class="dish-text">Dünne Pfannkuchen – der süße Abschluss.</p>
+            <a class="dish-link" href="#karte-dessert">Süßspeisen <span aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+        <p class="favorites-note">Zeichnungen – keine Fotos der Gerichte.</p>
+      </div>
     </section>
 
     <div class="pleter" aria-hidden="true"></div>
@@ -640,6 +687,15 @@
             <span class="legend-item" data-legend-holiday hidden><span class="legend-bar legend-holiday" aria-hidden="true"></span>Feiertag</span>
           </p>
           <p class="hours-note">An Feiertagen können die Zeiten abweichen – im Zweifel kurz anrufen.</p>
+        </div>
+
+        <div class="datecheck" data-datecheck-box hidden>
+          <label class="datecheck-label" for="datecheck">
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+            Besuch planen – haben wir an diesem Tag geöffnet?
+          </label>
+          <input class="datecheck-input" type="date" id="datecheck" data-datecheck>
+          <p class="datecheck-result" data-datecheck-result aria-live="polite"></p>
         </div>
       </div>
     </section>

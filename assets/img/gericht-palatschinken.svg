@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <title>Palatschinken (Illustration)</title>
+  <ellipse cx="120" cy="206" rx="86" ry="10" fill="#0a2a3e" opacity=".08"/>
+  <circle cx="120" cy="120" r="104" fill="#fffdf8" stroke="#e0d5bf" stroke-width="2"/>
+  <circle cx="120" cy="120" r="82" fill="none" stroke="#ede5d5" stroke-width="2"/>
+  <!-- zwei gerollte Pfannkuchen -->
+  <g transform="rotate(-12 120 120)">
+    <rect x="52" y="80" width="140" height="34" rx="17" fill="#efc987"/>
+    <path d="M60 86c30 6 90 6 124 0" fill="none" stroke="#f7dca8" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="186" cy="97" rx="9" ry="17" fill="#e2b06a"/>
+    <path d="M186 86c-5 4-5 18 0 22 4-3 4-13 0-16" fill="none" stroke="#c98f45" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="48" y="124" width="140" height="34" rx="17" fill="#efc987"/>
+    <path d="M56 130c30 6 90 6 124 0" fill="none" stroke="#f7dca8" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="182" cy="141" rx="9" ry="17" fill="#e2b06a"/>
+    <path d="M182 130c-5 4-5 18 0 22 4-3 4-13 0-16" fill="none" stroke="#c98f45" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Schokolade -->
+    <path d="M64 92c6 0 10 62 18 62s10-66 18-66 10 68 18 68 10-68 18-68 10 68 18 68 10-62 18-62" fill="none" stroke="#5a3222" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Puderzucker -->
+  <g fill="#fffdf8">
+    <circle cx="92" cy="96" r="2"/><circle cx="118" cy="90" r="1.6"/><circle cx="140" cy="100" r="2"/><circle cx="104" cy="140" r="1.6"/>
+    <circle cx="132" cy="134" r="2"/><circle cx="156" cy="126" r="1.6"/><circle cx="80" cy="150" r="2"/><circle cx="166" cy="92" r="1.6"/>
+  </g>
+  <!-- Minze -->
+  <path d="M168 170c-2-14 10-22 22-18-2 14-12 20-22 18z" fill="#5f7a3a"/>
+  <path d="M170 168c6-4 12-8 18-14" stroke="#86a05a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
