@@ -207,6 +207,30 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .btn-outline { border-color: var(--stone-4); color: var(--sea-deep); }
 .btn-outline:hover { border-color: var(--sea); }
 
+/* ---------- Hinweis-Banner (Urlaub, Sonderzeiten) ---------- */
+.notice { background: var(--sun); color: var(--ink); }
+.notice-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 8px;
+}
+.notice-inner .icon { width: 22px; height: 22px; color: var(--red-dark); }
+.notice-inner p { margin: 0; flex: 1; font-weight: 600; font-size: .98rem; }
+.notice-close {
+  flex: none;
+  width: 36px; height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.notice-close:hover { background: rgba(22, 34, 43, .08); }
+
 /* ---------- Header ---------- */
 .site-header {
   position: sticky;
@@ -425,6 +449,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   height: clamp(190px, 27vw, 390px);
   pointer-events: none;
 }
+.hero-scene-narrow { display: none; }
 
 .status {
   display: inline-flex;
@@ -446,6 +471,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   animation: pulse 2.4s ease-in-out infinite;
 }
 .status.is-closed .status-dot { background: #f08a8f; }
+.status.is-unknown .status-dot { background: var(--sun); }
 @keyframes pulse {
   50% { box-shadow: 0 0 0 7px rgba(111, 208, 140, .08); }
 }
@@ -478,6 +504,9 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   background: var(--gold);
 }
 .daybar .seg.is-past { background: #5d5840; }
+.seg.is-uncertain {
+  background: repeating-linear-gradient(45deg, var(--gold) 0 4px, rgba(189, 138, 51, .35) 4px 8px);
+}
 
 .now {
   position: absolute;
@@ -742,6 +771,9 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 }
 .menu-sign span { font-size: 1rem; color: var(--ink-muted); }
 
+.menu-actions { display: flex; justify-content: center; margin-top: 28px; }
+.print-only { display: none; }
+
 /* ---------- Lexikon ---------- */
 .lexicon {
   background: var(--paper);
@@ -955,6 +987,21 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   vertical-align: 2px;
 }
 .week-row.is-today .week-track .seg { background: #d49b3b; }
+.week-note {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(244, 207, 142, .14);
+  color: var(--sun);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.week-note-exception { background: rgba(240, 138, 143, .16); color: #f6b3b6; }
+/* reguläre Zeiten, die diese Woche wegen einer Ausnahme nicht gelten */
+.week-row[data-override="exception"] .week-track .seg { opacity: .3; }
+.week-noscript { padding: 16px 0; color: rgba(255, 255, 255, .8); }
 
 .week-tip {
   position: absolute;
@@ -1222,6 +1269,11 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   .week-track { grid-area: track; }
 }
 
+@media (max-width: 640px) {
+  .hero-scene-wide { display: none; }
+  .hero-scene-narrow { display: block; height: clamp(170px, 50vw, 240px); }
+}
+
 @media (max-width: 700px) {
   .quickbar {
     position: fixed;
@@ -1280,8 +1332,68 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 }
 
 @media print {
-  .site-header, .hero-scene, .checker, .pleter, .cta, .nav-toggle, .quickbar, .daybar, .week-track, .week-axis { display: none !important; }
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  body { background: #fff; font-size: 10.5pt; padding: 0 !important; }
+  .site-header, .notice, .hero-scene, .checker, .pleter, .cta, .nav-toggle, .quickbar, .daybar,
+  .week-track, .week-axis, .menu-actions, .skip-link { display: none !important; }
   .hero, .hours, .site-footer { background: none !important; color: #000 !important; }
   .hero *, .hours *, .site-footer * { color: #000 !important; }
   .hero-inner { padding-bottom: 24px; }
+  .section { padding-block: 24px; }
+  .fact, .info-card, .lex, .way, .menu-card { box-shadow: none !important; }
+  details { break-inside: avoid; }
+  details > p { display: block; }
+
+  /* Nur die Speisekarte (Knopf „Speisekarte drucken“) */
+  body.print-menu main > *:not(#speisekarte),
+  body.print-menu .site-footer { display: none !important; }
+  body.print-menu .menu { padding: 0; }
+  body.print-menu .menu > .wrap { max-width: none; padding: 0; }
+  body.print-menu { line-height: 1.35; }
+  body.print-menu .menu-card {
+    padding: 9mm 10mm 6mm;
+    border: 1px solid #c7b48c;
+    outline: 1px solid #c7b48c;
+    outline-offset: -2.5mm;
+    border-radius: 0;
+  }
+  body.print-menu .menu-card::before, body.print-menu .menu-card::after { top: 5mm; width: 12px; height: 12px; background-size: 6px 6px; }
+  body.print-menu .menu-card::before { left: 5mm; }
+  body.print-menu .menu-card::after { right: 5mm; }
+  body.print-menu .menu-head { margin-bottom: 5mm; }
+  body.print-menu .menu-kicker { font-size: 11pt; }
+  body.print-menu .menu-title { font-size: 28pt; }
+  body.print-menu .ornament { margin-top: 1.5mm; }
+  body.print-menu .menu-lead { display: none; }
+  body.print-menu .menu-grid { columns: 2; column-gap: 10mm; }
+  body.print-menu .menu-group { margin-bottom: 4mm; }
+  body.print-menu .menu-group-title { gap: 2mm; font-size: 12.5pt; padding-bottom: 1.2mm; margin-bottom: 0; }
+  body.print-menu .menu-group-hr { font-size: 8pt; }
+  body.print-menu .menu-icon { width: 15px; height: 15px; }
+  body.print-menu .menu-item { padding: 1.2mm 0; }
+  body.print-menu .menu-item-name { font-size: 10pt; }
+  body.print-menu .menu-item-desc { margin-top: 0; font-size: 8.5pt; }
+  body.print-menu .tag { font-size: 6.5pt; padding: 0 5px; }
+  body.print-menu .menu-foot { padding-top: 3mm; gap: 2mm 8mm; }
+  body.print-menu .menu-note { font-size: 9pt; }
+  body.print-menu .menu-note .icon { width: 16px; height: 16px; }
+  body.print-menu .menu-sign { font-size: 13pt; }
+  body.print-menu .print-only { display: block; }
+  body.print-menu .print-head {
+    margin: 0 0 6mm;
+    text-align: center;
+    font-size: 9pt;
+    letter-spacing: .04em;
+    color: #4a5660;
+  }
+  body.print-menu .print-hours {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 9pt;
+    color: #4a5660;
+  }
+  .print-menu *, .print-menu *::before, .print-menu *::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }

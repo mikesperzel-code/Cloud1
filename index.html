@@ -7,13 +7,22 @@
   <meta name="description" content="Restaurant Dalmatia in der Hintergasse 15, direkt am Rathaus in Rodgau-Jügesheim: kroatische und Balkan-Küche – Ćevapčići, Pljeskavica, Grillteller, Dorade, Steaks und Schnitzel. Reservierung unter 06106 2789882.">
   <meta name="theme-color" content="#0f3b57">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
 
   <meta property="og:type" content="restaurant.restaurant">
   <meta property="og:title" content="Restaurant Dalmatia – Rodgau-Jügesheim">
   <meta property="og:description" content="Kroatische und Balkan-Küche in der Hintergasse 15, direkt am Rathaus in Rodgau-Jügesheim.">
   <meta property="og:locale" content="de_DE">
+  <!-- Nach dem Hochladen die volle Adresse eintragen, z. B. https://www.dalmatia-rodgau.de/assets/img/share.jpg
+       (WhatsApp & Facebook brauchen eine vollständige URL). -->
+  <meta property="og:image" content="assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Restaurant Dalmatia – Kroatische und Balkan-Küche in Rodgau-Jügesheim">
+  <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Öffnungszeiten ergänzt assets/js/main.js automatisch aus assets/js/oeffnungszeiten.js -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,12 +41,7 @@
     "geo": { "@type": "GeoCoordinates", "latitude": 50.02553, "longitude": 8.88375 },
     "acceptsReservations": true,
     "paymentAccepted": "Kreditkarte",
-    "sameAs": ["https://www.instagram.com/restaurant_dalmatia_/"],
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "11:30", "closes": "14:30" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "17:00", "closes": "23:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:30", "closes": "22:00" }
-    ]
+    "sameAs": ["https://www.instagram.com/restaurant_dalmatia_/"]
   }
   </script>
 </head>
@@ -65,10 +69,73 @@
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M4 16h16M6 16a6 6 0 0 1 12 0"/><path d="M12 7V5M3 19h18"/></symbol>
     <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8 17l-1 3M16 17l1 3"/><circle cx="8.5" cy="13.5" r=".8" fill="currentColor"/><circle cx="15.5" cy="13.5" r=".8" fill="currentColor"/></symbol>
     <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M7 18v3M17 18v3"/><circle cx="8" cy="14.5" r=".8" fill="currentColor"/><circle cx="16" cy="14.5" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><path d="M2 5v5M2 7.5h1.5M22 5v14"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></symbol>
+    <!-- Bausteine der Küstenszene (für breite und schmale Bildschirme) -->
+    <radialGradient id="glow" cx="50%" cy="69%" r="45%">
+      <stop offset="0" stop-color="#f2b872" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="#e59a62" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#e59a62" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#174a68"/>
+      <stop offset="1" stop-color="#0a2a3e"/>
+    </linearGradient>
+    <g id="sc-boat">
+      <path fill="#081f2e" d="M-26 22h56l-8 9h-40z"/>
+      <path fill="#081f2e" d="M2 22V-18h2v40z"/>
+      <path fill="#e9dcc2" d="M5-16 27 18H5z"/>
+      <path fill="#c9b99a" d="M0-10-18 18H0z"/>
+    </g>
+    <g id="sc-town">
+    <g fill="#071c29">
+      <path d="M0 360V286c60-8 130-6 200 2 60 7 120 12 170 22 20 5 34 22 40 50z"/>
+      <rect x="104" y="178" width="30" height="116"/>
+      <path d="M100 180 119 142l19 38z"/>
+      <path d="M118 142v-14h2v14z"/>
+      <path d="M150 292v-40l28-18 28 18v40z"/>
+      <path d="M196 294v-30l24-15 24 15v30z"/>
+      <path d="M40 290v-34l24-14 24 14v34z"/>
+      <ellipse cx="276" cy="262" rx="9" ry="36"/>
+      <ellipse cx="297" cy="272" rx="7" ry="27"/>
+      <ellipse cx="18" cy="266" rx="8" ry="30"/>
+    </g>
+    <g fill="#15394f">
+      <path d="M112 196h4v10h-4zM122 196h4v10h-4z"/>
+    </g>
+    <g fill="#f4cf8e" opacity=".85">
+      <rect x="160" y="262" width="5" height="7" rx="1"/><rect x="186" y="262" width="5" height="7" rx="1"/>
+      <rect x="214" y="272" width="5" height="7" rx="1"/><rect x="58" y="266" width="5" height="7" rx="1"/>
+    </g>
+    </g>
+    <g id="sc-coast">
+    <g fill="#071c29">
+      <path d="M1440 360V278c-60-4-130 4-190 18-40 9-70 26-84 64z"/>
+      <path d="M1246 300v-36h3v36z"/>
+      <ellipse cx="1248" cy="262" rx="40" ry="11"/>
+      <ellipse cx="1236" cy="254" rx="24" ry="8"/>
+      <ellipse cx="1300" cy="262" rx="8" ry="32"/>
+      <ellipse cx="1318" cy="270" rx="6" ry="22"/>
+      <path d="M1340 288v-30l26-16 26 16v30z"/>
+      <path d="M1384 286v-40l26-16 26 16v40z"/>
+    </g>
+    <g fill="#f4cf8e" opacity=".85">
+      <rect x="1360" y="266" width="5" height="7" rx="1"/><rect x="1402" y="258" width="5" height="7" rx="1"/><rect x="1418" y="270" width="5" height="7" rx="1"/>
+    </g>
+    </g>
   </svg>
 
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <!-- Hinweis-Banner: erscheint automatisch bei Einträgen unter "ausnahmen" in assets/js/oeffnungszeiten.js -->
+  <div class="notice" data-notice role="status" hidden>
+    <div class="wrap notice-inner">
+      <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+      <p data-notice-text></p>
+      <button class="notice-close" type="button" data-notice-close aria-label="Hinweis schließen">×</button>
+    </div>
+  </div>
 
   <header class="site-header" id="top">
     <div class="wrap header-inner">
@@ -119,8 +186,8 @@
             <span class="status-dot" aria-hidden="true"></span>
             <span class="status-text">Öffnungszeiten</span>
           </p>
-          <p class="hero-card-label" data-today-label>Dienstag – Freitag</p>
-          <p class="hero-card-today" data-today-hours>11:30 – 14:30<br>17:00 – 23:00</p>
+          <p class="hero-card-label" data-today-label>Heute</p>
+          <p class="hero-card-today" data-today-hours>06106 2789882</p>
 
           <!-- Tages-Zeitleiste: wird per JavaScript aus den Öffnungszeiten gezeichnet -->
           <div class="daybar" data-daybar aria-hidden="true">
@@ -135,26 +202,13 @@
         </aside>
       </div>
 
-      <!-- Dalmatinische Küste in der Abenddämmerung -->
-      <svg class="hero-scene" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id="glow" cx="50%" cy="69%" r="45%">
-            <stop offset="0" stop-color="#f2b872" stop-opacity=".42"/>
-            <stop offset=".45" stop-color="#e59a62" stop-opacity=".12"/>
-            <stop offset="1" stop-color="#e59a62" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#174a68"/>
-            <stop offset="1" stop-color="#0a2a3e"/>
-          </linearGradient>
-        </defs>
+      <!-- Dalmatinische Küste in der Abenddämmerung – breite Bildschirme -->
+      <svg class="hero-scene hero-scene-wide" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
         <rect x="0" y="0" width="1440" height="360" fill="url(#glow)"/>
         <circle cx="720" cy="250" r="54" fill="#f4cf8e"/>
-        <!-- ferne Inseln -->
         <path fill="#285f80" d="M0 250V232c70-10 150-14 230-4 70 9 130 16 200 22z"/>
         <path fill="#285f80" d="M860 250c70-14 150-24 240-18 70 5 130-12 210-8 60 3 100 10 130 14v12z"/>
         <path fill="#1f5070" d="M300 250c50-9 110-12 170-6 30 3 50 5 70 6z"/>
-        <!-- Meer -->
         <rect x="0" y="250" width="1440" height="110" fill="url(#sea)"/>
         <g stroke="#f4cf8e" stroke-linecap="round" stroke-width="3" opacity=".75">
           <path d="M676 262h88"/><path d="M688 274h64" opacity=".8"/><path d="M698 286h44" opacity=".6"/><path d="M706 298h28" opacity=".45"/>
@@ -162,47 +216,26 @@
         <g stroke="#cfe2ec" stroke-linecap="round" stroke-width="2" opacity=".14" fill="none">
           <path d="M470 292c20-4 40 4 60 0"/><path d="M880 280c20-4 40 4 60 0"/><path d="M1010 318c20-4 40 4 60 0"/><path d="M560 330c20-4 40 4 60 0"/>
         </g>
-        <!-- Segelboot -->
-        <g transform="translate(520 236)">
-          <path fill="#081f2e" d="M-26 22h56l-8 9h-40z"/>
-          <path fill="#081f2e" d="M2 22V-18h2v40z"/>
-          <path fill="#e9dcc2" d="M5-16 27 18H5z"/>
-          <path fill="#c9b99a" d="M0-10-18 18H0z"/>
+        <use href="#sc-boat" transform="translate(520 236)"/>
+        <use href="#sc-town"/>
+        <use href="#sc-coast"/>
+      </svg>
+      <!-- Dieselbe Szene, enger gestellt für Handys -->
+      <svg class="hero-scene hero-scene-narrow" viewBox="0 0 720 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <rect x="0" y="0" width="720" height="360" fill="url(#glow)"/>
+        <circle cx="360" cy="250" r="50" fill="#f4cf8e"/>
+        <path fill="#285f80" d="M150 250c40-9 90-12 140-6 20 2 40 4 50 6z"/>
+        <path fill="#285f80" d="M430 250c40-10 90-15 150-11 50 3 100 6 140 7v4z"/>
+        <rect x="0" y="250" width="720" height="110" fill="url(#sea)"/>
+        <g stroke="#f4cf8e" stroke-linecap="round" stroke-width="3" opacity=".75">
+          <path d="M318 262h84"/><path d="M329 274h62" opacity=".8"/><path d="M339 286h42" opacity=".6"/><path d="M347 298h26" opacity=".45"/>
         </g>
-        <!-- Altstadt links mit Glockenturm -->
-        <g fill="#071c29">
-          <path d="M0 360V286c60-8 130-6 200 2 60 7 120 12 170 22 20 5 34 22 40 50z"/>
-          <rect x="104" y="178" width="30" height="116"/>
-          <path d="M100 180 119 142l19 38z"/>
-          <path d="M118 142v-14h2v14z"/>
-          <path d="M150 292v-40l28-18 28 18v40z"/>
-          <path d="M196 294v-30l24-15 24 15v30z"/>
-          <path d="M40 290v-34l24-14 24 14v34z"/>
-          <ellipse cx="276" cy="262" rx="9" ry="36"/>
-          <ellipse cx="297" cy="272" rx="7" ry="27"/>
-          <ellipse cx="18" cy="266" rx="8" ry="30"/>
+        <g stroke="#cfe2ec" stroke-linecap="round" stroke-width="2" opacity=".14" fill="none">
+          <path d="M420 300c20-4 40 4 60 0"/><path d="M250 320c20-4 40 4 60 0"/>
         </g>
-        <g fill="#15394f">
-          <path d="M112 196h4v10h-4zM122 196h4v10h-4z"/>
-        </g>
-        <g fill="#f4cf8e" opacity=".85">
-          <rect x="160" y="262" width="5" height="7" rx="1"/><rect x="186" y="262" width="5" height="7" rx="1"/>
-          <rect x="214" y="272" width="5" height="7" rx="1"/><rect x="58" y="266" width="5" height="7" rx="1"/>
-        </g>
-        <!-- Küste rechts mit Pinie -->
-        <g fill="#071c29">
-          <path d="M1440 360V278c-60-4-130 4-190 18-40 9-70 26-84 64z"/>
-          <path d="M1246 300v-36h3v36z"/>
-          <ellipse cx="1248" cy="262" rx="40" ry="11"/>
-          <ellipse cx="1236" cy="254" rx="24" ry="8"/>
-          <ellipse cx="1300" cy="262" rx="8" ry="32"/>
-          <ellipse cx="1318" cy="270" rx="6" ry="22"/>
-          <path d="M1340 288v-30l26-16 26 16v30z"/>
-          <path d="M1384 286v-40l26-16 26 16v40z"/>
-        </g>
-        <g fill="#f4cf8e" opacity=".85">
-          <rect x="1360" y="266" width="5" height="7" rx="1"/><rect x="1402" y="258" width="5" height="7" rx="1"/><rect x="1418" y="270" width="5" height="7" rx="1"/>
-        </g>
+        <use href="#sc-boat" transform="translate(470 240) scale(.9)"/>
+        <use href="#sc-town" transform="translate(0 108) scale(.7)"/>
+        <use href="#sc-coast" transform="translate(-360 90) scale(.75)"/>
       </svg>
       <div class="checker" aria-hidden="true"></div>
     </section>
@@ -215,7 +248,7 @@
           <h2 id="kueche-title" class="section-title">Die Küche Kroatiens und des Balkans – mitten in Jügesheim</h2>
         </div>
         <div class="intro-text">
-          <p>Im Dalmatia kommen die Klassiker der kroatischen und Balkan-Küche auf den Tisch: <strong>Ćevapčići</strong> und <strong>gefüllte Pljeskavica</strong> vom Grill, der große <strong>gemischte Grillteller</strong>, <strong>Dorade</strong> und <strong>Tintenfisch</strong>, dazu Steaks, Schnitzel und zum Abschluss <strong>Palatschinken</strong>.</p>
+          <p>Im Dalmatia kommen die Klassiker der kroatischen und Balkan-Küche auf den Tisch: <strong>Ćevapčići</strong> und <strong>gefüllte Pljeskavica</strong> vom Grill, der große <strong>gemischte Grillteller</strong>, <strong>Dorade</strong> und <strong>Calamari</strong>, dazu Steaks, Schnitzel, Cordon Bleu und zum Abschluss <strong>Palatschinken</strong>.</p>
           <p>Das Ambiente ist gemütlich, ruhig und zwanglos. Sie finden uns in der Hintergasse&nbsp;15, direkt am Rathaus Rodgau – bei schönem Wetter auch mit Plätzen im Freien.</p>
           <ul class="chips" role="list" aria-label="Beliebt für">
             <li>Mittagessen</li>
@@ -259,6 +292,7 @@
     <section class="section menu" id="speisekarte" aria-labelledby="speisekarte-title">
       <div class="wrap">
         <div class="menu-card">
+          <p class="print-only print-head">Restaurant Dalmatia · Hintergasse 15 · 63110 Rodgau-Jügesheim · Tel. 06106 2789882</p>
           <header class="menu-head">
             <p class="menu-kicker">Jelovnik</p>
             <h2 id="speisekarte-title" class="menu-title">Speisekarte</h2>
@@ -267,6 +301,18 @@
           </header>
 
           <div class="menu-grid">
+            <article class="menu-group">
+              <h3 class="menu-group-title">
+                <svg class="menu-icon" aria-hidden="true"><use href="#i-plate"/></svg>
+                <span>Vorspeisen &amp; kleine Teller</span><span class="menu-group-hr" lang="hr">Predjela</span>
+              </h3>
+              <ul class="menu-list" role="list">
+                <li class="menu-item">
+                  <div class="menu-item-head"><span class="menu-item-name">Mediterraner Teller</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
+                </li>
+              </ul>
+            </article>
+
             <article class="menu-group">
               <h3 class="menu-group-title">
                 <svg class="menu-icon" aria-hidden="true"><use href="#i-flame"/></svg>
@@ -285,6 +331,10 @@
                   <div class="menu-item-head"><span class="menu-item-name">Gemischter Grillteller</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
                   <p class="menu-item-desc">Verschiedene Grillspezialitäten auf einem Teller</p>
                 </li>
+                <li class="menu-item">
+                  <div class="menu-item-head"><span class="menu-item-name">Dalmatia-Teller</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
+                  <p class="menu-item-desc">Der Teller des Hauses</p>
+                </li>
               </ul>
             </article>
 
@@ -298,7 +348,30 @@
                   <div class="menu-item-head"><span class="menu-item-name">Dorade vom Grill <span class="tag">Beliebt</span></span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
                 </li>
                 <li class="menu-item">
-                  <div class="menu-item-head"><span class="menu-item-name">Tintenfisch</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
+                  <div class="menu-item-head"><span class="menu-item-name">Calamari</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
+                  <p class="menu-item-desc">Tintenfisch</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="menu-group">
+              <h3 class="menu-group-title">
+                <svg class="menu-icon" aria-hidden="true"><use href="#i-pan"/></svg>
+                <span>Schnitzel</span><span class="menu-group-hr" lang="hr">Šnicle</span>
+              </h3>
+              <ul class="menu-list" role="list">
+                <li class="menu-item">
+                  <div class="menu-item-head"><span class="menu-item-name">Dalmatia-Schnitzel</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
+                  <p class="menu-item-desc">Das Schnitzel des Hauses</p>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-head"><span class="menu-item-name">Paprikaschnitzel</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-head"><span class="menu-item-name">Schnitzel Wiener Art</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-head"><span class="menu-item-name">Cordon Bleu</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
                 </li>
               </ul>
             </article>
@@ -320,25 +393,6 @@
 
             <article class="menu-group">
               <h3 class="menu-group-title">
-                <svg class="menu-icon" aria-hidden="true"><use href="#i-pan"/></svg>
-                <span>Schnitzel</span><span class="menu-group-hr" lang="hr">Šnicle</span>
-              </h3>
-              <ul class="menu-list" role="list">
-                <li class="menu-item">
-                  <div class="menu-item-head"><span class="menu-item-name">Dalmatia-Schnitzel</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
-                  <p class="menu-item-desc">Das Schnitzel des Hauses</p>
-                </li>
-                <li class="menu-item">
-                  <div class="menu-item-head"><span class="menu-item-name">Paprikaschnitzel</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
-                </li>
-                <li class="menu-item">
-                  <div class="menu-item-head"><span class="menu-item-name">Schnitzel Wiener Art</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
-                </li>
-              </ul>
-            </article>
-
-            <article class="menu-group">
-              <h3 class="menu-group-title">
                 <svg class="menu-icon" aria-hidden="true"><use href="#i-pot"/></svg>
                 <span>Hausmannskost</span><span class="menu-group-hr" lang="hr">Domaća kuhinja</span>
               </h3>
@@ -352,7 +406,7 @@
             <article class="menu-group">
               <h3 class="menu-group-title">
                 <svg class="menu-icon" aria-hidden="true"><use href="#i-leaf"/></svg>
-                <span>Salate</span><span class="menu-group-hr" lang="hr">Salate</span>
+                <span>Salate &amp; Beilagen</span><span class="menu-group-hr" lang="hr">Salate i prilozi</span>
               </h3>
               <ul class="menu-list" role="list">
                 <li class="menu-item">
@@ -361,6 +415,9 @@
                 </li>
                 <li class="menu-item">
                   <div class="menu-item-head"><span class="menu-item-name">Beilagensalat</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
+                </li>
+                <li class="menu-item">
+                  <div class="menu-item-head"><span class="menu-item-name">Kartoffelbrei</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
                 </li>
               </ul>
             </article>
@@ -393,6 +450,7 @@
                 </li>
                 <li class="menu-item">
                   <div class="menu-item-head"><span class="menu-item-name">Spirituosen</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
+                  <p class="menu-item-desc">Auch als Absacker nach dem Essen</p>
                 </li>
                 <li class="menu-item">
                   <div class="menu-item-head"><span class="menu-item-name">Kaffee</span><span class="dots" aria-hidden="true"></span><span class="price"></span></div>
@@ -408,7 +466,14 @@
               <span><strong>Für die Kleinen:</strong> eigene Kinderkarte und Hochstühle.</span>
             </p>
             <p class="menu-sign" lang="hr">Dobar tek! <span lang="de">– Guten Appetit!</span></p>
+            <p class="print-only print-hours">Öffnungszeiten: <span data-hours-inline></span> · Reservierung: 06106 2789882</p>
           </footer>
+          <div class="menu-actions">
+            <button class="btn btn-outline btn-small" type="button" data-print-menu>
+              <svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>
+              Speisekarte drucken / als PDF speichern
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -531,12 +596,11 @@
           </div>
           <p class="status status-large" data-open-status>
             <span class="status-dot" aria-hidden="true"></span>
-            <span class="status-text">Montag Ruhetag</span>
+            <span class="status-text">Telefon: 06106 2789882</span>
           </p>
         </div>
 
-        <!-- Wochen-Zeitleiste. Die Balken zeichnet JavaScript aus HOURS in assets/js/main.js,
-             die Uhrzeiten als Text stehen hier (bei Änderungen beides anpassen). -->
+        <!-- Wochen-Zeitleiste: Zeilen, Balken und Uhrzeiten erzeugt assets/js/main.js aus assets/js/oeffnungszeiten.js -->
         <div class="week" data-week>
           <div class="week-axis" aria-hidden="true">
             <span class="week-axis-spacer"></span>
@@ -545,15 +609,8 @@
             </div>
             <span class="week-axis-spacer"></span>
           </div>
-          <ul class="week-rows" role="list">
-            <li class="week-row" data-day="1"><span class="week-day">Montag</span><span class="week-track" data-track aria-hidden="true"></span><span class="week-time">Ruhetag</span></li>
-            <li class="week-row" data-day="2"><span class="week-day">Dienstag</span><span class="week-track" data-track aria-hidden="true"></span><span class="week-time">11:30–14:30 · 17:00–23:00</span></li>
-            <li class="week-row" data-day="3"><span class="week-day">Mittwoch</span><span class="week-track" data-track aria-hidden="true"></span><span class="week-time">11:30–14:30 · 17:00–23:00</span></li>
-            <li class="week-row" data-day="4"><span class="week-day">Donnerstag</span><span class="week-track" data-track aria-hidden="true"></span><span class="week-time">11:30–14:30 · 17:00–23:00</span></li>
-            <li class="week-row" data-day="5"><span class="week-day">Freitag</span><span class="week-track" data-track aria-hidden="true"></span><span class="week-time">11:30–14:30 · 17:00–23:00</span></li>
-            <li class="week-row" data-day="6"><span class="week-day">Samstag</span><span class="week-track" data-track aria-hidden="true"></span><span class="week-time">17:00–23:00</span></li>
-            <li class="week-row" data-day="0"><span class="week-day">Sonntag</span><span class="week-track" data-track aria-hidden="true"></span><span class="week-time">11:30–22:00</span></li>
-          </ul>
+          <ul class="week-rows" role="list" data-week-rows></ul>
+          <noscript><p class="week-noscript">Die Öffnungszeiten werden mit JavaScript angezeigt. Gerne sagen wir sie Ihnen auch am Telefon: 06106 2789882.</p></noscript>
           <div class="week-tip" role="status" hidden></div>
         </div>
 
@@ -640,6 +697,10 @@
             <p>Ja, es gibt auch vegetarische Gerichte. Fragen Sie am besten nach der aktuellen Auswahl.</p>
           </details>
           <details>
+            <summary>Gibt es vegane Gerichte?</summary>
+            <p>Das vegane Angebot ist sehr begrenzt. Fragen Sie am besten vorher telefonisch nach.</p>
+          </details>
+          <details>
             <summary>Sind Kinder willkommen?</summary>
             <p>Sehr gerne – es gibt eine eigene Kinderkarte und Hochstühle.</p>
           </details>
@@ -695,7 +756,7 @@
       </div>
       <div>
         <h2 class="footer-title">Öffnungszeiten</h2>
-        <p>Di–Fr 11:30–14:30 &amp; 17:00–23:00<br>Sa 17:00–23:00<br>So 11:30–22:00<br>Mo Ruhetag</p>
+        <p data-hours-summary>Telefonisch: 06106 2789882</p>
       </div>
       <div>
         <h2 class="footer-title">Folgen &amp; Rechtliches</h2>
@@ -718,6 +779,7 @@
     <a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Dalmatia+Hintergasse+15+63110+Rodgau" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Route</a>
   </nav>
 
+  <script src="assets/js/oeffnungszeiten.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

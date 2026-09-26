@@ -4,13 +4,14 @@ Statische Website für das Restaurant Dalmatia, Hintergasse 15, 63110 Rodgau-Jü
 Kein Build-Schritt nötig: Ordner auf einen beliebigen Webspace hochladen, fertig.
 
 ```
-index.html          Startseite (Küche, Speisekarte, Gut zu wissen, Öffnungszeiten, Anfahrt)
+index.html          Startseite (Speisekarte, Lexikon, Öffnungszeiten, Anfahrt, Fragen)
 impressum.html      Impressum (Vorlage, muss ergänzt werden)
 datenschutz.html    Datenschutzerklärung (Vorlage, muss ergänzt werden)
 assets/css/         Stylesheet
-assets/js/          Öffnungsstatus, Zeitleisten der Öffnungszeiten, Mobilmenü
+assets/js/oeffnungszeiten.js   ÖFFNUNGSZEITEN, Urlaub & Sonderzeiten – die einzige Stelle zum Ändern
+assets/js/main.js   Öffnungsstatus, Zeitleisten, Hinweis-Banner, Feiertage, Drucken, Mobilmenü
 assets/fonts/       Lokal eingebundene Schriften (Fraunces, Figtree – SIL OFL)
-assets/img/         Favicon
+assets/img/         Favicon, iPhone-Icon, Vorschaubild für WhatsApp/Facebook (share.jpg)
 ```
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.
@@ -26,19 +27,43 @@ Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
 - Ausstattung, Service, Kinder, Parken usw.: Google-Unternehmensprofil
 - Lage (direkt am Rathaus Rodgau, S-Bahn Rodgau-Jügesheim ca. 350 m, Bushaltestelle Rodgau-Passage ca. 170 m),
   Stufen am Eingang und vegetarische Gerichte: OpenStreetMap (vegetarisch zusätzlich Speisekartenweb)
-- Gerichte: Namen aus den Fotos im Google-Profil. Preise waren online nirgends zu finden.
+- Gerichte: Namen aus den Fotos im Google-Profil und von speisekarte.menu (Cordon Bleu, Dalmatia-Teller,
+  Mediterraner Teller, Kartoffelbrei, Calamari; dort auch: veganes Angebot sehr begrenzt). Preise waren online nirgends zu finden.
 - Lexikon (Aussprache, Begriffe) und Dalmatien-Text: allgemeines Wissen, keine Aussagen über das Restaurant
 - Instagram: [@restaurant_dalmatia_](https://www.instagram.com/restaurant_dalmatia_/)
 
 ## Vor dem Veröffentlichen
 
 1. **Impressum** und **Datenschutz**: alle gelb markierten Stellen (`<span class="todo">`) ausfüllen.
-2. **Öffnungszeiten** mit dem Restaurant abgleichen. Sie stehen an mehreren Stellen:
-   `HOURS` in `assets/js/main.js` (zeichnet die Zeitleisten und die „Jetzt geöffnet“-Anzeige),
-   die Textzeilen der Wochen-Zeitleiste und der Footer in `index.html` sowie das JSON-LD im `<head>`.
+2. **Öffnungszeiten** mit dem Restaurant abgleichen und in `assets/js/oeffnungszeiten.js` eintragen.
+   Das ist die einzige Stelle: Hero, Zeitleisten, Footer, gedruckte Speisekarte und die Daten für Google
+   werden daraus erzeugt.
 3. **Preise** (optional): In `index.html` in das jeweilige `<span class="price"></span>` schreiben,
    z. B. `<span class="price">14,90 €</span>`. Leere Preisfelder werden automatisch ausgeblendet.
 4. **Fotos** (optional): Nur eigene Fotos des Restaurants verwenden – Bilder aus Google-Bewertungen gehören den jeweiligen Gästen.
+5. **Vorschaubild**: Sobald die Website eine Adresse hat, in `index.html` bei `og:image` die volle URL eintragen
+   (z. B. `https://www.dalmatia-rodgau.de/assets/img/share.jpg`) – WhatsApp und Facebook brauchen eine vollständige Adresse.
+
+## Urlaub, Feiertage, Sonderzeiten
+
+In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
+
+```js
+{ von: "2027-08-02", bis: "2027-08-16", zeiten: [], hinweis: "Betriebsurlaub" },
+{ von: "2026-12-24", bis: "2026-12-24", zeiten: ["11:30-14:30"], hinweis: "Heiligabend nur mittags" }
+```
+
+- Ab `hinweisTageVorher` Tagen (Standard 14) erscheint oben ein Hinweis-Banner.
+- „Jetzt geöffnet“, die Tages-Zeitleiste und die Wochenansicht berücksichtigen die Ausnahmen automatisch.
+- Gesetzliche Feiertage in Hessen werden automatisch erkannt. Ohne eigenen Eintrag steht dort
+  „Feiertag – Zeiten können abweichen“ (die Balken sind dann schraffiert).
+- Für Google werden Ausnahmen als `specialOpeningHoursSpecification` mitgeliefert.
+
+## Speisekarte drucken
+
+Unter der Speisekarte gibt es den Knopf „Speisekarte drucken / als PDF speichern“. Er druckt nur die Karte,
+passend auf eine A4-Seite, mit Adresse, Telefon und Öffnungszeiten. Im Druckdialog „Als PDF speichern“
+wählen, um eine PDF-Datei zu erhalten.
 
 ## Datenschutz
 
