@@ -7,11 +7,15 @@ Kein Build-Schritt nötig: Ordner auf einen beliebigen Webspace hochladen, ferti
 index.html          Startseite (Speisekarte, Lexikon, Öffnungszeiten, Anfahrt, Fragen)
 impressum.html      Impressum (Vorlage, muss ergänzt werden)
 datenschutz.html    Datenschutzerklärung (Vorlage, muss ergänzt werden)
+404.html            Fehlerseite „Seite nicht gefunden“ (ohne externe Dateien)
+robots.txt          Erlaubt Suchmaschinen das Indexieren
+.htaccess           Für Apache-Webhoster: 404-Seite, Komprimierung, Browser-Cache
 assets/css/         Stylesheet
 assets/js/oeffnungszeiten.js   ÖFFNUNGSZEITEN, Urlaub & Sonderzeiten – die einzige Stelle zum Ändern
 assets/js/main.js   Öffnungsstatus, Zeitleisten, Hinweis-Banner, Feiertage, Drucken, Mobilmenü
 assets/fonts/       Lokal eingebundene Schriften (Fraunces, Figtree – SIL OFL)
-assets/img/         Favicon, iPhone-Icon, Vorschaubild für WhatsApp/Facebook (share.jpg)
+assets/img/         Favicon, iPhone-Icon, Vorschaubild für WhatsApp/Facebook (share.jpg),
+                    Lageplan der Ortsmitte (lageplan.svg)
 ```
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.
@@ -25,8 +29,11 @@ Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
   eine Mittagspause (11:30–14:30 und 17:00–22:00), OpenStreetMap hat sogar ganz andere Zeiten.
   Auf der Website steht Sonntag durchgehend 11:30–22:00 – bitte beim Restaurant bestätigen.
 - Ausstattung, Service, Kinder, Parken usw.: Google-Unternehmensprofil
-- Lage (direkt am Rathaus Rodgau, S-Bahn Rodgau-Jügesheim ca. 350 m, Bushaltestelle Rodgau-Passage ca. 170 m),
-  Stufen am Eingang und vegetarische Gerichte: OpenStreetMap (vegetarisch zusätzlich Speisekartenweb)
+- Lage, Stufen am Eingang und vegetarische Gerichte: OpenStreetMap (vegetarisch zusätzlich Speisekartenweb)
+- Lageplan und Fußwege: aus OpenStreetMap-Daten (Stand 26.09.2026) gezeichnet. Die Fußwege wurden über das
+  Wegenetz berechnet: S-Bahn Rodgau-Jügesheim → Restaurant rund 590 m (ca. 7–8 Min.),
+  Bushaltestelle Rodgau-Passage → Restaurant rund 300 m (ca. 4 Min.), gerechnet mit 80 m pro Minute.
+  Die Quellenangabe „© OpenStreetMap-Mitwirkende (ODbL)“ unter der Karte muss stehen bleiben.
 - Gerichte: Namen aus den Fotos im Google-Profil und von speisekarte.menu (Cordon Bleu, Dalmatia-Teller,
   Mediterraner Teller, Kartoffelbrei, Calamari; dort auch: veganes Angebot sehr begrenzt). Preise waren online nirgends zu finden.
 - Lexikon (Aussprache, Begriffe) und Dalmatien-Text: allgemeines Wissen, keine Aussagen über das Restaurant
@@ -65,7 +72,19 @@ Unter der Speisekarte gibt es den Knopf „Speisekarte drucken / als PDF speiche
 passend auf eine A4-Seite, mit Adresse, Telefon und Öffnungszeiten. Im Druckdialog „Als PDF speichern“
 wählen, um eine PDF-Datei zu erhalten.
 
+## Sicherheitsnetz bei Tippfehlern
+
+Enthält `oeffnungszeiten.js` einen Fehler (z. B. ein fehlendes Komma), zeigt die Website statt falscher
+Zeiten den Hinweis „Öffnungszeiten telefonisch: 06106 2789882“. Einzelne falsche Einträge (z. B. „25:00“
+oder der 30. Februar) werden übersprungen. Details stehen in der Browser-Konsole (F12).
+
 ## Datenschutz
 
 Keine Cookies, kein Tracking, keine eingebetteten Karten oder Fremd-Schriften.
-Google Maps und Instagram sind nur verlinkt.
+Der Lageplan ist eine lokale Bilddatei; Google Maps und Instagram sind nur verlinkt.
+
+## Hosting
+
+- Alle Dateien und Ordner hochladen (auch die unsichtbare Datei `.htaccess`).
+- Die 404-Seite verlinkt auf `/` – sie funktioniert am besten, wenn die Website direkt unter der Domain liegt
+  (z. B. `https://www.dalmatia-rodgau.de/`), nicht in einem Unterordner.
