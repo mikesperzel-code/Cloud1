@@ -4,11 +4,109 @@
   "use strict";
 
   var DAY_KEYS = ["sonntag", "montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag"];
-  var DAY_NAMES = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  var DAY_SHORT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
   var SCHEMA_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
-  var PHONE = "06106 2789882";
+
+  /* ---------- Sprache (Deutsch oder Englisch mit ?lang=en, siehe i18n.js) ---------- */
+
+  var EN = window.DALMATIA_LANG === "en";
+  var LOCALE = EN ? "en-GB" : "de-DE";
+  var DAY_NAMES = EN
+    ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    : ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  var DAY_SHORT = EN ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  var PHONE = EN ? "+49 6106 2789882" : "06106 2789882";
+  var HOLIDAYS_EN = {
+    "Neujahr": "New Year’s Day", "Karfreitag": "Good Friday", "Ostersonntag": "Easter Sunday", "Ostermontag": "Easter Monday",
+    "Tag der Arbeit": "Labour Day", "Christi Himmelfahrt": "Ascension Day", "Pfingstsonntag": "Whit Sunday",
+    "Pfingstmontag": "Whit Monday", "Fronleichnam": "Corpus Christi", "Tag der Deutschen Einheit": "German Unity Day",
+    "1. Weihnachtstag": "Christmas Day", "2. Weihnachtstag": "Boxing Day"
+  };
+  var T = EN ? {
+    phoneHours: "Opening hours by phone: ",
+    openUntil: function (t) { return "Open now · until " + t; },
+    openUntilShort: function (t) { return "Open until " + t; },
+    holidayToday: function (n) { return "Public holiday today (" + n + ") · hours may differ"; },
+    holidayShort: "Public holiday",
+    opensToday: function (t) { return "Closed · opens today at " + t; },
+    opensAtShort: function (t) { return "Opens at " + t; },
+    closedToday: function (note) { return "Closed today" + (note ? " (" + note + ")" : ""); },
+    closed: "Closed",
+    opensWhen: function (prefix, k, wd, n, t) {
+      var when = k === 1 ? "tomorrow" : "on " + DAY_NAMES[wd] + (k < 7 ? "" : ", " + fmtShort(n));
+      return prefix + " · opens " + when + " at " + t;
+    },
+    holidayHint: " (public holiday – hours may differ)",
+    now: function (t) { return "Now: " + t; },
+    restDay: "Closed",
+    noteHoliday: function (d, name) { return d + ": " + name + " – hours may differ"; },
+    noteException: function (d, note, slots) { return d + ": " + (note ? note + " – " : "") + (slots ? "open " + slots : "closed"); },
+    today: function (day) { return "Today, " + day; },
+    summaryClosed: "closed",
+    noticeClosedActive: function (title, isToday, until) { return title + ": We are closed " + (isToday ? "today" : "until " + until + " (inclusive)") + "."; },
+    noticeClosed: function (title, range) { return title + ": We are closed " + range + "."; },
+    noticeSpecial: function (title, when, slots) { return title + ": " + when + " open " + slots + "."; },
+    noticeDefaultClosed: "Notice",
+    noticeDefaultSpecial: "Changed opening hours",
+    todayWord: "today",
+    rangeSame: function (d) { return "on " + d; },
+    rangeMonth: function (a, b) { return "from " + a + " to " + b; },
+    range: function (a, b) { return "from " + a + " to " + b; },
+    duration: function (h, m) { return m ? h + " h " + m + " min" : h + " h"; },
+    tip: function (a, b) { return a + " – " + b; },
+    tipSub: function (day, dur) { return day + " · open " + dur; },
+    and: " and ",
+    dcException: function (note, slots) { return (note ? note + ": " : "") + (slots ? "open " + slots + "." : "closed."); },
+    dcHoliday: function (name, slots) { return name + " (public holiday). Usually open " + slots + " – hours may differ on public holidays, please call ahead."; },
+    dcOpen: function (slots) { return "Open " + slots + "."; },
+    dcClosed: "Closed on this day (rest day).",
+    dcPast: "This date is in the past. ",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    menuName: "Menu"
+  } : {
+    phoneHours: "Öffnungszeiten telefonisch: ",
+    openUntil: function (t) { return "Jetzt geöffnet · bis " + t + " Uhr"; },
+    openUntilShort: function (t) { return "Geöffnet bis " + t; },
+    holidayToday: function (n) { return "Heute Feiertag (" + n + ") · Zeiten können abweichen"; },
+    holidayShort: "Heute Feiertag",
+    opensToday: function (t) { return "Geschlossen · öffnet heute um " + t + " Uhr"; },
+    opensAtShort: function (t) { return "Öffnet um " + t; },
+    closedToday: function (note) { return "Heute geschlossen" + (note ? " (" + note + ")" : ""); },
+    closed: "Geschlossen",
+    opensWhen: function (prefix, k, wd, n, t) {
+      var when = k === 1 ? "morgen" : k < 7 ? DAY_NAMES[wd] : DAY_NAMES[wd] + ", " + fmtShort(n) + ",";
+      return prefix + " · öffnet " + when + " um " + t + " Uhr";
+    },
+    holidayHint: " (Feiertag – Zeiten können abweichen)",
+    now: function (t) { return "Jetzt: " + t + " Uhr"; },
+    restDay: "Ruhetag",
+    noteHoliday: function (d, name) { return d + ": " + name + " – Zeiten können abweichen"; },
+    noteException: function (d, note, slots) { return d + ": " + (note ? note + " – " : "") + (slots ? "geöffnet " + slots + " Uhr" : "geschlossen"); },
+    today: function (day) { return "Heute, " + day; },
+    summaryClosed: "Ruhetag",
+    noticeClosedActive: function (title, isToday, until) { return title + ": Wir haben " + (isToday ? "heute" : "bis einschließlich " + until) + " geschlossen."; },
+    noticeClosed: function (title, range) { return title + ": Wir haben " + range + " geschlossen."; },
+    noticeSpecial: function (title, when, slots) { return title + ": " + when + " geöffnet von " + slots + " Uhr."; },
+    noticeDefaultClosed: "Hinweis",
+    noticeDefaultSpecial: "Geänderte Öffnungszeiten",
+    todayWord: "heute",
+    rangeSame: function (d) { return "am " + d; },
+    rangeMonth: function (a, b) { return "vom " + a + ". bis " + b; },
+    range: function (a, b) { return "vom " + a + " bis " + b; },
+    duration: function (h, m) { return m ? h + " Std. " + m + " Min." : h + " Std."; },
+    tip: function (a, b) { return a + " – " + b + " Uhr"; },
+    tipSub: function (day, dur) { return day + " · " + dur + " geöffnet"; },
+    and: " und ",
+    dcException: function (note, slots) { return (note ? note + ": " : "") + (slots ? "geöffnet " + slots + " Uhr." : "geschlossen."); },
+    dcHoliday: function (name, slots) { return name + " (Feiertag). Regulär geöffnet " + slots + " Uhr – an Feiertagen können die Zeiten abweichen, bitte kurz anrufen."; },
+    dcOpen: function (slots) { return "Geöffnet " + slots + " Uhr."; },
+    dcClosed: "Ruhetag – an diesem Tag ist geschlossen.",
+    dcPast: "Dieses Datum liegt in der Vergangenheit. ",
+    menuOpen: "Menü öffnen",
+    menuClose: "Menü schließen",
+    menuName: "Speisekarte"
+  };
 
   /* Sichtbarer Bereich der Zeitleisten: 10:00 bis 24:00 Uhr */
   var SCALE_START = 10 * 60;
@@ -98,7 +196,8 @@
       return null;
     }
     if (to < from) warn("Ausnahme endet vor ihrem Beginn – bitte von/bis prüfen:", e);
-    return { from: Math.min(from, to), to: Math.max(from, to), slots: parseSlots(e.zeiten), note: String(e.hinweis || "").trim() };
+    var note = EN && e.hinweisEn ? e.hinweisEn : e.hinweis;
+    return { from: Math.min(from, to), to: Math.max(from, to), slots: parseSlots(e.zeiten), note: String(note || "").trim() };
   }).filter(Boolean);
 
   var NOTICE_DAYS = typeof CFG.hinweisTageVorher === "number" && CFG.hinweisTageVorher >= 0 ? CFG.hinweisTageVorher : 14;
@@ -131,7 +230,10 @@
     list[dayNumber(y, 12, 26)] = "2. Weihnachtstag";
     return (holidayCache[y] = list);
   }
-  function holidayName(n) { return holidaysOf(dateOf(n).getUTCFullYear())[n] || null; }
+  function holidayName(n) {
+    var name = holidaysOf(dateOf(n).getUTCFullYear())[n] || null;
+    return name && EN ? HOLIDAYS_EN[name] || name : name;
+  }
 
   /* Öffnungszeiten für einen bestimmten Tag – Ausnahmen gehen vor, Feiertage werden markiert */
   function hoursFor(n) {
@@ -148,27 +250,31 @@
 
   /* ---------- Formatierung ---------- */
 
-  var longDate = null;
-  try { longDate = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", timeZone: "UTC" }); } catch (e) { /* Fallback unten */ }
+  var longDate = null, shortDate = null;
+  try {
+    longDate = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", timeZone: "UTC" });
+    shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  } catch (e) { /* Fallback unten */ }
 
   function fmtLong(n) {
     var d = dateOf(n);
     return longDate ? longDate.format(d) : d.getUTCDate() + "." + (d.getUTCMonth() + 1) + ".";
   }
-  function fmtShort(n) { var d = dateOf(n); return d.getUTCDate() + "." + (d.getUTCMonth() + 1) + "."; }
+  function fmtShort(n) {
+    var d = dateOf(n);
+    if (EN && shortDate) return shortDate.format(d);
+    return d.getUTCDate() + "." + (d.getUTCMonth() + 1) + ".";
+  }
   function fmtSlots(slots, sep) { return slots.map(function (s) { return s.label; }).join(sep || " · "); }
   function fmtRange(from, to) {
-    if (from === to) return "am " + fmtLong(from);
+    if (from === to) return T.rangeSame(fmtLong(from));
     var a = dateOf(from), b = dateOf(to);
     if (a.getUTCMonth() === b.getUTCMonth() && a.getUTCFullYear() === b.getUTCFullYear()) {
-      return "vom " + a.getUTCDate() + ". bis " + fmtLong(to);
+      return T.rangeMonth(a.getUTCDate(), fmtLong(to));
     }
-    return "vom " + fmtLong(from) + " bis " + fmtLong(to);
+    return T.range(fmtLong(from), fmtLong(to));
   }
-  function formatDuration(minutes) {
-    var h = Math.floor(minutes / 60), m = minutes % 60;
-    return m ? h + " Std. " + m + " Min." : h + " Std.";
-  }
+  function formatDuration(minutes) { return T.duration(Math.floor(minutes / 60), minutes % 60); }
 
   /* Aktuelle Zeit in Rodgau (Europe/Berlin), unabhängig von der Zeitzone des Besuchers */
   function nowInBerlin() {
@@ -189,50 +295,46 @@
   /* ---------- „Jetzt geöffnet“ ---------- */
 
   function openStatus(now) {
-    if (!CONFIG_OK) return { state: "unknown", text: "Öffnungszeiten telefonisch: " + PHONE, short: PHONE };
+    if (!CONFIG_OK) return { state: "unknown", text: T.phoneHours + PHONE, short: PHONE };
 
     /* läuft noch eine Öffnungszeit von gestern über Mitternacht? */
     var yesterday = hoursFor(now.n - 1);
     for (var y = 0; y < yesterday.slots.length; y++) {
       var ys = yesterday.slots[y];
       if (ys.to > 1440 && now.minutes < ys.to - 1440) {
-        return { state: "open", text: "Jetzt geöffnet · bis " + hhmm(ys.to) + " Uhr", short: "Geöffnet bis " + hhmm(ys.to) };
+        return { state: "open", text: T.openUntil(hhmm(ys.to)), short: T.openUntilShort(hhmm(ys.to)) };
       }
     }
 
     var today = hoursFor(now.n);
     if (today.kind === "holiday") {
-      return { state: "unknown", text: "Heute Feiertag (" + today.note + ") · Zeiten können abweichen", short: "Heute Feiertag" };
+      return { state: "unknown", text: T.holidayToday(today.note), short: T.holidayShort };
     }
     for (var i = 0; i < today.slots.length; i++) {
       var s = today.slots[i];
       if (now.minutes >= s.from && now.minutes < s.to) {
-        return { state: "open", text: "Jetzt geöffnet · bis " + hhmm(s.to) + " Uhr", short: "Geöffnet bis " + hhmm(s.to) };
+        return { state: "open", text: T.openUntil(hhmm(s.to)), short: T.openUntilShort(hhmm(s.to)) };
       }
     }
     for (var j = 0; j < today.slots.length; j++) {
       if (today.slots[j].from > now.minutes) {
         var at = hhmm(today.slots[j].from);
-        return { state: "closed", text: "Geschlossen · öffnet heute um " + at + " Uhr", short: "Öffnet um " + at };
+        return { state: "closed", text: T.opensToday(at), short: T.opensAtShort(at) };
       }
     }
-    var prefix = today.kind === "exception" && !today.slots.length
-      ? "Heute geschlossen" + (today.note ? " (" + today.note + ")" : "")
-      : "Geschlossen";
+    var prefix = today.kind === "exception" && !today.slots.length ? T.closedToday(today.note) : T.closed;
     for (var k = 1; k <= 90; k++) {
       var h = hoursFor(now.n + k);
       if (h.slots.length) {
-        var wd = weekdayOf(now.n + k);
-        var when = k === 1 ? "morgen" : k < 7 ? DAY_NAMES[wd] : DAY_NAMES[wd] + ", " + fmtShort(now.n + k) + ",";
-        var hint = h.kind === "holiday" ? " (Feiertag – Zeiten können abweichen)" : "";
+        var hint = h.kind === "holiday" ? T.holidayHint : "";
         return {
           state: "closed",
-          text: prefix + " · öffnet " + when + " um " + hhmm(h.slots[0].from) + " Uhr" + hint,
-          short: "Geschlossen"
+          text: T.opensWhen(prefix, k, weekdayOf(now.n + k), now.n + k, hhmm(h.slots[0].from)) + hint,
+          short: T.closed
         };
       }
     }
-    return { state: "closed", text: prefix, short: "Geschlossen" };
+    return { state: "closed", text: prefix, short: T.closed };
   }
 
   /* ---------- Zeitleisten ---------- */
@@ -261,7 +363,7 @@
     if (opts.now && opts.now.minutes >= SCALE_START && opts.now.minutes <= SCALE_END) {
       var marker = el("span", "now");
       marker.style.left = toPercent(opts.now.minutes) + "%";
-      marker.title = "Jetzt: " + hhmm(opts.now.minutes) + " Uhr";
+      marker.title = T.now(hhmm(opts.now.minutes));
       track.appendChild(marker);
     }
   }
@@ -283,7 +385,7 @@
       track.setAttribute("aria-hidden", "true");
       track.setAttribute("data-track", "");
       row.appendChild(track);
-      row.appendChild(el("span", "week-time", slots.length ? fmtSlots(slots) : "Ruhetag"));
+      row.appendChild(el("span", "week-time", slots.length ? fmtSlots(slots) : T.restDay));
 
       /* weicht der entsprechende Tag in den nächsten 7 Tagen ab? */
       var date = now.n + ((d - todayWd + 7) % 7);
@@ -293,10 +395,9 @@
         var note;
         if (h.kind === "holiday") {
           anyHoliday = true;
-          note = DAY_SHORT[d] + ", " + fmtShort(date) + ": " + h.note + " – Zeiten können abweichen";
+          note = T.noteHoliday(DAY_SHORT[d] + ", " + fmtShort(date), h.note);
         } else {
-          note = DAY_SHORT[d] + ", " + fmtShort(date) + ": " + (h.note ? h.note + " – " : "") +
-            (h.slots.length ? "geöffnet " + fmtSlots(h.slots, " & ") + " Uhr" : "geschlossen");
+          note = T.noteException(DAY_SHORT[d] + ", " + fmtShort(date), h.note, h.slots.length ? fmtSlots(h.slots, " & ") : "");
         }
         row.appendChild(el("span", "week-note week-note-" + h.kind, note));
         row.setAttribute("data-override", h.kind);
@@ -329,12 +430,12 @@
     var todayLabel = document.querySelector("[data-today-label]");
     if (todayLabel) {
       var extra = today.note ? " · " + today.note : "";
-      todayLabel.textContent = "Heute, " + DAY_NAMES[weekdayOf(now.n)] + extra;
+      todayLabel.textContent = T.today(DAY_NAMES[weekdayOf(now.n)]) + extra;
     }
     var todayEl = document.querySelector("[data-today-hours]");
     if (todayEl) {
       todayEl.textContent = "";
-      if (!today.slots.length) todayEl.textContent = today.kind === "exception" ? "Geschlossen" : "Ruhetag";
+      if (!today.slots.length) todayEl.textContent = today.kind === "exception" ? T.closed : T.restDay;
       today.slots.forEach(function (slot, i) {
         if (i) todayEl.appendChild(document.createElement("br"));
         todayEl.appendChild(document.createTextNode(hhmm(slot.from) + " – " + hhmm(slot.to)));
@@ -375,7 +476,7 @@
     });
     return groups.map(function (g) {
       var days = g.days.length > 1 ? DAY_SHORT[g.days[0]] + "–" + DAY_SHORT[g.days[g.days.length - 1]] : DAY_SHORT[g.days[0]];
-      return days + " " + (g.key || "Ruhetag");
+      return days + " " + (g.key || T.summaryClosed);
     });
   }
 
@@ -416,7 +517,7 @@
       });
       if (title && items.length) sections.push({ "@type": "MenuSection", name: title.textContent.trim(), hasMenuItem: items });
     });
-    return sections.length ? { "@type": "Menu", name: "Speisekarte", inLanguage: "de", hasMenuSection: sections } : null;
+    return sections.length ? { "@type": "Menu", name: T.menuName, inLanguage: EN ? "en" : "de", hasMenuSection: sections } : null;
   }
 
   function updateStructuredData(now) {
@@ -473,13 +574,11 @@
 
     var texts = upcoming.slice(0, 2).map(function (e) {
       var closed = !e.slots.length;
-      var title = e.note || (closed ? "Hinweis" : "Geänderte Öffnungszeiten");
+      var title = e.note || (closed ? T.noticeDefaultClosed : T.noticeDefaultSpecial);
       var active = e.from <= now.n;
-      if (closed && active) {
-        return title + ": Wir haben " + (e.to === now.n ? "heute" : "bis einschließlich " + fmtLong(e.to)) + " geschlossen.";
-      }
-      if (closed) return title + ": Wir haben " + fmtRange(e.from, e.to) + " geschlossen.";
-      return title + ": " + (active && e.to === now.n ? "heute" : fmtRange(e.from, e.to)) + " geöffnet von " + fmtSlots(e.slots, " & ") + " Uhr.";
+      if (closed && active) return T.noticeClosedActive(title, e.to === now.n, fmtLong(e.to));
+      if (closed) return T.noticeClosed(title, fmtRange(e.from, e.to));
+      return T.noticeSpecial(title, active && e.to === now.n ? T.todayWord : fmtRange(e.from, e.to), fmtSlots(e.slots, " & "));
     });
     var message = texts.join(" ");
 
@@ -500,21 +599,18 @@
 
   var fullDate = null;
   try {
-    fullDate = new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    fullDate = new Intl.DateTimeFormat(LOCALE, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   } catch (e) { /* Fallback unten */ }
 
   function describeDate(n, today) {
     var h = hoursFor(n);
     var label = fullDate ? fullDate.format(dateOf(n)) : DAY_NAMES[weekdayOf(n)] + ", " + fmtShort(n);
     var text;
-    if (h.kind === "exception") {
-      text = (h.note ? h.note + ": " : "") + (h.slots.length ? "geöffnet " + fmtSlots(h.slots, " und ") + " Uhr." : "geschlossen.");
-    } else if (h.kind === "holiday") {
-      text = h.note + " (Feiertag). Regulär geöffnet " + fmtSlots(h.slots, " und ") + " Uhr – an Feiertagen können die Zeiten abweichen, bitte kurz anrufen.";
-    } else {
-      text = h.slots.length ? "Geöffnet " + fmtSlots(h.slots, " und ") + " Uhr." : "Ruhetag – an diesem Tag ist geschlossen.";
-    }
-    if (n < today) text = "Dieses Datum liegt in der Vergangenheit. " + text;
+    var slots = fmtSlots(h.slots, T.and);
+    if (h.kind === "exception") text = T.dcException(h.note, h.slots.length ? slots : "");
+    else if (h.kind === "holiday") text = T.dcHoliday(h.note, slots);
+    else text = h.slots.length ? T.dcOpen(slots) : T.dcClosed;
+    if (n < today) text = T.dcPast + text;
     return { label: label, text: text, open: h.slots.length > 0 };
   }
 
@@ -559,8 +655,8 @@
     activeSeg = seg;
     seg.classList.add("is-active");
     tip.textContent = "";
-    tip.appendChild(el("strong", null, seg.getAttribute("data-from") + " – " + seg.getAttribute("data-to") + " Uhr"));
-    tip.appendChild(el("span", null, seg.getAttribute("data-label") + " · " + formatDuration(parseInt(seg.getAttribute("data-minutes"), 10)) + " geöffnet"));
+    tip.appendChild(el("strong", null, T.tip(seg.getAttribute("data-from"), seg.getAttribute("data-to"))));
+    tip.appendChild(el("span", null, T.tipSub(seg.getAttribute("data-label"), formatDuration(parseInt(seg.getAttribute("data-minutes"), 10)))));
     var box = week.getBoundingClientRect();
     var r = seg.getBoundingClientRect();
     tip.hidden = false;
@@ -631,7 +727,7 @@
     var setOpen = function (open) {
       nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      if (label) label.textContent = open ? "Menü schließen" : "Menü öffnen";
+      if (label) label.textContent = open ? T.menuClose : T.menuOpen;
     };
     toggle.addEventListener("click", function () {
       setOpen(toggle.getAttribute("aria-expanded") !== "true");
@@ -690,6 +786,21 @@
     }, { rootMargin: "0px 0px -8% 0px" });
     document.querySelectorAll(".reveal").forEach(function (node) { reveal.observe(node); });
     document.documentElement.classList.add("js-reveal");
+    /* Sicherheitsnetz: nach schnellem Scrollen oder Sprüngen alles zeigen, was schon erreicht wurde */
+    var sweepTimer = null;
+    var sweep = function () {
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (node) {
+        if (node.getBoundingClientRect().top < window.innerHeight) {
+          node.classList.add("is-visible");
+          reveal.unobserve(node);
+        }
+      });
+    };
+    window.addEventListener("scroll", function () {
+      clearTimeout(sweepTimer);
+      sweepTimer = setTimeout(sweep, 120);
+    }, { passive: true });
+    window.addEventListener("hashchange", sweep);
   }
 
   /* ---------- Jahr im Footer ---------- */

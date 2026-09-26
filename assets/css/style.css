@@ -307,6 +307,27 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .site-nav ul a[aria-current="true"]::after { transform: scaleX(1); }
 .site-nav ul a[aria-current="true"] { color: var(--red-dark); }
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--stone-4);
+  border-radius: 999px;
+  color: var(--sea-deep);
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+.lang-switch:hover { border-color: var(--red); color: var(--red-dark); }
+@media (max-width: 900px) {
+  .site-nav .lang-switch { align-self: flex-start; order: -2; }
+}
+
 .header-status.status {
   display: none;
   font-size: .85rem;

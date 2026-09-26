@@ -25,11 +25,12 @@ window.DALMATIA_ZEITEN = {
      von / bis:  Datum als "JJJJ-MM-TT" (bei einem einzelnen Tag beides gleich)
      zeiten:     [] = geschlossen, oder z. B. ["11:30-14:30"]
      hinweis:    kurzer Text für das Banner oben auf der Seite
+     hinweisEn:  (freiwillig) derselbe Text auf Englisch für die englische Version
 
      Zum Aktivieren eines Beispiels die zwei Schrägstriche // am Zeilenanfang entfernen. */
   ausnahmen: [
     // { von: "2026-12-24", bis: "2026-12-24", zeiten: ["11:30-14:30"], hinweis: "Heiligabend nur mittags" },
-    // { von: "2027-08-02", bis: "2027-08-16", zeiten: [], hinweis: "Betriebsurlaub" }
+    // { von: "2027-08-02", bis: "2027-08-16", zeiten: [], hinweis: "Betriebsurlaub", hinweisEn: "Summer holiday" }
   ],
 
   /* So viele Tage vor einer Ausnahme erscheint oben das Hinweis-Banner. */

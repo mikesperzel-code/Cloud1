@@ -14,6 +14,8 @@ site.webmanifest    Name und Symbol, wenn jemand die Seite auf den Handy-Startbi
 assets/css/         Stylesheet
 assets/js/oeffnungszeiten.js   ÖFFNUNGSZEITEN, Urlaub & Sonderzeiten – die einzige Stelle zum Ändern
 assets/js/main.js   Öffnungsstatus, Zeitleisten, Hinweis-Banner, Feiertage, Drucken, Mobilmenü
+assets/js/i18n-en.js  Englische Übersetzungen (deutscher Text → englischer Text)
+assets/js/i18n.js   Schaltet mit ?lang=en auf Englisch um
 assets/fonts/       Lokal eingebundene Schriften (Fraunces, Figtree – SIL OFL)
 assets/img/         Favicon und App-Symbole, Vorschaubild für WhatsApp/Facebook (share.jpg),
                     Lageplan der Ortsmitte (lageplan.svg), Zeichnungen der beliebten Gerichte (gericht-*.svg)
@@ -68,6 +70,19 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 - Gesetzliche Feiertage in Hessen werden automatisch erkannt. Ohne eigenen Eintrag steht dort
   „Feiertag – Zeiten können abweichen“ (die Balken sind dann schraffiert).
 - Für Google werden Ausnahmen als `specialOpeningHoursSpecification` mitgeliefert.
+
+## Englische Version
+
+- Oben in der Navigation gibt es den Knopf **EN** bzw. **DE**. Die englische Seite ist `index.html?lang=en`.
+- Die deutsche Seite bleibt die einzige Quelle: Speisekarte und Preise werden nur in `index.html` gepflegt.
+  Preise erscheinen automatisch auch in der englischen Version.
+- Die Übersetzungen stehen in `assets/js/i18n-en.js` – links der deutsche Text, rechts der englische.
+  Wird ein deutscher Text geändert oder ein neues Gericht eingefügt, erscheint auf der englischen Seite
+  so lange der deutsche Text, bis die Übersetzung ergänzt ist. Es kann also nichts Falsches angezeigt werden.
+  Welche Texte noch fehlen, steht in der Browser-Konsole (F12) unter „Englisch: noch nicht übersetzt“.
+- Öffnungsstatus, Wochentage, Feiertage und Datumsangaben werden automatisch englisch angezeigt.
+  Für Urlaubshinweise kann in `oeffnungszeiten.js` zusätzlich `hinweisEn` eingetragen werden.
+- Impressum und Datenschutz bleiben deutsch (das ist rechtlich in Ordnung).
 
 ## Kleine Extras
 
