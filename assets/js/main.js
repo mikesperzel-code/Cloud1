@@ -694,6 +694,19 @@
   updateStructuredData(start);
   update();
   setupDatecheck(start);
+
+  /* Schnittstelle für den Bestellzettel (assets/js/cart.js) */
+  window.DALMATIA_HOURS = {
+    ok: CONFIG_OK,
+    now: nowInBerlin,
+    hoursFor: hoursFor,
+    weekdayOf: weekdayOf,
+    hhmm: hhmm,
+    dayNames: DAY_NAMES,
+    fmtShort: fmtShort,
+    phone: PHONE,
+    en: EN
+  };
   setInterval(update, 60 * 1000);
   /* nach dem Aufwachen eines Tabs sofort aktualisieren */
   document.addEventListener("visibilitychange", function () { if (!document.hidden) update(); });

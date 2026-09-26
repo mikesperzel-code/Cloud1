@@ -153,7 +153,6 @@ window.DALMATIA_EN = {
   "Kann ich mit einer größeren Gruppe kommen?": "Can I come with a larger group?",
   "Ja, das Dalmatia ist gut für Gruppen geeignet. Bitte reservieren Sie in diesem Fall vorher telefonisch.": "Yes, Dalmatia is well suited to groups. Please book ahead by phone.",
   "Gibt es Essen zum Mitnehmen?": "Can I get food to take away?",
-  "Ja, Speisen gibt es auch zum Mitnehmen. Fragen Sie einfach telefonisch nach.": "Yes, dishes are also available to take away. Just ask us on the phone.",
   "Gibt es vegetarische Gerichte?": "Are there vegetarian dishes?",
   "Ja, es gibt auch vegetarische Gerichte. Fragen Sie am besten nach der aktuellen Auswahl.": "Yes, there are vegetarian dishes too. Best ask about the current selection.",
   "Gibt es vegane Gerichte?": "Are there vegan dishes?",
@@ -186,5 +185,7 @@ window.DALMATIA_EN = {
   "Tisch reservieren: 06106 2789882 anrufen": "Book a table: call +49 6106 2789882",
   "Kategorien der Speisekarte": "Menu categories",
   "Schnellzugriff": "Quick access",
-  "Lageplan der Ortsmitte von Jügesheim: Das Restaurant Dalmatia liegt in der Hintergasse 15 direkt neben dem Rathaus. Die S-Bahn-Station Rodgau-Jügesheim liegt rund 600 Meter Fußweg westlich, die Bushaltestelle Rodgau-Passage rund 300 Meter nordöstlich.": "Map of the centre of Jügesheim: Restaurant Dalmatia is at Hintergasse 15, right next to the town hall. Rodgau-Jügesheim S-Bahn station is about 600 metres’ walk to the west, the Rodgau-Passage bus stop about 300 metres to the north-east."
+  "Lageplan der Ortsmitte von Jügesheim: Das Restaurant Dalmatia liegt in der Hintergasse 15 direkt neben dem Rathaus. Die S-Bahn-Station Rodgau-Jügesheim liegt rund 600 Meter Fußweg westlich, die Bushaltestelle Rodgau-Passage rund 300 Meter nordöstlich.": "Map of the centre of Jügesheim: Restaurant Dalmatia is at Hintergasse 15, right next to the town hall. Rodgau-Jügesheim S-Bahn station is about 600 metres’ walk to the west, the Rodgau-Passage bus stop about 300 metres to the north-east.",
+  "Ja, Speisen gibt es auch zum Mitnehmen. Tipp: Stellen Sie sich mit „+“ in der Speisekarte einen Bestellzettel zusammen und rufen Sie uns dann an.": "Yes, dishes are also available to take away. Tip: put together an order list with “+” on the menu, then give us a call.",
+  "Tipp: Mit „+“ stellen Sie sich einen Bestellzettel zum Abholen zusammen – bestellt wird dann telefonisch.": "Tip: use “+” to put together an order list for pick-up – you then order by phone."
 };

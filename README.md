@@ -16,9 +16,11 @@ assets/js/oeffnungszeiten.js   ÖFFNUNGSZEITEN, Urlaub & Sonderzeiten – die ei
 assets/js/main.js   Öffnungsstatus, Zeitleisten, Hinweis-Banner, Feiertage, Drucken, Mobilmenü
 assets/js/i18n-en.js  Englische Übersetzungen (deutscher Text → englischer Text)
 assets/js/i18n.js   Schaltet mit ?lang=en auf Englisch um
+assets/js/cart.js   Bestellzettel zum Abholen (Warenkorb)
 assets/fonts/       Lokal eingebundene Schriften (Fraunces, Figtree – SIL OFL)
 assets/img/         Favicon und App-Symbole, Vorschaubild für WhatsApp/Facebook (share.jpg),
-                    Lageplan der Ortsmitte (lageplan.svg), Zeichnungen der beliebten Gerichte (gericht-*.svg)
+                    Lageplan der Ortsmitte (lageplan.svg), Zeichnungen der beliebten Gerichte (gericht-*.svg),
+                    Olivenzweig (olive.svg)
 ```
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.
@@ -71,6 +73,20 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
   „Feiertag – Zeiten können abweichen“ (die Balken sind dann schraffiert).
 - Für Google werden Ausnahmen als `specialOpeningHoursSpecification` mitgeliefert.
 
+## Bestellzettel (Warenkorb zum Abholen)
+
+- Neben jedem Gericht (außer Getränken) gibt es einen „+“-Knopf, auch auf den Karten „Beliebt bei unseren Gästen“.
+  Sobald etwas ausgewählt ist, erscheint unten rechts der Knopf **Bestellzettel** mit der Anzahl.
+- Im Bestellzettel: Mengen ändern, **Wunsch-Abholzeit** (aus den Öffnungszeiten berechnet: frühestens in
+  30 Minuten, im 15-Minuten-Takt, Feiertage und Urlaub werden berücksichtigt) und **Anmerkungen**.
+- Bestellt wird **telefonisch**: „Anrufen & bestellen“ wählt die Nummer, „Liste kopieren“ bzw. „Teilen“ gibt
+  die Auswahl als Text weiter. Es ist bewusst **keine Online-Bestellung** – dafür bräuchte es Preise,
+  einen Bestellweg (z. B. E-Mail oder Bestellsystem), die Zustimmung des Restaurants und die gesetzlichen
+  Pflichtangaben für Online-Verträge.
+- **Preise:** Sobald in `index.html` Preise eingetragen sind, zeigt der Bestellzettel automatisch die Summe.
+- Die Auswahl bleibt nur im Browser (Session Storage) bis der Tab geschlossen wird – siehe Datenschutz.
+- Getränke haben keinen „+“-Knopf (`data-no-order` an der Kategorie in `index.html`).
+
 ## Englische Version
 
 - Oben in der Navigation gibt es den Knopf **EN** bzw. **DE**. Die englische Seite ist `index.html?lang=en`.
@@ -88,7 +104,8 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 
 - **Besuch planen:** Unter den Öffnungszeiten kann man ein Datum wählen und sieht sofort, ob geöffnet ist –
   inklusive Ausnahmen und hessischer Feiertage.
-- **Nacht-Stimmung:** Zwischen 21:30 und 6:00 Uhr zeigt die Küstenszene Mond und Sterne statt Sonnenuntergang.
+- **Nacht-Stimmung:** Zwischen 21:30 und 6:00 Uhr zeigt die Küstenszene Mond und Sterne statt Sonnenuntergang,
+  der Leuchtturm schaltet sein Licht ein und die Möwen „schlafen“.
 - **Bewegung:** Boot, Wasser und das Einblenden der Abschnitte sind abgeschaltet, wenn im Gerät
   „Bewegung reduzieren“ eingestellt ist.
 
@@ -97,7 +114,7 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 | | Leistung | Barrierefreiheit | Best Practices | SEO |
 |---|---|---|---|---|
 | Handy (mit Komprimierung wie beim Webhoster) | 98 | 100 | 100 | 100 |
-| Computer | 99 | 100 | 100 | 100 |
+| Computer | 100 | 100 | 100 | 100 |
 
 axe-core meldet auf allen Seiten 0 Verstöße. Die Schriften sind auf die Zeichen für Deutsch und Kroatisch
 reduziert (rund 150 KB statt 190 KB).
