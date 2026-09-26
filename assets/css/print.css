@@ -1,0 +1,77 @@
+/* ==========================================================
+   Restaurant Dalmatia – Druckansicht
+   Wird nur beim Drucken verwendet (media="print") und blockiert daher nicht den Seitenaufbau.
+   „Speisekarte drucken“ setzt die Klasse print-menu am <body>: dann wird nur die Karte gedruckt.
+   ========================================================== */
+
+@page { size: A4; margin: 14mm 14mm 16mm; }
+body { background: #fff; font-size: 10.5pt; padding: 0 !important; }
+.site-header, .notice, .hero-scene, .checker, .pleter, .cta, .nav-toggle, .quickbar, .daybar,
+.week-track, .week-axis, .menu-actions, .skip-link { display: none !important; }
+.hero, .hours, .site-footer { background: none !important; color: #000 !important; }
+.hero *, .hours *, .site-footer * { color: #000 !important; }
+.hero-inner { padding-bottom: 24px; }
+.section { padding-block: 24px; }
+.fact, .info-card, .lex, .way, .menu-card, .map-frame { box-shadow: none !important; }
+.reveal { opacity: 1 !important; transform: none !important; }
+.menu-nav, .header-status, .favorites, .datecheck, .hero-stars, .order-ctl, .cart-fab, .cart, .menu-tip, .lang-switch,
+.hero-stamp { display: none !important; }
+.map { break-inside: avoid; }
+details { break-inside: avoid; }
+details > p { display: block; }
+
+/* Nur die Speisekarte (Knopf „Speisekarte drucken“) */
+body.print-menu main > *:not(#speisekarte),
+body.print-menu .site-footer { display: none !important; }
+body.print-menu .menu { padding: 0; }
+body.print-menu .menu > .wrap { max-width: none; padding: 0; }
+body.print-menu { line-height: 1.35; }
+body.print-menu .menu-card {
+  padding: 9mm 10mm 6mm;
+  border: 1px solid #c7b48c;
+  outline: 1px solid #c7b48c;
+  outline-offset: -2.5mm;
+  border-radius: 0;
+}
+body.print-menu .menu-card::before, body.print-menu .menu-card::after { top: 5mm; width: 12px; height: 12px; background-size: 6px 6px; }
+body.print-menu .menu-card::before { left: 5mm; }
+body.print-menu .menu-card::after { right: 5mm; }
+body.print-menu .menu-head { margin-bottom: 5mm; }
+body.print-menu .menu-kicker { font-size: 11pt; }
+body.print-menu .menu-title { font-size: 28pt; }
+body.print-menu .ornament { margin-top: 1.5mm; }
+body.print-menu .menu-lead { display: none; }
+body.print-menu .menu-grid { columns: 2; column-gap: 10mm; }
+body.print-menu .menu-group { margin-bottom: 4mm; }
+body.print-menu .menu-group-title { gap: 2mm; font-size: 12.5pt; padding-bottom: 1.2mm; margin-bottom: 0; }
+body.print-menu .menu-group-hr { font-size: 8pt; }
+body.print-menu .menu-icon { width: 15px; height: 15px; }
+body.print-menu .menu-item { padding: 1.2mm 0; }
+body.print-menu .menu-item-name { font-size: 10pt; }
+body.print-menu .menu-item-desc { margin-top: 0; font-size: 8.5pt; }
+body.print-menu .tag { font-size: 6.5pt; padding: 0 5px; }
+body.print-menu .menu-foot { padding-top: 3mm; gap: 2mm 8mm; }
+body.print-menu .menu-note { font-size: 9pt; }
+body.print-menu .menu-note .icon { width: 16px; height: 16px; }
+body.print-menu .menu-sign { font-size: 13pt; }
+body.print-menu .print-only { display: block; }
+body.print-menu .print-head {
+  margin: 0 0 6mm;
+  text-align: center;
+  font-size: 9pt;
+  letter-spacing: .04em;
+  color: #4a5660;
+}
+body.print-menu .print-hours {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 9pt;
+  color: #4a5660;
+}
+.print-menu *, .print-menu *::before, .print-menu *::after {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* aufgleitende Antworten (Häufige Fragen) beim Drucken sofort ganz zeigen */
+.faq-list details::details-content { block-size: auto !important; transition: none !important; }

@@ -385,7 +385,6 @@
   function paintFab() {
     var c = count();
     fab.hidden = c === 0;
-    document.documentElement.classList.toggle("has-cart", c > 0);
     fabCount.textContent = String(c);
     fab.setAttribute("aria-label", T.fab + ": " + T.count(c));
   }

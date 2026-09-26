@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Restaurant Dalmatia – Rodgau-Jügesheim">
@@ -223,6 +224,20 @@
         </div>
 
         <div class="hero-card">
+          <!-- Stempel: Schrift läuft im Kreis, in der Mitte das kroatische Schachbrett -->
+          <svg class="hero-stamp" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="stamp-path" d="M17 60a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/>
+              <pattern id="stamp-chk" x="48" y="44" width="9.6" height="9.6" patternUnits="userSpaceOnUse">
+                <rect width="9.6" height="9.6" fill="#fff"/><path fill="#b3232d" d="M0 0h4.8v4.8H0zM4.8 4.8h4.8v4.8H4.8z"/>
+              </pattern>
+            </defs>
+            <circle class="stamp-disc" cx="60" cy="60" r="57"/>
+            <circle class="stamp-dots" cx="60" cy="60" r="51.5"/>
+            <circle class="stamp-inner" cx="60" cy="60" r="31"/>
+            <g class="stamp-spin"><text class="stamp-text"><textPath href="#stamp-path" textLength="262" lengthAdjust="spacing">KROATISCHE KÜCHE · RODGAU · DOBAR TEK ·</textPath></text></g>
+            <path class="stamp-shield" d="M48 44h24v14c0 8.6-5.3 13.8-12 16.4-6.7-2.6-12-7.8-12-16.4z" fill="url(#stamp-chk)"/>
+          </svg>
           <p class="status" data-open-status>
             <span class="status-dot" aria-hidden="true"></span>
             <span class="status-text">Öffnungszeiten</span>
@@ -306,7 +321,6 @@
             <li>Abendessen</li>
             <li>Allein essen</li>
             <li>Gruppen</li>
-            <li>Familien mit Kindern</li>
           </ul>
         </div>
       </div>
@@ -348,19 +362,19 @@
             <img class="dish-img" src="assets/img/gericht-dorade.svg" width="240" height="240" alt="" loading="lazy" decoding="async">
             <h3 class="dish-name">Dorade vom Grill</h3>
             <p class="dish-text">Die Goldbrasse vom Grill – an der Adria ein Klassiker.</p>
-            <a class="dish-link" href="#karte-fisch">Fisch &amp; Meeresfrüchte <span aria-hidden="true">→</span></a>
+            <a class="dish-link" href="#karte-fisch">Fisch &amp; Meeresfrüchte <span class="arrow" aria-hidden="true">→</span></a>
           </li>
           <li class="dish" data-order="karte-grill-2">
             <img class="dish-img" src="assets/img/gericht-grillteller.svg" width="240" height="240" alt="" loading="lazy" decoding="async">
             <h3 class="dish-name">Gemischter Grillteller</h3>
             <p class="dish-text">Verschiedene Grillspezialitäten auf einem Teller.</p>
-            <a class="dish-link" href="#karte-grill">Vom Grill <span aria-hidden="true">→</span></a>
+            <a class="dish-link" href="#karte-grill">Vom Grill <span class="arrow" aria-hidden="true">→</span></a>
           </li>
           <li class="dish" data-order="karte-dessert-0">
             <img class="dish-img" src="assets/img/gericht-palatschinken.svg" width="240" height="240" alt="" loading="lazy" decoding="async">
             <h3 class="dish-name">Palatschinken</h3>
             <p class="dish-text">Dünne Pfannkuchen – der süße Abschluss.</p>
-            <a class="dish-link" href="#karte-dessert">Süßspeisen <span aria-hidden="true">→</span></a>
+            <a class="dish-link" href="#karte-dessert">Süßspeisen <span class="arrow" aria-hidden="true">→</span></a>
           </li>
         </ul>
         <p class="favorites-note">Zeichnungen – keine Fotos der Gerichte.</p>
@@ -614,7 +628,7 @@
             <svg class="lex-icon" aria-hidden="true"><use href="#lex-crepe"/></svg>
             <p class="lex-word" lang="hr">Palačinke</p>
             <p class="lex-say">sprich: „Pa-la-tschin-ke“</p>
-            <p class="lex-text">Hauchdünne Pfannkuchen – in Österreich und Bayern als Palatschinken bekannt.</p>
+            <p class="lex-text">Hauchdünne Pfannkuchen – in Österreich als Palatschinken bekannt.</p>
           </li>
           <li class="lex">
             <svg class="lex-icon" aria-hidden="true"><use href="#lex-cheers"/></svg>
@@ -666,6 +680,7 @@
             <ul role="list">
               <li>Rollstuhlgerechte Sitzgelegenheiten</li>
               <li>Rollstuhlgerechter Parkplatz</li>
+              <li class="is-note">Am Eingang gibt es mehrere Stufen</li>
             </ul>
           </div>
           <div class="info-card">
@@ -674,6 +689,7 @@
               <li>Kostenlose Parkplätze</li>
               <li>Kostenlose Parkplätze an der Straße</li>
               <li>Kostenlose Parkhausplätze</li>
+              <li>Viele freie Parkplätze</li>
             </ul>
           </div>
           <div class="info-card">
@@ -773,7 +789,7 @@
             <svg class="way-icon" aria-hidden="true"><use href="#i-bus"/></svg>
             <div>
               <p class="way-title">Bus</p>
-              <p data-i18n class="way-text">Haltestelle <strong>Rodgau-Passage</strong>, von dort rund 300&nbsp;m (ca. 4 Minuten) zu Fuß.</p>
+              <p data-i18n class="way-text">Haltestelle <strong>Jügesheim Rodgau-Passage</strong>, von dort rund 300&nbsp;m (ca. 4 Minuten) zu Fuß.</p>
             </div>
           </li>
           <li class="way">
@@ -789,7 +805,7 @@
         <figure class="map reveal">
           <div class="map-frame">
             <img src="assets/img/lageplan.svg" width="1000" height="773" loading="lazy" decoding="async"
-                 alt="Lageplan der Ortsmitte von Jügesheim: Das Restaurant Dalmatia liegt in der Hintergasse 15 direkt neben dem Rathaus. Die S-Bahn-Station Rodgau-Jügesheim liegt rund 600 Meter Fußweg westlich, die Bushaltestelle Rodgau-Passage rund 300 Meter nordöstlich.">
+                 alt="Lageplan der Ortsmitte von Jügesheim: Das Restaurant Dalmatia liegt in der Hintergasse 15 direkt neben dem Rathaus. Die S-Bahn-Station Rodgau-Jügesheim liegt rund 600 Meter Fußweg westlich, die Bushaltestelle Jügesheim Rodgau-Passage rund 300 Meter nordöstlich.">
             <div class="map-layer" aria-hidden="true">
               <span class="map-street" style="left:74.4%;top:52.8%;--r:65deg">Hintergasse</span>
               <span class="map-street map-minor" style="left:58.67%;top:36.79%;--r:69deg">Vordergasse</span>
@@ -800,7 +816,7 @@
               <span class="map-poi map-minor" style="left:64.21%;top:38.2%">St. Nikolaus</span>
               <span class="map-stop" style="left:17.22%;top:48.58%"><b class="map-stop-s">S</b><span class="map-stop-text">Rodgau-Jügesheim<small>ca. 600 m · 7–8 Min.</small></span></span>
               <span class="map-stop map-stop-left" style="left:78.64%;top:26.86%"><b class="map-stop-h">H</b><span class="map-stop-text">Rodgau-Passage<small>ca. 300 m · 4 Min.</small></span></span>
-              <span class="map-pin" style="left:65.46%;top:53.47%"><span class="map-pin-label">Dalmatia</span></span>
+              <span class="map-pin" style="left:65.46%;top:53.47%"><span class="map-pin-pulse"></span><span class="map-pin-label">Dalmatia</span></span>
               <span class="map-north">N</span>
               <span class="map-scale" style="--w:13.98%"><i></i>100 m</span>
             </div>
@@ -854,7 +870,7 @@
           </details>
           <details>
             <summary>Ist das Restaurant barrierefrei?</summary>
-            <p>Es gibt rollstuhlgerechte Sitzplätze und einen rollstuhlgerechten Parkplatz. Am Eingang gibt es Stufen – rufen Sie am besten vorher kurz an.</p>
+            <p>Es gibt rollstuhlgerechte Sitzplätze und einen rollstuhlgerechten Parkplatz. Am Eingang gibt es mehrere Stufen – rufen Sie am besten vorher kurz an.</p>
           </details>
           <details>
             <summary>Wo kann ich parken?</summary>

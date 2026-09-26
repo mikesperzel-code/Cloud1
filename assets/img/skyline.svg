@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice">
+  <!-- Dalmatinisches Küstenstädtchen bei Nacht – Hintergrund unten im Footer -->
+  <g fill="#1e2d38">
+    <path d="M0 120V101c120-5 240-3 360-1s240 4 360 1 240-5 360-2 240 5 360 1V120z"/>
+    <path d="M40 72h70v48H40z"/><path d="M34 72 75 52l41 20z"/>
+    <path d="M118 80h44v40h-44z"/><path d="M114 80l26-16 26 16z"/>
+    <path d="M178 26h24v94h-24z"/><path d="M174 26 190 4l16 22z"/>
+    <path d="M210 66h66v54h-66z"/><path d="M204 66l39-20 39 20z"/>
+    <ellipse cx="300" cy="76" rx="8" ry="34"/><ellipse cx="318" cy="84" rx="6" ry="26"/>
+    <path d="M340 76h58v44h-58z"/><path d="M334 76l35-18 35 18z"/>
+    <path d="M404 70h64v50h-64z"/><path d="M398 70l38-20 38 20z"/>
+    <path d="M512 84h48v36h-48z"/><path d="M506 84l30-16 30 16z"/>
+    <path d="M640 74h120v46H640z"/><path d="M632 74l68-18 68 18z"/>
+    <path d="M682 48h36v26h-36z"/><path d="M680 48a20 20 0 0 1 40 0z"/><path d="M697 18h6v12h-6z"/>
+    <path d="M790 78h56v42h-56z"/><path d="M784 78l34-18 34 18z"/>
+    <path d="M852 68h70v52h-70z"/><path d="M846 68l41-20 41 20z"/>
+    <path d="M930 82h46v38h-46z"/><path d="M926 82l27-15 27 15z"/>
+    <ellipse cx="1004" cy="80" rx="7" ry="30"/><ellipse cx="1020" cy="72" rx="8" ry="38"/><ellipse cx="1036" cy="84" rx="6" ry="24"/>
+    <path d="M1070 76h62v44h-62z"/><path d="M1064 76l37-18 37 18z"/>
+    <path d="M1140 70h58v50h-58z"/><path d="M1134 70l35-19 35 19z"/>
+    <path d="M1206 86h40v34h-40z"/><path d="M1202 86l24-14 24 14z"/>
+    <path d="M1262 120c8-14 30-22 58-24 34-2 70 6 90 24z"/>
+    <path d="M1322 106 1326 58h14l4 48z"/><path d="M1320 54h26v5h-26z"/><path d="M1325 42h16v12h-16z"/><path d="M1322 42l11-10 11 10z"/>
+    <path d="M1380 96h44v24h-44z"/><path d="M1376 96l26-12 26 12z"/>
+  </g>
+  <g fill="#f4cf8e" opacity=".5">
+    <rect x="52" y="84" width="4" height="6" rx="1"/><rect x="92" y="90" width="4" height="6" rx="1"/>
+    <rect x="130" y="92" width="4" height="6" rx="1"/><rect x="188" y="40" width="4" height="7" rx="2"/>
+    <rect x="224" y="80" width="4" height="6" rx="1"/><rect x="256" y="92" width="4" height="6" rx="1"/>
+    <rect x="352" y="88" width="4" height="6" rx="1"/><rect x="420" y="82" width="4" height="6" rx="1"/>
+    <rect x="448" y="96" width="4" height="6" rx="1"/><rect x="530" y="96" width="4" height="6" rx="1"/>
+    <rect x="662" y="88" width="4" height="7" rx="2"/><rect x="734" y="88" width="4" height="7" rx="2"/>
+    <rect x="698" y="56" width="4" height="7" rx="2"/><rect x="806" y="92" width="4" height="6" rx="1"/>
+    <rect x="866" y="80" width="4" height="6" rx="1"/><rect x="900" y="94" width="4" height="6" rx="1"/>
+    <rect x="946" y="96" width="4" height="6" rx="1"/><rect x="1086" y="88" width="4" height="6" rx="1"/>
+    <rect x="1116" y="98" width="4" height="6" rx="1"/><rect x="1156" y="84" width="4" height="6" rx="1"/>
+    <rect x="1182" y="98" width="4" height="6" rx="1"/><rect x="1220" y="100" width="4" height="6" rx="1"/>
+    <rect x="1396" y="104" width="4" height="6" rx="1"/>
+  </g>
+  <rect x="1327" y="44" width="12" height="8" fill="#f4cf8e" opacity=".8"/>
+</svg>

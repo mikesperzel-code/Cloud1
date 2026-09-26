@@ -11,7 +11,7 @@ datenschutz.html    Datenschutzerklärung (Vorlage, muss ergänzt werden)
 robots.txt          Erlaubt Suchmaschinen das Indexieren
 site.webmanifest    Name und Symbol, wenn jemand die Seite auf den Handy-Startbildschirm legt
 .htaccess           Für Apache-Webhoster: 404-Seite, Komprimierung, Browser-Cache
-assets/css/         Stylesheet
+assets/css/         Stylesheet (style.css) und Druckansicht (print.css, wird nur beim Drucken geladen)
 assets/js/oeffnungszeiten.js   ÖFFNUNGSZEITEN, Urlaub & Sonderzeiten – die einzige Stelle zum Ändern
 assets/js/main.js   Öffnungsstatus, Zeitleisten, Hinweis-Banner, Feiertage, Drucken, Mobilmenü
 assets/js/i18n-en.js  Englische Übersetzungen (deutscher Text → englischer Text)
@@ -21,7 +21,8 @@ assets/fonts/       Lokal eingebundene Schriften (Fraunces, Figtree – SIL OFL)
 assets/img/         Favicon und App-Symbole, Vorschaubild für WhatsApp/Facebook (share.jpg),
                     Lageplan der Ortsmitte (lageplan.svg), Zeichnungen der beliebten Gerichte (gericht-*.svg),
                     Olivenzweig (olive.svg), Muster für Papier, Flechtband und Wellen
-                    (textur-papier.svg, band-pleter.svg, welle.svg)
+                    (textur-papier.svg, band-pleter.svg, welle.svg), Sternenhimmel (sterne.svg),
+                    Küstenstädtchen im Footer (skyline.svg)
 ```
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.
@@ -31,20 +32,28 @@ Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8
 Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
 
 - Adresse und Telefon: Gelbe Seiten, Speisekartenweb, Swipein, Places2 (übereinstimmend)
-- Öffnungszeiten: Gelbe Seiten und Google-Daten (über Places2). **Achtung:** Einige Portale nennen für Sonntag
-  eine Mittagspause (11:30–14:30 und 17:00–22:00), OpenStreetMap hat sogar ganz andere Zeiten.
-  Auf der Website steht Sonntag durchgehend 11:30–22:00 – bitte beim Restaurant bestätigen.
+- Öffnungszeiten: Gelbe Seiten und Google-Daten (über Places2), Stand der Prüfung 26.09.2026.
+  **Achtung, die Quellen widersprechen sich:**
+  - Sonntag: Gelbe Seiten und Google 11:30–22:00 durchgehend; Swipein und Speisekartenweb 11:30–14:30 und 17:00–22:00.
+  - OpenStreetMap (vor Ort geprüft am 25.09.2025) nennt ganz andere Zeiten: Mo–Sa 11:30–14:00 und 16:30–23:00,
+    So und Feiertage 11:00–23:00 – also auch **montags geöffnet**.
+  - Auf der Website steht die Fassung von Google/Gelbe Seiten. **Bitte unbedingt beim Restaurant bestätigen.**
+- Lieferdienst: steht im Google-Profil, Speisekartenweb schreibt dagegen „kein Lieferservice“ – bitte bestätigen.
 - Ausstattung, Service, Kinder, Parken usw.: Google-Unternehmensprofil
-- Lage, Stufen am Eingang und vegetarische Gerichte: OpenStreetMap (vegetarisch zusätzlich Speisekartenweb)
+- Lage, „mehrere Stufen am Eingang“ und vegetarische Gerichte: OpenStreetMap (vegetarisch zusätzlich Speisekartenweb).
+  Das Rathaus Rodgau hat dieselbe Adresse (Hintergasse 15) – „direkt am Rathaus“ stimmt.
+- Bushaltestelle: offizieller Name „Jügesheim Rodgau-Passage“ (RMV); S-Bahn-Linie S1
 - Lageplan und Fußwege: aus OpenStreetMap-Daten (Stand 26.09.2026) gezeichnet. Die Fußwege wurden über das
   Wegenetz berechnet: S-Bahn Rodgau-Jügesheim → Restaurant rund 590 m (ca. 7–8 Min.),
   Bushaltestelle Rodgau-Passage → Restaurant rund 300 m (ca. 4 Min.), gerechnet mit 80 m pro Minute.
   Die Quellenangabe „© OpenStreetMap-Mitwirkende (ODbL)“ unter der Karte muss stehen bleiben.
-- Gerichte: Namen aus den Fotos im Google-Profil und von speisekarte.menu (Cordon Bleu, Dalmatia-Teller,
+- Gerichte: Namen aus den Fotos im Google-Profil und von speisekarte.menu. Ein Foto heißt dort „Tortilla mit Sahnesoße“,
+  zeigt aber Nudeln – dieses Gericht steht deshalb nicht auf der Website, bis der richtige Name bekannt ist (Cordon Bleu, Dalmatia-Teller,
   Mediterraner Teller, Kartoffelbrei, Calamari; dort auch: veganes Angebot sehr begrenzt). Preise waren online nirgends zu finden.
 - „Beliebt bei unseren Gästen“: Dorade und Palatschinken sind im Google-Profil als „Beliebt“ markiert,
   der Grillteller steht bei speisekarte.menu unter „Popular Items“. Die Bilder sind Zeichnungen, keine Fotos.
 - Lexikon (Aussprache, Begriffe) und Dalmatien-Text: allgemeines Wissen, keine Aussagen über das Restaurant
+  („Palatschinken“ ist laut Wikipedia vor allem in Österreich gebräuchlich)
 - Instagram: [@restaurant_dalmatia_](https://www.instagram.com/restaurant_dalmatia_/)
 
 ## Vor dem Veröffentlichen
@@ -109,7 +118,10 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 - **Besuch planen:** Unter den Öffnungszeiten kann man ein Datum wählen und sieht sofort, ob geöffnet ist –
   inklusive Ausnahmen und hessischer Feiertage.
 - **Nacht-Stimmung:** Zwischen 21:30 und 6:00 Uhr zeigt die Küstenszene Mond und Sterne statt Sonnenuntergang,
-  der Leuchtturm schaltet sein Licht ein und die Möwen „schlafen“.
+  der Leuchtturm schaltet sein Licht ein, die Möwen „schlafen“ und ab und zu fällt eine Sternschnuppe.
+- **Gestaltung:** Stempel „Kroatische Küche · Rodgau · Dobar tek“ mit Schachbrett-Wappen an der Tageskarte,
+  die Sonne geht beim Laden auf, feine rote Lesefortschritt-Linie unter der Kopfleiste, pulsierende Markierung
+  im Lageplan, aufgleitende Antworten bei den häufigen Fragen und ein Küstenstädtchen bei Nacht im Footer.
 - **Bewegung:** Boot, Wasser und das Einblenden der Abschnitte sind abgeschaltet, wenn im Gerät
   „Bewegung reduzieren“ eingestellt ist.
 
