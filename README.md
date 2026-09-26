@@ -20,7 +20,8 @@ assets/js/cart.js   Bestellzettel zum Abholen (Warenkorb)
 assets/fonts/       Lokal eingebundene Schriften (Fraunces, Figtree – SIL OFL)
 assets/img/         Favicon und App-Symbole, Vorschaubild für WhatsApp/Facebook (share.jpg),
                     Lageplan der Ortsmitte (lageplan.svg), Zeichnungen der beliebten Gerichte (gericht-*.svg),
-                    Olivenzweig (olive.svg)
+                    Olivenzweig (olive.svg), Muster für Papier, Flechtband und Wellen
+                    (textur-papier.svg, band-pleter.svg, welle.svg)
 ```
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.
@@ -53,7 +54,8 @@ Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
    Das ist die einzige Stelle: Hero, Zeitleisten, Footer, gedruckte Speisekarte und die Daten für Google
    werden daraus erzeugt.
 3. **Preise** (optional): In `index.html` in das jeweilige `<span class="price"></span>` schreiben,
-   z. B. `<span class="price">14,90 €</span>`. Leere Preisfelder werden automatisch ausgeblendet.
+   z. B. `<span class="price">14,90 €</span>` oder bei Getränken `<span class="price">0,2 l 4,50 €</span>`
+   (gerechnet wird mit der Zahl direkt vor dem €). Leere Preisfelder werden automatisch ausgeblendet.
 4. **Fotos** (optional): Nur eigene Fotos des Restaurants verwenden – Bilder aus Google-Bewertungen gehören den jeweiligen Gästen.
 5. **Vorschaubild**: Sobald die Website eine Adresse hat, in `index.html` bei `og:image` die volle URL eintragen
    (z. B. `https://www.dalmatia-rodgau.de/assets/img/share.jpg`) – WhatsApp und Facebook brauchen eine vollständige Adresse.
@@ -80,7 +82,8 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 - Im Bestellzettel: Mengen ändern, **Wunsch-Abholzeit** (aus den Öffnungszeiten berechnet: frühestens in
   30 Minuten, im 15-Minuten-Takt, Feiertage und Urlaub werden berücksichtigt) und **Anmerkungen**.
 - Bestellt wird **telefonisch**: „Anrufen & bestellen“ wählt die Nummer, „Liste kopieren“ bzw. „Teilen“ gibt
-  die Auswahl als Text weiter. Es ist bewusst **keine Online-Bestellung** – dafür bräuchte es Preise,
+  die Auswahl als Text weiter. Direkt über dem Anruf-Knopf steht, ob gerade geöffnet ist
+  (z. B. „Geschlossen · öffnet morgen um 11:30 Uhr“). Es ist bewusst **keine Online-Bestellung** – dafür bräuchte es Preise,
   einen Bestellweg (z. B. E-Mail oder Bestellsystem), die Zustimmung des Restaurants und die gesetzlichen
   Pflichtangaben für Online-Verträge.
 - **Preise:** Sobald in `index.html` Preise eingetragen sind, zeigt der Bestellzettel automatisch die Summe.
@@ -89,7 +92,8 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 
 ## Englische Version
 
-- Oben in der Navigation gibt es den Knopf **EN** bzw. **DE**. Die englische Seite ist `index.html?lang=en`.
+- Oben rechts in der Kopfleiste gibt es den Knopf **EN** bzw. **DE** (auch auf dem Handy immer sichtbar).
+  Die englische Seite ist `index.html?lang=en`.
 - Die deutsche Seite bleibt die einzige Quelle: Speisekarte und Preise werden nur in `index.html` gepflegt.
   Preise erscheinen automatisch auch in der englischen Version.
 - Die Übersetzungen stehen in `assets/js/i18n-en.js` – links der deutsche Text, rechts der englische.
@@ -113,7 +117,7 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 
 | | Leistung | Barrierefreiheit | Best Practices | SEO |
 |---|---|---|---|---|
-| Handy (mit Komprimierung wie beim Webhoster) | 98 | 100 | 100 | 100 |
+| Handy (mit Komprimierung wie beim Webhoster) | 97–98 | 100 | 100 | 100 |
 | Computer | 100 | 100 | 100 | 100 |
 
 axe-core meldet auf allen Seiten 0 Verstöße. Die Schriften sind auf die Zeichen für Deutsch und Kroatisch
@@ -139,5 +143,7 @@ Der Lageplan ist eine lokale Bilddatei; Google Maps und Instagram sind nur verli
 ## Hosting
 
 - Alle Dateien und Ordner hochladen (auch die unsichtbare Datei `.htaccess`).
+- Die `.htaccess` sorgt dafür, dass Browser Seiten, Stylesheet und Skripte bei jedem Besuch kurz auf eine neue
+  Fassung prüfen. Geänderte Öffnungszeiten oder ein Urlaubs-Hinweis sind dadurch sofort für alle sichtbar.
 - Die 404-Seite verlinkt auf `/` – sie funktioniert am besten, wenn die Website direkt unter der Domain liegt
   (z. B. `https://www.dalmatia-rodgau.de/`), nicht in einem Unterordner.

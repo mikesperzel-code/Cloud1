@@ -99,7 +99,7 @@ body {
   margin: 0;
   background-color: var(--stone);
   /* feine Kalkstein-Struktur */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("../img/textur-papier.svg");
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -179,7 +179,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   height: 24px;
   margin-inline: auto;
   max-width: calc(var(--wrap) + 2 * var(--gutter));
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none'%3E%3Cpath d='M24 18C36 18 36 6 48 6' stroke='%23c7b48c' stroke-width='7'/%3E%3Cpath d='M24 18C36 18 36 6 48 6' stroke='%23f6f1e7' stroke-width='2.6'/%3E%3Cpath d='M0 18C12 18 12 6 24 6' stroke='%23c7b48c' stroke-width='7'/%3E%3Cpath d='M0 18C12 18 12 6 24 6' stroke='%23f6f1e7' stroke-width='2.6'/%3E%3Cpath d='M0 6C12 6 12 18 24 18' stroke='%23f6f1e7' stroke-width='11'/%3E%3Cpath d='M0 6C12 6 12 18 24 18' stroke='%23c7b48c' stroke-width='7'/%3E%3Cpath d='M0 6C12 6 12 18 24 18' stroke='%23f6f1e7' stroke-width='2.6'/%3E%3Cpath d='M24 6C36 6 36 18 48 18' stroke='%23f6f1e7' stroke-width='11'/%3E%3Cpath d='M24 6C36 6 36 18 48 18' stroke='%23c7b48c' stroke-width='7'/%3E%3Cpath d='M24 6C36 6 36 18 48 18' stroke='%23f6f1e7' stroke-width='2.6'/%3E%3C/g%3E%3C/svg%3E") center / 48px 24px repeat-x;
+  background: url("../img/band-pleter.svg") center / 48px 24px repeat-x;
   -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
@@ -326,8 +326,11 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   transition: border-color .2s, color .2s;
 }
 .lang-switch:hover { border-color: var(--red); color: var(--red-dark); }
-@media (max-width: 900px) {
-  .site-nav .lang-switch { align-self: flex-start; order: -2; }
+.site-nav { margin-left: auto; }
+@media (max-width: 980px) {
+  .header-inner { gap: 8px; }
+  .lang-switch { order: 1; margin-left: auto; min-width: 44px; height: 40px; }
+  .nav-toggle { order: 2; }
 }
 
 .header-status.status {
@@ -339,7 +342,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 @media (min-width: 1120px) {
   .header-status.status { display: inline-flex; }
 }
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .site-nav .header-status.status { display: flex; order: -1; font-size: .95rem; }
 }
 
@@ -372,7 +375,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar::after { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .nav-toggle { display: block; }
   .site-nav {
     position: absolute;
@@ -926,18 +929,21 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 /* ---------- Bestellzettel (zum Abholen) ---------- */
 .menu-tip {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 34rem;
   margin: 18px 0 0;
-  padding: 8px 14px;
-  border-radius: 999px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  text-align: left;
+  line-height: 1.45;
   background: rgba(179, 35, 45, .08);
   color: var(--red-dark);
   font-size: .92rem;
   font-weight: 600;
 }
 .menu-tip[hidden] { display: none; }
-.menu-tip .icon { width: 18px; height: 18px; }
+.menu-tip .icon { width: 18px; height: 18px; margin-top: 1px; }
 
 .order-ctl {
   display: inline-flex;
@@ -978,6 +984,14 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   color: var(--sea-deep);
 }
 .step-qty[hidden] { display: none; }
+
+/* Finger brauchen mehr Platz als der Mauszeiger */
+@media (pointer: coarse) {
+  .step { width: 42px; height: 42px; }
+  .step-qty { min-width: 30px; }
+  .menu-nav a { padding: 10px 16px; }
+  .footer-bottom a, .footer-insta { display: inline-flex; padding-block: 8px; }
+}
 
 /* auf den Karten „Beliebt“ */
 .order-ctl-card {
@@ -1125,6 +1139,19 @@ html.cart-open { overflow: hidden; }
 .cart-foot p { margin: 0; }
 .cart-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; color: var(--ink-soft); }
 .cart-total-value { font-family: var(--font-display); font-size: 1.4rem; color: var(--sea-deep); }
+.cart-status {
+  justify-self: start;
+  padding: 5px 12px 5px 10px;
+  border: 1px solid var(--stone-3);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .88rem;
+}
+.cart-status[hidden] { display: none; }
+.cart-status.is-open .status-dot { background: #2f9e55; box-shadow: 0 0 0 3px rgba(47, 158, 85, .18); animation: none; }
+.cart-status.is-closed .status-dot { background: var(--red); }
+.cart-status.is-unknown .status-dot { background: var(--gold); }
 .cart-how { font-size: .92rem; color: var(--ink-soft); }
 .cart-call { width: 100%; flex-wrap: wrap; column-gap: .6em; row-gap: 0; }
 .cart-call-num { white-space: nowrap; opacity: .9; }
@@ -1266,7 +1293,7 @@ html.cart-open { overflow: hidden; }
   position: absolute;
   left: 0; right: 0;
   height: 36px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='36' viewBox='0 0 720 36'%3E%3Cpath fill='%230a2a3e' d='M0 18C60 10 120 6 180 6S300 10 360 18 480 30 540 30 660 26 720 18V36H0z'/%3E%3C/svg%3E") 0 0 / 720px 36px repeat-x;
+  background: url("../img/welle.svg") 0 0 / 720px 36px repeat-x;
   pointer-events: none;
 }
 .hours::before { top: -35px; }
@@ -1371,6 +1398,7 @@ html.cart-open { overflow: hidden; }
   text-transform: uppercase;
   vertical-align: 2px;
 }
+:root:lang(en) .week-row.is-today .week-day::after { content: "Today"; }
 .week-row.is-today .week-track .seg { background: #d49b3b; }
 .week-note {
   grid-column: 1 / -1;
@@ -1831,7 +1859,7 @@ html.cart-open { overflow: hidden; }
 /* ---------- Schmuck: Initiale, Rauten, Olivenzweige, Symbole ---------- */
 .intro-text > p:first-child::first-letter {
   float: left;
-  margin: .06em .12em 0 0;
+  margin: .06em .07em 0 0;
   font-family: var(--font-display);
   font-size: 3.7em;
   font-weight: 600;
@@ -1862,12 +1890,13 @@ html.cart-open { overflow: hidden; }
   box-shadow: 0 1px 2px rgba(10, 42, 62, .06), 0 16px 32px -18px rgba(10, 42, 62, .3);
 }
 
-.lex { padding-right: 84px; }
+/* Das Bild endet oberhalb der Aussprache-Zeile – nur das Wort muss ihm ausweichen */
+.lex-word { padding-right: 56px; }
 .lex::after { display: none; }
 .lex-icon {
   position: absolute;
-  top: 18px; right: 18px;
-  width: 54px; height: 54px;
+  top: 16px; right: 18px;
+  width: 48px; height: 48px;
   transition: transform .5s cubic-bezier(.2, .7, .2, 1);
 }
 .lex:hover .lex-icon { transform: rotate(-10deg) scale(1.08); }
@@ -2030,6 +2059,8 @@ html.cart-open { overflow: hidden; }
     font-size: 1.4rem;
   }
   .menu-group-hr { grid-column: 2; margin: 2px 0 0; }
+  /* wenig Platz: Punktlinie weglassen, damit Name, Preis und „+“ in eine Zeile passen */
+  .dots { display: none; }
   .menu-nav {
     flex-wrap: nowrap;
     justify-content: flex-start;

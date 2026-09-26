@@ -497,6 +497,18 @@
 
   /* ---------- Strukturierte Daten für Google (Öffnungszeiten + Speisekarte) ---------- */
 
+  /* Preis aus dem Text lesen: die Zahl direkt vor „€“, sonst die letzte Zahl (z. B. „0,2 l 4,50 €“ → 4.5) */
+  function priceValue(node) {
+    var text = node ? node.textContent : "";
+    var m = /(\d+)(?:[.,](\d{1,2}))?\s*(?:€|EUR)/i.exec(text);
+    if (!m) {
+      var all = text.match(/\d+(?:[.,]\d{1,2})?/g);
+      m = all && /(\d+)(?:[.,](\d{1,2}))?/.exec(all[all.length - 1]);
+    }
+    if (!m) return null;
+    return parseFloat(m[1] + "." + (m[2] ? (m[2] + "0").slice(0, 2) : "0"));
+  }
+
   function menuSchema() {
     var sections = [];
     document.querySelectorAll(".menu-group").forEach(function (group) {
@@ -510,9 +522,8 @@
         var entry = { "@type": "MenuItem", name: clone.textContent.trim() };
         var desc = item.querySelector(".menu-item-desc");
         if (desc) entry.description = desc.textContent.trim();
-        var price = item.querySelector(".price");
-        var amount = price && /(\d+(?:[.,]\d{1,2})?)/.exec(price.textContent);
-        if (amount) entry.offers = { "@type": "Offer", price: amount[1].replace(",", "."), priceCurrency: "EUR" };
+        var amount = priceValue(item.querySelector(".price"));
+        if (amount != null) entry.offers = { "@type": "Offer", price: amount.toFixed(2), priceCurrency: "EUR" };
         items.push(entry);
       });
       if (title && items.length) sections.push({ "@type": "MenuSection", name: title.textContent.trim(), hasMenuItem: items });
@@ -700,6 +711,8 @@
     ok: CONFIG_OK,
     now: nowInBerlin,
     hoursFor: hoursFor,
+    priceValue: priceValue,
+    status: function () { return openStatus(nowInBerlin()); },
     weekdayOf: weekdayOf,
     hhmm: hhmm,
     dayNames: DAY_NAMES,
@@ -758,7 +771,7 @@
       }
     });
     if (window.matchMedia) {
-      var desktop = window.matchMedia("(min-width: 901px)");
+      var desktop = window.matchMedia("(min-width: 981px)");
       var onChange = function () { if (desktop.matches) setOpen(false); };
       if (desktop.addEventListener) desktop.addEventListener("change", onChange);
     }

@@ -34,6 +34,7 @@
     call: "Call to order",
     copy: "Copy list",
     copied: "Copied!",
+    copyFail: "Copying isn’t possible here",
     share: "Share",
     clear: "Clear list",
     close: "Close",
@@ -65,6 +66,7 @@
     call: "Anrufen & bestellen",
     copy: "Liste kopieren",
     copied: "Kopiert!",
+    copyFail: "Kopieren hier nicht möglich",
     share: "Teilen",
     clear: "Liste leeren",
     close: "Schließen",
@@ -109,9 +111,7 @@
     return c.textContent.replace(/\s+/g, " ").trim();
   }
   function priceOf(li) {
-    var p = li.querySelector(".price");
-    var m = p && /(\d+)(?:[.,](\d{1,2}))?/.exec(p.textContent);
-    return m ? parseFloat(m[1] + "." + (m[2] || "0")) : null;
+    return H && H.priceValue ? H.priceValue(li.querySelector(".price")) : null;
   }
 
   document.querySelectorAll(".menu-group").forEach(function (group) {
@@ -197,11 +197,14 @@
   function paintControls(id) {
     var q = state.items[id] || 0;
     (controls[id] || []).forEach(function (c) {
+      var hadFocus = document.activeElement === c.minus;
       c.box.classList.toggle("has-qty", q > 0);
       c.qty.textContent = q ? String(q) : "";
       c.minus.hidden = !q;
       c.qty.hidden = !q;
       c.plus.setAttribute("aria-label", q ? T.more(ITEMS[id].name) : T.add(ITEMS[id].name));
+      /* Minus verschwindet bei 0 – dann zum Plus-Knopf springen, damit die Tastatur nicht den Platz verliert */
+      if (hadFocus && !q) c.plus.focus();
     });
   }
 
@@ -241,6 +244,7 @@
       '<footer class="cart-foot">' +
         '<p class="cart-total"><span class="cart-total-label"></span><strong class="cart-total-value"></strong></p>' +
         '<p class="cart-how"></p>' +
+        '<p class="status cart-status" data-open-status><span class="status-dot" aria-hidden="true"></span><span class="status-text"></span></p>' +
         '<a class="btn btn-red cart-call" href="tel:+4961062789882"></a>' +
         '<div class="cart-actions">' +
           '<button type="button" class="btn btn-outline btn-small cart-copy"></button>' +
@@ -319,6 +323,15 @@
   }
 
   function renderList() {
+    var active = document.activeElement, keep = null;
+    if (active && list.contains(active)) {
+      var oldRow = active.closest(".cart-row");
+      keep = {
+        id: oldRow.getAttribute("data-id"),
+        plus: active.classList.contains("step-plus"),
+        index: [].indexOf.call(list.children, oldRow)
+      };
+    }
     list.textContent = "";
     var total = 0, priced = 0, unpriced = 0;
     ORDER.forEach(function (id) {
@@ -326,6 +339,7 @@
       if (!q) return;
       var item = ITEMS[id];
       var row = el("li", "cart-row");
+      row.setAttribute("data-id", id);
       var name = el("span", "cart-row-name", item.name);
       var ctl = makeStepper(id, "order-ctl order-ctl-cart has-qty");
       ctl.qty.textContent = String(q);
@@ -345,6 +359,11 @@
       row.appendChild(price);
       list.appendChild(row);
     });
+    if (keep) {
+      var same = list.querySelector('.cart-row[data-id="' + keep.id + '"]');
+      var next = same || list.children[Math.min(keep.index, list.children.length - 1)];
+      if (next) next.querySelector(same && keep.plus ? ".step-plus" : ".step-minus").focus();
+    }
     var c = count();
     $(".cart-empty").hidden = c > 0;
     list.hidden = c === 0;
@@ -400,9 +419,21 @@
     return lines.join("\n");
   }
 
+  function paintStatus() {
+    var box = $(".cart-status");
+    var s = H && H.status ? H.status() : null;
+    box.hidden = !s;
+    if (!s) return;
+    box.classList.toggle("is-open", s.state === "open");
+    box.classList.toggle("is-closed", s.state === "closed");
+    box.classList.toggle("is-unknown", s.state === "unknown");
+    box.querySelector(".status-text").textContent = s.text;
+  }
+
   function openCart() {
     fillTimes();
     renderList();
+    paintStatus();
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
     document.documentElement.classList.add("cart-open");
   }
@@ -423,15 +454,16 @@
 
   $(".cart-copy").addEventListener("click", function () {
     var btn = this;
-    var done = function () {
-      btn.textContent = T.copied;
-      setTimeout(function () { btn.textContent = T.copy; }, 1800);
-      announce(T.copied);
+    var done = function (ok) {
+      var msg = ok ? T.copied : T.copyFail;
+      btn.textContent = msg;
+      setTimeout(function () { btn.textContent = T.copy; }, 2200);
+      announce(msg);
     };
     var text = summary();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-    } else { fallbackCopy(text); done(); }
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
   });
   function fallbackCopy(text) {
     var ta = el("textarea");
@@ -441,8 +473,10 @@
     ta.style.opacity = "0";
     dlg.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); } catch (e) { /* nichts zu tun */ }
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { /* nicht möglich */ }
     ta.remove();
+    return ok;
   }
 
   var share = $(".cart-share");
