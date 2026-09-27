@@ -5,49 +5,161 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seite nicht gefunden – Restaurant Dalmatia</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0f3b57">
+  <meta name="theme-color" content="#071b2c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%204%204'%3E%3Cpath%20fill='%23fff'%20d='M0%200h4v4H0z'/%3E%3Cpath%20fill='%23b3232d'%20d='M0%200h1v1H0zM2%200h1v1H2zM1%201h1v1H1zM3%201h1v1H3zM0%202h1v1H0zM2%202h1v1H2zM1%203h1v1H1zM3%203h1v1H3z'/%3E%3C/svg%3E">
   <!-- Diese Seite kommt ohne externe Dateien aus, damit sie unter jeder Adresse funktioniert. -->
   <style>
-    :root { --sea: #0f3b57; --sea-deep: #0a2a3e; --red: #b3232d; --sun: #f4cf8e; }
+    :root { --sea: #0f3b57; --sea-deep: #0a2a3e; --night: #071b2c; --red: #b3232d; --sun: #f4cf8e; }
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
+    html, body { min-height: 100%; }
     body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px 16px 48px;
-      background: radial-gradient(120% 80% at 80% 0%, rgba(31, 93, 128, .55), transparent 60%), linear-gradient(180deg, #0c3350, var(--sea-deep));
+      overflow-x: hidden;
+      background:
+        radial-gradient(1.5px 1.5px at 8% 14%, #fff, transparent), radial-gradient(1.2px 1.2px at 17% 36%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1.4px 1.4px at 28% 9%, rgba(255,255,255,.85), transparent), radial-gradient(1px 1px at 39% 26%, rgba(255,255,255,.6), transparent),
+        radial-gradient(1.5px 1.5px at 51% 12%, #fff, transparent), radial-gradient(1.1px 1.1px at 62% 31%, rgba(255,255,255,.6), transparent),
+        radial-gradient(1.3px 1.3px at 71% 7%, rgba(255,255,255,.8), transparent), radial-gradient(1px 1px at 84% 22%, rgba(255,255,255,.6), transparent),
+        radial-gradient(1.5px 1.5px at 93% 11%, #fff, transparent), radial-gradient(1px 1px at 4% 44%, rgba(255,255,255,.5), transparent),
+        radial-gradient(1.2px 1.2px at 46% 42%, rgba(255,255,255,.5), transparent), radial-gradient(1px 1px at 88% 40%, rgba(255,255,255,.5), transparent),
+        linear-gradient(180deg, var(--night) 0%, #0b2f4a 55%, #134463 100%);
       color: #fff;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 48px 20px 0;
       text-align: center;
     }
-    .mark {
-      width: 44px; height: 44px; margin: 0 auto 20px; border-radius: 8px;
-      background: conic-gradient(var(--red) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0 / 22px 22px;
+    .moon {
+      width: 64px; height: 64px;
+      margin: 0 auto 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fbf6ea, #e6e0cf 70%);
+      box-shadow: 0 0 40px 8px rgba(244, 238, 220, .18);
     }
-    h1 { margin: 0 0 6px; font-family: Georgia, "Iowan Old Style", serif; font-weight: 500; font-size: clamp(2.2rem, 8vw, 3.4rem); }
-    p { margin: 0 0 28px; color: rgba(255, 255, 255, .85); font-size: 1.1rem; line-height: 1.5; }
-    .sub { margin-bottom: 18px; font-family: Georgia, serif; font-style: italic; color: var(--sun); font-size: 1.3rem; }
+    .code {
+      margin: 0 0 6px;
+      font: italic 500 1rem/1 Georgia, "Iowan Old Style", serif;
+      letter-spacing: .3em;
+      color: var(--sun);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      font-weight: 500;
+      font-size: clamp(2.3rem, 8vw, 3.8rem);
+      line-height: 1.05;
+    }
+    .sub { margin: 0 0 18px; font: italic 1.4rem Georgia, serif; color: var(--sun); }
+    p { max-width: 34rem; margin: 0 auto 28px; color: rgba(255, 255, 255, .86); font-size: 1.1rem; line-height: 1.55; }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
     a {
-      display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 22px;
       border: 2px solid rgba(255, 255, 255, .5); border-radius: 999px;
       color: #fff; font-weight: 600; text-decoration: none;
+      transition: background-color .2s, border-color .2s, transform .2s;
     }
-    a.primary { background: var(--red); border-color: var(--red); }
+    a:hover { border-color: #fff; background: rgba(255, 255, 255, .08); transform: translateY(-1px); }
+    a.primary { border-color: transparent; background: linear-gradient(180deg, #c42b36, #a81f29); box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .7); }
+    a.primary:hover { background: linear-gradient(180deg, #b22530, #8f1a22); }
     a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+    /* Meer mit treibendem Boot und Leuchtturm */
+    .sea { position: relative; z-index: 1; display: block; width: 100%; height: clamp(170px, 30vw, 260px); margin-top: 32px; }
+    /* Handy: Ausschnitt so wählen, dass Boot und Leuchtturm im Bild sind */
+    @media (max-width: 640px) {
+      .sea-wide { display: none; }
+      .sea-narrow { height: auto; margin-top: 24px; }
+    }
+    @media (min-width: 641px) { .sea-narrow { display: none; } }
+    .checker { height: 14px; background: conic-gradient(var(--red) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0 / 14px 14px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .boat { animation: drift 14s ease-in-out infinite alternate; }
+      .boat-rock { transform-box: fill-box; transform-origin: 50% 100%; animation: rock 3.2s ease-in-out infinite; }
+      .beam { animation: beam 4.8s ease-in-out infinite; }
+      .beacon { animation: beacon 2.4s ease-in-out infinite; }
+      .waves { animation: waves 9s ease-in-out infinite alternate; }
+    }
+    @keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(80px); } }
+    @keyframes rock { 50% { transform: rotate(-4deg) translateY(2px); } }
+    @keyframes beam { 50% { opacity: .35; } }
+    @keyframes beacon { 50% { opacity: .35; } }
+    @keyframes waves { to { transform: translateX(24px); } }
   </style>
 </head>
 <body>
   <main>
-    <div class="mark" aria-hidden="true"></div>
-    <h1>Seite nicht gefunden</h1>
-    <p class="sub" lang="hr">Oprostite!</p>
-    <p>Diese Seite gibt es leider nicht (mehr).<br>Zur Startseite mit Speisekarte, Öffnungszeiten und Anfahrt geht es hier:</p>
-    <div class="actions">
-      <a class="primary" href="/">Zur Startseite</a>
-      <a href="tel:+4961062789882">06106 2789882</a>
+    <div>
+      <div class="moon" aria-hidden="true"></div>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>Seite nicht gefunden</h1>
+      <p class="sub" lang="hr">Oprostite!</p>
+      <p>Hier ist nur offenes Meer – diese Seite gibt es leider nicht (mehr). Speisekarte, Öffnungszeiten und Anfahrt finden Sie auf der Startseite.</p>
+      <div class="actions">
+        <a class="primary" href="/">Zur Startseite</a>
+        <a href="/#speisekarte">Zur Speisekarte</a>
+        <a href="tel:+4961062789882">06106 2789882</a>
+      </div>
     </div>
   </main>
+
+  <svg class="sea sea-wide" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174a68"/><stop offset="1" stop-color="#0a2a3e"/></linearGradient>
+      <linearGradient id="light" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f4cf8e" stop-opacity=".5"/><stop offset="1" stop-color="#f4cf8e" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path fill="#1d4b69" d="M0 150c90-10 190-14 300-6s200 8 300 4 210-12 320-10 180 6 280 12v20H0z"/>
+    <rect y="160" width="1200" height="100" fill="url(#water)"/>
+    <g fill="#e6e0cf" opacity=".5"><rect x="552" y="172" width="96" height="3" rx="1.5"/><rect x="570" y="184" width="60" height="3" rx="1.5" opacity=".7"/><rect x="584" y="196" width="32" height="3" rx="1.5" opacity=".5"/></g>
+    <g class="waves" fill="none" stroke="#cfe2ec" stroke-width="2" stroke-linecap="round" opacity=".16">
+      <path d="M120 200c20-4 40 4 60 0"/><path d="M380 228c20-4 40 4 60 0"/><path d="M760 210c20-4 40 4 60 0"/><path d="M980 236c20-4 40 4 60 0"/>
+    </g>
+    <!-- das kleine Boot hat sich verirrt -->
+    <g class="boat"><g class="boat-rock" transform="translate(330 150)">
+      <path fill="#081f2e" d="M-26 22h56l-8 9h-40z"/><path fill="#081f2e" d="M2 22V-18h2v40z"/>
+      <path fill="#e9dcc2" d="M5-16 27 18H5z"/><path fill="#c9b99a" d="M0-10-18 18H0z"/>
+    </g></g>
+    <!-- Leuchtturm -->
+    <path fill="#071c29" d="M1200 260V150c-50-6-110 0-160 16-26 8-44 24-54 94z"/>
+    <path fill="#071c29" d="M1083 166 1088 94h15l5 72z"/><rect x="1085" y="82" width="21" height="12" rx="1" fill="#071c29"/><path fill="#071c29" d="M1082 83 1095.5 71 1109 83z"/>
+    <g fill="#b3232d" opacity=".85"><path d="M1087.4 108h16.4l.7 9h-17.8zM1085.8 130h19.6l.7 9h-21z"/></g>
+    <path class="beam" d="M1094 88 860 58v62z" fill="url(#light)"/>
+    <circle class="beacon" cx="1095.5" cy="88" r="5.5" fill="#f4cf8e"/>
+  </svg>
+  <svg class="sea sea-narrow" viewBox="540 40 620 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="water2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174a68"/><stop offset="1" stop-color="#0a2a3e"/></linearGradient>
+      <linearGradient id="light2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f4cf8e" stop-opacity=".5"/><stop offset="1" stop-color="#f4cf8e" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path fill="#1d4b69" d="M0 150c90-10 190-14 300-6s200 8 300 4 210-12 320-10 180 6 280 12v20H0z"/>
+    <rect y="160" width="1200" height="100" fill="url(#water2)"/>
+    <g fill="#e6e0cf" opacity=".5"><rect x="552" y="172" width="96" height="3" rx="1.5"/><rect x="570" y="184" width="60" height="3" rx="1.5" opacity=".7"/><rect x="584" y="196" width="32" height="3" rx="1.5" opacity=".5"/></g>
+    <g class="waves" fill="none" stroke="#cfe2ec" stroke-width="2" stroke-linecap="round" opacity=".16">
+      <path d="M120 200c20-4 40 4 60 0"/><path d="M380 228c20-4 40 4 60 0"/><path d="M760 210c20-4 40 4 60 0"/><path d="M980 236c20-4 40 4 60 0"/>
+    </g>
+    <!-- das kleine Boot hat sich verirrt (Handy) -->
+    <g class="boat"><g class="boat-rock" transform="translate(720 150)">
+      <path fill="#081f2e" d="M-26 22h56l-8 9h-40z"/><path fill="#081f2e" d="M2 22V-18h2v40z"/>
+      <path fill="#e9dcc2" d="M5-16 27 18H5z"/><path fill="#c9b99a" d="M0-10-18 18H0z"/>
+    </g></g>
+    <!-- Leuchtturm -->
+    <path fill="#071c29" d="M1200 260V150c-50-6-110 0-160 16-26 8-44 24-54 94z"/>
+    <path fill="#071c29" d="M1083 166 1088 94h15l5 72z"/><rect x="1085" y="82" width="21" height="12" rx="1" fill="#071c29"/><path fill="#071c29" d="M1082 83 1095.5 71 1109 83z"/>
+    <g fill="#b3232d" opacity=".85"><path d="M1087.4 108h16.4l.7 9h-17.8zM1085.8 130h19.6l.7 9h-21z"/></g>
+    <path class="beam" d="M1094 88 860 58v62z" fill="url(#light2)"/>
+    <circle class="beacon" cx="1095.5" cy="88" r="5.5" fill="#f4cf8e"/>
+  </svg>
+  <div class="checker" aria-hidden="true"></div>
 </body>
 </html>

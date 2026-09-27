@@ -88,3 +88,9 @@ body.print-menu .menu-allergen { font-size: 8pt; color: #4a5660; }
 .reveal > * { opacity: 1 !important; translate: none !important; }
 .hero-swash, .dish-badge, .info-mark { display: none !important; }
 .faq-list { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+/* Rechtstexte */
+.legal-hero { background: none !important; color: #000 !important; padding: 0 0 12px !important; }
+.legal-back, .legal-aside, .legal-nav { display: none !important; }
+.legal-hero * { color: #000 !important; }
+.legal-layout { display: block !important; margin: 0 !important; }
+.legal-card { box-shadow: none !important; border: 0 !important; padding: 0 !important; }

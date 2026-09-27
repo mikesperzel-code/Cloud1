@@ -7,7 +7,7 @@ Kein Build-Schritt nötig: Ordner auf einen beliebigen Webspace hochladen, ferti
 index.html          Startseite (Speisekarte, Lexikon, Öffnungszeiten, Anfahrt, Fragen)
 impressum.html      Impressum (Vorlage, muss ergänzt werden)
 datenschutz.html    Datenschutzerklärung (Vorlage, muss ergänzt werden)
-404.html            Fehlerseite „Seite nicht gefunden“ (ohne externe Dateien)
+404.html            Fehlerseite „Seite nicht gefunden“: Nachtszene mit treibendem Boot (ohne externe Dateien)
 robots.txt          Erlaubt Suchmaschinen das Indexieren
 site.webmanifest    Name und Symbol, wenn jemand die Seite auf den Handy-Startbildschirm legt
 .htaccess           Für Apache-Webhoster: 404-Seite, Komprimierung, Browser-Cache
@@ -139,6 +139,12 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
   abends außerdem „warme Küche noch 15 Min.“ (aktualisiert sich jede Minute).
 - **Nacht-Stimmung:** Zwischen 21:30 und 6:00 Uhr zeigt die Küstenszene Mond und Sterne statt Sonnenuntergang,
   der Leuchtturm schaltet sein Licht ein, die Möwen „schlafen“ und ab und zu fällt eine Sternschnuppe.
+- **Beim Scrollen** versinkt die Sonne langsam im Meer (in Browsern, die Scroll-Animationen können – sonst bleibt
+  sie einfach stehen). Die Kopfleiste bekommt einen weichen Schatten.
+- **Häufige Fragen:** Links steht eine Kontaktkarte, die live zeigt, ob gerade geöffnet ist.
+- **Lexikon auf dem Handy:** zum Wischen nebeneinander statt neun Karten untereinander.
+- **Impressum und Datenschutz** haben einen eigenen Kopfbereich mit Abendhimmel, den Text auf einer Papierkarte
+  und daneben Kontakt und Links. Der Rechtstext selbst ist unverändert.
 - **Abendstimmung:** Über der Küstenszene liegt ein warmer Sonnenuntergangs-Himmel, das Meer spiegelt das Licht; unter
   dem Namen zeichnet sich beim Laden ein goldener Schwung. Überschriften haben kursive Akzentwörter, Karten erscheinen
   beim Scrollen nacheinander, die Lieblingsgerichte tragen ein „Beliebt“-Band, die häufigen Fragen sind nummeriert.

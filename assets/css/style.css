@@ -53,6 +53,26 @@
   unicode-range: U+0100-017F;
 }
 
+/* Ersatzschrift mit den Maßen von Figtree (normal und fett): Solange Figtree lädt, springt der Text nicht */
+@font-face {
+  font-family: "Figtree Fallback";
+  font-weight: 300 549;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 100.5%;
+  ascent-override: 94.5%;
+  descent-override: 24.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Figtree Fallback";
+  font-weight: 550 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Helvetica Neue Bold"), local("Helvetica Bold");
+  size-adjust: 95.8%;
+  ascent-override: 99.2%;
+  descent-override: 26.1%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Kalkstein, Adria, kroatisches Rot, Olivenöl-Gold */
   --stone: #f6f1e7;
@@ -74,7 +94,7 @@
   --sun: #f4cf8e;
 
   --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Figtree", "Figtree Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --wrap: 1160px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -447,7 +467,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   color: var(--sun);
 }
 .hero-lead {
-  max-width: 36ch;
+  max-width: 22.5em; /* in em statt ch: bleibt gleich breit, während die Schrift lädt */
   font-size: clamp(1.1rem, 2vw, 1.3rem);
   line-height: 1.5;
   color: rgba(255, 255, 255, .86);
@@ -1674,7 +1694,7 @@ html.cart-open { overflow: hidden; }
   color: var(--sea-deep);
 }
 .location-address strong { font-weight: 600; }
-.location-text { color: var(--ink-soft); max-width: 42ch; }
+.location-text { color: var(--ink-soft); max-width: 27em; }
 .location-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
 .ways { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
@@ -1906,7 +1926,7 @@ html.cart-open { overflow: hidden; }
   color: var(--sea-deep);
   margin-bottom: 8px;
 }
-.cta-text { margin: 0; color: var(--ink-soft); max-width: 48ch; }
+.cta-text { margin: 0; color: var(--ink-soft); max-width: 31em; }
 .cta-phone {
   display: inline-flex;
   flex-direction: column;
@@ -1980,39 +2000,131 @@ html.cart-open { overflow: hidden; }
 .quickbar { display: none; }
 
 /* ---------- Rechtstexte (Impressum / Datenschutz) ---------- */
-.legal { padding-block: clamp(48px, 7vw, 88px); }
-.legal .wrap { max-width: calc(780px + 2 * var(--gutter)); }
-.legal h1 {
+.legal-nav { display: flex; align-items: center; gap: 24px; }
+.legal-nav-link { font-weight: 500; font-size: .98rem; color: var(--ink); text-decoration: none; }
+.legal-nav-link:hover { color: var(--red-dark); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) { .legal-nav-link { display: none; } }
+
+/* Kopfbereich: Abendhimmel mit Küstenstädtchen */
+.legal-hero {
+  position: relative;
+  padding-block: clamp(40px, 6vw, 72px) clamp(90px, 11vw, 130px);
+  background:
+    url("../img/skyline.svg") center bottom / 100% 88px no-repeat,
+    radial-gradient(70% 90% at 50% 100%, rgba(232, 148, 106, .38), transparent 70%),
+    linear-gradient(180deg, #0b2f4a 0%, var(--sea) 70%, #164766 100%);
+  color: #fff;
+}
+.legal-hero .wrap { max-width: calc(1040px + 2 * var(--gutter)); }
+.legal-back {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 26px;
+  color: rgba(255, 255, 255, .8);
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.legal-back:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.legal-hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  /* höchstens 8,4 % der Bildschirmbreite: „Datenschutzerklärung“ bleibt auch auf kleinen Handys einzeilig */
+  font-size: clamp(1.7rem, 8.4vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.02;
   hyphens: auto;
   overflow-wrap: break-word;
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5vw, 3rem);
-  font-weight: 500;
-  color: var(--sea-deep);
-  margin-bottom: 28px;
+  font-variation-settings: "opsz" 144, "SOFT" 40;
 }
-.legal h2 {
+.legal-lead { max-width: 30rem; margin: 16px 0 0; font-size: 1.12rem; color: rgba(255, 255, 255, .85); }
+.legal-hero :focus-visible { outline-color: var(--sun); }
+
+/* Text auf einer Papierkarte, daneben Kontakt */
+.legal-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  align-items: start;
+  max-width: calc(1040px + 2 * var(--gutter));
+  margin-top: -54px;
+  padding-bottom: clamp(56px, 8vw, 96px);
+}
+.legal-card {
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid rgba(199, 180, 140, .35);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(10, 42, 62, .06), 0 30px 60px -40px rgba(10, 42, 62, .5);
+}
+.legal-card h2 {
+  margin: 34px 0 10px;
+  padding-top: 26px;
+  border-top: 1px solid var(--stone-3);
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 600;
   color: var(--sea-deep);
-  margin: 36px 0 10px;
 }
-.legal p, .legal li { color: var(--ink-soft); }
-.legal .todo {
-  background: #fff3c4;
-  color: #6b4f00;
+.legal-card .legal-hint + h2 { margin-top: 28px; padding-top: 0; border-top: 0; }
+.legal-card p, .legal-card li { color: var(--ink-soft); }
+.legal-card p:last-child { margin-bottom: 0; }
+.legal-card a { color: var(--sea); font-weight: 600; }
+.legal-card .todo {
   padding: 1px 6px;
   border-radius: 4px;
+  background: #fff3c4;
+  color: #6b4f00;
   font-weight: 600;
 }
 .legal-hint {
+  margin: 0;
   padding: 16px 20px;
   border-left: 4px solid var(--red);
-  background: var(--paper);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgba(179, 35, 45, .06);
 }
-.back-link { display: inline-block; margin-top: 40px; font-weight: 600; color: var(--sea); }
+.legal-aside { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 16px; }
+.legal-box {
+  padding: 22px 24px;
+  border: 1px solid rgba(199, 180, 140, .35);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.legal-box-title {
+  margin: 0 0 12px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.legal-box address { margin-bottom: 16px; color: var(--ink-soft); line-height: 1.55; }
+.legal-box address strong { color: var(--sea-deep); }
+.legal-call { width: 100%; }
+.legal-links { margin: 0; padding: 0; list-style: none; }
+.legal-links li + li { border-top: 1px solid rgba(199, 180, 140, .3); }
+.legal-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  color: var(--sea-deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+.legal-links a:hover { color: var(--red-dark); }
+.legal-links .icon { width: 18px; height: 18px; color: var(--red); transition: transform .2s; }
+.legal-links a:hover .icon { transform: translateX(3px); }
+.legal-footer-links a { margin: 0 2px; }
+@media (max-width: 820px) {
+  .legal-layout { grid-template-columns: minmax(0, 1fr); }
+  .legal-aside { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
 
 /* ---------- Sanftes Einblenden (nur wenn JavaScript läuft und Bewegung erwünscht ist) ---------- */
 .js-reveal .reveal {
@@ -2350,6 +2462,69 @@ html.cart-open { overflow: hidden; }
   .hero-swash { margin-bottom: 14px; }
 }
 
+/* Kopfleiste mit Schatten, sobald gescrollt wird */
+.site-header { transition: box-shadow .3s ease, background-color .3s ease; }
+.site-header.is-scrolled { background: rgba(246, 241, 231, .97); box-shadow: 0 10px 28px -18px rgba(10, 42, 62, .45); }
+
+/* Beim Scrollen versinkt die Sonne im Meer (nur Browser mit Scroll-Animationen, nur ohne „Bewegung reduzieren“) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-scene .sun {
+      transform-box: fill-box;
+      animation: rise 2.8s cubic-bezier(.2, .7, .2, 1) both, sink linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 75vh;
+    }
+    .hero-scene .shimmer {
+      animation: fade-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 10vh 75vh;
+    }
+  }
+}
+@keyframes sink { to { translate: 0 62px; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+/* Öffnungszeiten-Überschrift: Akzent in Gold */
+.section-title-light em { color: var(--sun); }
+
+/* Häufige Fragen: Kontaktkarte in der linken Spalte */
+.faq-contact {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  margin-top: 26px;
+  padding: 22px 24px;
+  border: 1px solid rgba(199, 180, 140, .35);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.faq-contact .status { color: var(--ink); font-size: .95rem; }
+.faq-contact .status.is-open .status-dot { background: #2f9e55; box-shadow: 0 0 0 4px rgba(47, 158, 85, .18); }
+.faq-contact .status.is-closed .status-dot { background: var(--red); }
+.faq-contact .status.is-unknown .status-dot { background: var(--gold); }
+.faq-call { font-size: 1.05rem; }
+.faq-contact-note { margin: 0; font-size: .9rem; color: var(--ink-muted); }
+
+/* Lexikon auf dem Handy als Wisch-Reihe (wie die Lieblingsgerichte) */
+@media (max-width: 560px) {
+  .lexicon .lexicon-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 16px;
+    scrollbar-width: none;
+  }
+  .lexicon .lexicon-grid::-webkit-scrollbar { display: none; }
+  .lex { scroll-snap-align: center; }
+  .lexicon .lexicon-grid:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; border-radius: 12px; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2441,7 +2616,7 @@ html.cart-open { overflow: hidden; }
 
 @media (max-width: 560px) {
   body { font-size: 1rem; }
-  .facts, .info-grid, .lexicon-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .facts, .info-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .facts { gap: 10px; }
   .fact {
     display: grid;

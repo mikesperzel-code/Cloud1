@@ -1078,7 +1078,7 @@
         <div class="hours-head">
           <div>
             <p class="eyebrow" lang="hr">Radno vrijeme</p>
-            <h2 id="hours-title" class="section-title section-title-light">Öffnungszeiten</h2>
+            <h2 id="hours-title" class="section-title section-title-light" data-i18n>Unsere <em>Öffnungszeiten</em></h2>
           </div>
           <p class="status status-large" data-open-status>
             <span class="status-dot" aria-hidden="true"></span>
@@ -1201,7 +1201,19 @@
         <div>
           <p class="eyebrow eyebrow-red" lang="hr">Pitanja</p>
           <h2 id="faq-title" class="section-title" data-i18n>Häufige <em>Fragen</em></h2>
-          <p data-i18n class="section-lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an: <a href="tel:+4961062789882">06106 2789882</a>.</p>
+          <p class="section-lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an – wir helfen gerne weiter.</p>
+          <!-- Kontaktkarte: der Status aktualisiert sich automatisch -->
+          <div class="faq-contact">
+            <p class="status" data-open-status>
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Telefon: 06106 2789882</span>
+            </p>
+            <a class="btn btn-red faq-call" href="tel:+4961062789882">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+              06106 2789882
+            </a>
+            <p class="faq-contact-note">Hintergasse 15 · direkt am Rathaus Rodgau</p>
+          </div>
           <img class="olive olive-faq" src="assets/img/olive.svg" width="320" height="120" alt="" loading="lazy" decoding="async">
         </div>
         <div class="faq-list">

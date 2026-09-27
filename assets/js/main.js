@@ -75,7 +75,8 @@
     priceRange: function (a, b) { return "€" + a.toFixed(2) + "–" + b.toFixed(2); },
     menuOpen: "Open menu",
     menuClose: "Close menu",
-    menuName: "Menu"
+    menuName: "Menu",
+    swipeLabel: "Glossary – scroll sideways for more terms"
   } : {
     phoneHours: "Öffnungszeiten telefonisch: ",
     openUntil: function (t) { return "Jetzt geöffnet · bis " + t + " Uhr"; },
@@ -129,7 +130,8 @@
     priceRange: function (a, b) { return (a.toFixed(2) + "–" + b.toFixed(2)).replace(/\./g, ",") + " €"; },
     menuOpen: "Menü öffnen",
     menuClose: "Menü schließen",
-    menuName: "Speisekarte"
+    menuName: "Speisekarte",
+    swipeLabel: "Lexikon – seitlich blättern für weitere Begriffe"
   };
 
   /* Sichtbarer Bereich der Zeitleisten: 10:00 bis 24:00 Uhr */
@@ -1019,6 +1021,36 @@
       sweepTimer = setTimeout(sweep, 120);
     }, { passive: true });
     window.addEventListener("hashchange", sweep);
+  }
+
+  /* ---------- Wisch-Reihen (Lexikon auf dem Handy) auch per Tastatur bedienbar ---------- */
+
+  var swipers = document.querySelectorAll(".lexicon-grid");
+  var markSwipers = function () {
+    swipers.forEach(function (list) {
+      var scrolls = list.scrollWidth > list.clientWidth + 4;
+      if (scrolls) {
+        list.setAttribute("tabindex", "0");
+        list.setAttribute("aria-label", T.swipeLabel);
+      } else {
+        list.removeAttribute("tabindex");
+        list.removeAttribute("aria-label");
+      }
+    });
+  };
+  markSwipers();
+  window.addEventListener("resize", markSwipers);
+
+  /* ---------- Kopfleiste: weicher Schatten, sobald gescrollt wird ---------- */
+
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var ticking = false;
+    var paintHeader = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); ticking = false; };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(paintHeader); }
+    }, { passive: true });
+    paintHeader();
   }
 
   /* ---------- Jahr im Footer ---------- */

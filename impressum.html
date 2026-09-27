@@ -12,7 +12,12 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
 </head>
-<body>
+<body class="legal-page">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -20,38 +25,73 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">Dalmatia</span>
       </a>
-      <a class="btn btn-small btn-red" href="tel:+4961062789882" aria-label="Tisch reservieren: 06106 2789882 anrufen">Reservieren</a>
+      <nav class="legal-nav" aria-label="Hauptnavigation">
+        <a class="legal-nav-link" href="index.html#speisekarte">Speisekarte</a>
+        <a class="legal-nav-link" href="index.html#oeffnungszeiten">Öffnungszeiten</a>
+        <a class="btn btn-small btn-red" href="tel:+4961062789882" aria-label="Tisch reservieren: 06106 2789882 anrufen">Reservieren</a>
+      </nav>
     </div>
   </header>
 
-  <main class="legal" id="main">
-    <div class="wrap">
-      <h1>Impressum</h1>
+  <main id="main">
+    <section class="legal-hero" aria-labelledby="legal-title">
+      <div class="wrap">
+        <a class="legal-back" href="index.html"><span aria-hidden="true">←</span> Zur Startseite</a>
+        <p class="eyebrow">Rechtliches</p>
+        <h1 id="legal-title">Impressum</h1>
+        <p class="legal-lead">Angaben zum Restaurant Dalmatia nach § 5 Digitale-Dienste-Gesetz.</p>
+      </div>
+    </section>
 
-      <!-- VOR DER VERÖFFENTLICHUNG AUSFÜLLEN: Alle gelb markierten Stellen durch die echten Angaben des Betreibers ersetzen. -->
-      <p class="legal-hint"><strong>Hinweis:</strong> Die gelb markierten Angaben müssen vom Betreiber ergänzt werden, bevor die Seite online geht.</p>
+    <div class="wrap legal-layout">
+      <article class="legal-card">
 
-      <h2>Angaben gemäß § 5 DDG</h2>
-      <p>
-        Restaurant Dalmatia<br>
-        Inhaber: Familie Vuko – <span class="todo">[vollständiger Vor- und Nachname des Inhabers bzw. der Inhaberin]</span><br>
-        Hintergasse 15<br>
-        63110 Rodgau
-      </p>
+        <!-- VOR DER VERÖFFENTLICHUNG AUSFÜLLEN: Alle gelb markierten Stellen durch die echten Angaben des Betreibers ersetzen. -->
+        <p class="legal-hint"><strong>Hinweis:</strong> Die gelb markierten Angaben müssen vom Betreiber ergänzt werden, bevor die Seite online geht.</p>
 
-      <h2>Kontakt</h2>
-      <p>
-        Telefon und Fax: <a href="tel:+4961062789882">06106 2789882</a><br>
-        E-Mail: <span class="todo">[E-Mail-Adresse]</span>
-      </p>
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <p>
+          Restaurant Dalmatia<br>
+          Inhaber: Familie Vuko – <span class="todo">[vollständiger Vor- und Nachname des Inhabers bzw. der Inhaberin]</span><br>
+          Hintergasse 15<br>
+          63110 Rodgau
+        </p>
 
-      <h2>Umsatzsteuer-ID</h2>
-      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: <span class="todo">[USt-IdNr., falls vorhanden – sonst Abschnitt entfernen]</span></p>
+        <h2>Kontakt</h2>
+        <p>
+          Telefon und Fax: <a href="tel:+4961062789882">06106 2789882</a><br>
+          E-Mail: <span class="todo">[E-Mail-Adresse]</span>
+        </p>
 
-      <h2>Verbraucherstreitbeilegung</h2>
-      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+        <h2>Umsatzsteuer-ID</h2>
+        <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: <span class="todo">[USt-IdNr., falls vorhanden – sonst Abschnitt entfernen]</span></p>
 
-      <a class="back-link" href="index.html">← Zurück zur Startseite</a>
+        <h2>Verbraucherstreitbeilegung</h2>
+        <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      </article>
+
+      <aside class="legal-aside" aria-label="Kontakt und weitere Seiten">
+        <div class="legal-box">
+          <h2 class="legal-box-title">Kontakt</h2>
+          <address>
+            <strong>Restaurant Dalmatia</strong><br>
+            Hintergasse 15<br>
+            63110 Rodgau-Jügesheim
+          </address>
+          <a class="btn btn-red legal-call" href="tel:+4961062789882">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            06106 2789882
+          </a>
+        </div>
+        <div class="legal-box">
+          <h2 class="legal-box-title">Weiterlesen</h2>
+          <ul class="legal-links" role="list">
+            <li><a href="datenschutz.html">Datenschutzerklärung <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="index.html#speisekarte">Speisekarte <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="index.html#anfahrt">Anfahrt <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+      </aside>
     </div>
   </main>
 
@@ -59,7 +99,7 @@
     <div class="checker checker-thin" aria-hidden="true"></div>
     <div class="wrap footer-bottom">
       <p>Restaurant Dalmatia · Hintergasse 15 · 63110 Rodgau-Jügesheim</p>
-      <a href="datenschutz.html">Datenschutz</a>
+      <p class="legal-footer-links"><a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
     </div>
   </footer>
 </body>
