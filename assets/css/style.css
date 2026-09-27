@@ -478,6 +478,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   color: rgba(255, 255, 255, .6);
 }
 .hero-card-today {
+  min-height: 2.6em; /* zwei Zeilen – verhindert Springen, wenn die Zeiten geladen werden */
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.6rem;
@@ -485,6 +486,16 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   font-variant-numeric: tabular-nums;
 }
 .hero-card-note { margin: 0; font-size: .95rem; color: rgba(255, 255, 255, .78); }
+.hero-card-kitchen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: .92rem;
+  color: var(--sun);
+}
+.hero-card-kitchen[hidden] { display: none; }
+.hero-card-kitchen .icon { width: 17px; height: 17px; }
 
 .hero-stars {
   position: absolute;
@@ -569,6 +580,14 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   background: var(--gold);
 }
 .daybar .seg.is-past { background: #5d5840; }
+/* nach dem Ende der warmen Küche heller schraffiert */
+.seg-late {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .5) 0 2px, transparent 2px 5px);
+  pointer-events: none;
+}
 .seg.is-uncertain {
   background: repeating-linear-gradient(45deg, var(--gold) 0 4px, rgba(189, 138, 51, .35) 4px 8px);
 }
@@ -675,6 +694,43 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .fact-title { font-weight: 700; color: var(--sea-deep); }
 .fact-text { font-size: .95rem; color: var(--ink-soft); }
 
+/* Leitspruch vom Aushang */
+.motto {
+  position: relative;
+  max-width: 26rem;
+  margin: 26px 0 0;
+  padding: 22px 24px 18px 26px;
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.motto::before {
+  content: "\201E";
+  position: absolute;
+  top: -34px; right: 16px;
+  color: rgba(179, 35, 45, .16);
+  font: 600 6.5rem/1 var(--font-display);
+}
+.motto blockquote { margin: 0; }
+.motto blockquote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--sea-deep);
+}
+.motto figcaption {
+  margin-top: 12px;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.motto figcaption::before { content: "— "; }
+
 /* ---------- Beliebt bei unseren Gästen ---------- */
 .favorites { padding-top: 0; }
 .favorites-head { max-width: 660px; margin: 0 auto clamp(32px, 4vw, 48px); text-align: center; }
@@ -728,6 +784,17 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .dish-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .dish-link:focus-visible { outline: none; }
 .dish:has(.dish-link:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
+.dish-price {
+  margin: -2px 0 8px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgba(179, 35, 45, .08);
+  color: var(--red-dark);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .favorites-note { margin: 18px 0 0; text-align: center; font-size: .85rem; color: var(--ink-muted); }
 
 /* ---------- Speisekarte ---------- */
@@ -818,6 +885,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   transition: border-color .2s, color .2s, background-color .2s;
 }
 .menu-nav a:hover { border-color: var(--red); color: var(--red-dark); background: var(--paper); }
+.menu-nav a[aria-current="true"] { border-color: var(--sea-deep); background: var(--sea-deep); color: #fff; }
 
 .menu-grid {
   columns: 2;
@@ -882,6 +950,25 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .price:empty { display: none; }
 .dots:has(+ .price:empty) { display: none; }
 .menu-item-desc { margin: 4px 0 0; font-size: .95rem; color: var(--ink-soft); }
+/* Nummer wie auf der Karte im Restaurant */
+.menu-item { --nr-w: 2.2rem; }
+.menu-nr {
+  flex: none;
+  width: var(--nr-w);
+  color: var(--stone-4);
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.menu-item:has(.menu-nr) .menu-item-desc { padding-left: calc(var(--nr-w) + 10px); }
+/* Sprungziele: Abstand zusätzlich zur Kopfleiste (scroll-padding) – auf dem Handy auch unter der Kategorien-Leiste */
+.menu-item, .menu-group { scroll-margin-top: 16px; }
+.menu-item:target { animation: spotlight 2.4s ease-out; border-radius: 8px; }
+@keyframes spotlight {
+  0%, 35% { background: rgba(244, 207, 142, .45); box-shadow: 0 0 0 8px rgba(244, 207, 142, .45); }
+  100% { background: transparent; box-shadow: 0 0 0 8px transparent; }
+}
 .tag {
   display: inline-block;
   margin-left: 6px;
@@ -1113,6 +1200,7 @@ html.cart-open { overflow: hidden; }
   border-bottom: 1px dashed var(--stone-3);
 }
 .cart-row-name { font-weight: 600; }
+.cart-row-nr { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; color: var(--ink-muted); }
 .cart-row .order-ctl { margin: 0; }
 .cart-row-price { grid-column: 1 / -1; font-family: var(--font-display); font-weight: 600; color: var(--sea-deep); }
 .cart-row-price:empty { display: none; }
@@ -1452,6 +1540,8 @@ html.cart-open { overflow: hidden; }
 .legend-bar { width: 22px; height: 10px; border-radius: 3px; background: var(--gold); }
 .legend-holiday { background: repeating-linear-gradient(45deg, var(--gold) 0 3px, rgba(189, 138, 51, .35) 3px 6px); }
 .legend-now { width: 2px; height: 16px; border-radius: 2px; background: #fff; }
+.legend-late { background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .5) 0 2px, transparent 2px 5px), var(--gold); }
+.week-tip-kitchen { display: block; margin-top: 2px; color: var(--red-dark) !important; font-weight: 600; }
 .week-fallback { font-size: 1.15rem; color: #fff; }
 
 /* Besuch planen */
@@ -2147,8 +2237,22 @@ html.cart-open { overflow: hidden; }
     font-size: 1.4rem;
   }
   .menu-group-hr { grid-column: 2; margin: 2px 0 0; }
-  /* wenig Platz: Punktlinie weglassen, damit Name, Preis und „+“ in eine Zeile passen */
+  /* wenig Platz: Name über die ganze Breite, darunter Preis links und „+“ rechts */
   .dots { display: none; }
+  .menu-item { --nr-w: 1.9rem; }
+  .menu-item-head {
+    display: grid;
+    grid-template-columns: var(--nr-w) minmax(0, 1fr) auto;
+    grid-template-areas: "nr name name" "nr price ctl";
+    column-gap: 10px;
+    align-items: center;
+  }
+  .menu-item:not(:has(.menu-nr)) .menu-item-head { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "price ctl"; }
+  .menu-nr { grid-area: nr; align-self: start; padding-top: 2px; }
+  .menu-item-head .menu-item-name { grid-area: name; margin: 0; overflow-wrap: anywhere; }
+  .menu-item-head .price { grid-area: price; font-size: .98rem; }
+  .menu-item-head .order-ctl { grid-area: ctl; justify-self: end; margin: 2px 0 0 4px; }
+  .menu-item-desc { margin-top: 2px; }
   .menu-nav {
     flex-wrap: nowrap;
     justify-content: flex-start;
@@ -2158,6 +2262,16 @@ html.cart-open { overflow: hidden; }
     scrollbar-width: none;
   }
   .menu-nav::-webkit-scrollbar { display: none; }
+  .menu-item, .menu-group { scroll-margin-top: 72px; }
+  .menu-nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 6;
+    margin-bottom: 20px;
+    padding-top: 10px;
+    background: var(--paper);
+    box-shadow: 0 10px 14px -14px rgba(10, 42, 62, .5);
+  }
   .map-minor { display: none; }
   .favorites-grid {
     grid-template-columns: none;

@@ -3,7 +3,10 @@
 
    Alles auf der Website wird aus dieser Datei erzeugt:
    „Jetzt geöffnet“-Anzeige, Zeitleisten, Footer, gedruckte
-   Speisekarte, Hinweis-Banner und die Daten für Google.
+   Speisekarte, Hinweis-Banner, Abholzeiten im Bestellzettel
+   und die Daten für Google.
+
+   Stand: Aushang am Restaurant (Foto September 2026).
    ================================================================== */
 
 window.DALMATIA_ZEITEN = {
@@ -18,8 +21,13 @@ window.DALMATIA_ZEITEN = {
     donnerstag: ["11:30-14:30", "17:00-23:00"],
     freitag:    ["11:30-14:30", "17:00-23:00"],
     samstag:    ["17:00-23:00"],
-    sonntag:    ["11:30-22:00"]
+    sonntag:    ["11:30-14:30", "17:00-22:00"]
   },
+
+  /* Warme Küche bis (laut Aushang am Restaurant). Leer lassen ("") = keine Angabe.
+     Danach wird in den Zeitleisten heller gezeichnet und der Bestellzettel bietet
+     keine späteren Abholzeiten an. */
+  warmeKueche: "21:30",
 
   /* Ausnahmen: Betriebsurlaub, Feiertage, Sonderzeiten.
      von / bis:  Datum als "JJJJ-MM-TT" (bei einem einzelnen Tag beides gleich)

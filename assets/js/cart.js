@@ -20,7 +20,8 @@
     add: function (n) { return "Add " + n + " to the order list"; },
     less: function (n) { return "One less " + n; },
     more: function (n) { return "One more " + n; },
-    qty: function (n, q) { return q + " × " + n; },
+    qty: function (n, q, nr) { return q + " × " + (nr ? "No. " + nr + " " : "") + n; },
+    nr: function (nr) { return "No. " + nr; },
     added: function (n, c) { return n + " added – " + c + (c === 1 ? " item" : " items") + " on the list"; },
     removed: function (n) { return n + " removed"; },
     pickup: "Preferred pick-up time",
@@ -52,7 +53,8 @@
     add: function (n) { return n + " zum Bestellzettel hinzufügen"; },
     less: function (n) { return n + ": eins weniger"; },
     more: function (n) { return n + ": eins mehr"; },
-    qty: function (n, q) { return q + " × " + n; },
+    qty: function (n, q, nr) { return q + " × " + (nr ? "Nr. " + nr + " " : "") + n; },
+    nr: function (nr) { return "Nr. " + nr; },
     added: function (n, c) { return n + " hinzugefügt – " + c + (c === 1 ? " Gericht" : " Gerichte") + " auf dem Bestellzettel"; },
     removed: function (n) { return n + " entfernt"; },
     pickup: "Wunsch-Abholzeit",
@@ -117,9 +119,13 @@
   document.querySelectorAll(".menu-group").forEach(function (group) {
     if (group.hasAttribute("data-no-order")) return;
     group.querySelectorAll(".menu-item").forEach(function (li, i) {
-      var id = group.id + "-" + i;
-      var item = { id: id, name: nameOf(li), price: priceOf(li), li: li };
+      /* feste ID über die Nummer der Karte im Restaurant (bleibt gleich, wenn Gerichte dazukommen) */
+      var nrEl = li.querySelector(".menu-nr");
+      var nr = nrEl ? nrEl.textContent.trim() : "";
+      var id = nr ? "nr-" + nr : group.id + "-" + i;
+      var item = { id: id, nr: nr, name: nameOf(li), price: priceOf(li), li: li };
       if (!item.name) return;
+      item.label = (nr ? T.nr(nr) + " " : "") + item.name; /* für Vorleseprogramme eindeutig */
       ITEMS[id] = item;
       ORDER.push(id);
       li.setAttribute("data-order-id", id);
@@ -164,7 +170,7 @@
     var box = el("div", cls);
     var minus = el("button", "step step-minus");
     minus.type = "button";
-    minus.setAttribute("aria-label", T.less(item.name));
+    minus.setAttribute("aria-label", T.less(item.label));
     minus.appendChild(el("span", null, "−")).setAttribute("aria-hidden", "true");
     var qty = el("span", "step-qty");
     var plus = el("button", "step step-plus");
@@ -191,6 +197,12 @@
     if (!ITEMS[id]) return;
     var ctl = makeStepper(id, "order-ctl order-ctl-card");
     card.appendChild(ctl.box);
+    var priceText = ITEMS[id].li.querySelector(".price");
+    if (priceText && priceText.textContent.trim()) {
+      var tag = el("p", "dish-price", priceText.textContent.trim());
+      var nameEl = card.querySelector(".dish-name");
+      if (nameEl) nameEl.parentNode.insertBefore(tag, nameEl.nextSibling);
+    }
     controls[id].push(ctl);
   });
 
@@ -202,7 +214,7 @@
       c.qty.textContent = q ? String(q) : "";
       c.minus.hidden = !q;
       c.qty.hidden = !q;
-      c.plus.setAttribute("aria-label", q ? T.more(ITEMS[id].name) : T.add(ITEMS[id].name));
+      c.plus.setAttribute("aria-label", q ? T.more(ITEMS[id].label) : T.add(ITEMS[id].label));
       /* Minus verschwindet bei 0 – dann zum Plus-Knopf springen, damit die Tastatur nicht den Platz verliert */
       if (hadFocus && !q) c.plus.focus();
     });
@@ -299,7 +311,10 @@
       h.slots.forEach(function (slot) {
         var start = slot.from;
         if (k === 0) start = Math.max(start, Math.ceil((now.minutes + 30) / 15) * 15);
-        for (var m = start; m <= slot.to - 15; m += 15) {
+        /* spätestens zum Ende der warmen Küche, sonst eine Viertelstunde vor Schluss */
+        var last = slot.to - 15;
+        if (H.kitchenEnd != null && H.kitchenEnd > slot.from && H.kitchenEnd < slot.to) last = Math.min(last, H.kitchenEnd);
+        for (var m = start; m <= last; m += 15) {
           var o = el("option", null, dayLabel + ", " + H.hhmm(m) + (EN ? "" : " Uhr"));
           o.value = n + "|" + m;
           group.appendChild(o);
@@ -340,12 +355,14 @@
       var item = ITEMS[id];
       var row = el("li", "cart-row");
       row.setAttribute("data-id", id);
-      var name = el("span", "cart-row-name", item.name);
+      var name = el("span", "cart-row-name");
+      if (item.nr) name.appendChild(el("span", "cart-row-nr", T.nr(item.nr)));
+      name.appendChild(document.createTextNode(item.name));
       var ctl = makeStepper(id, "order-ctl order-ctl-cart has-qty");
       ctl.qty.textContent = String(q);
       ctl.minus.hidden = false;
       ctl.qty.hidden = false;
-      ctl.plus.setAttribute("aria-label", T.more(item.name));
+      ctl.plus.setAttribute("aria-label", T.more(item.label));
       var price = el("span", "cart-row-price");
       if (item.price != null) {
         price.textContent = fmtMoney(item.price * q);
@@ -398,10 +415,10 @@
     paintFab();
     if (dlg.open) renderList();
     if (delta > 0) {
-      announce(T.added(ITEMS[id].name, count()));
+      announce(T.added(ITEMS[id].label, count()));
       if (before === 0) { fab.classList.remove("is-bump"); void fab.offsetWidth; fab.classList.add("is-bump"); }
     } else if (!q) {
-      announce(T.removed(ITEMS[id].name));
+      announce(T.removed(ITEMS[id].label));
     }
     if (dlg.open && !count()) $(".cart-close").focus();
   }
@@ -410,7 +427,7 @@
   function summary() {
     var lines = [T.head, ""];
     ORDER.forEach(function (id) {
-      if (state.items[id]) lines.push(T.qty(ITEMS[id].name, state.items[id]));
+      if (state.items[id]) lines.push(T.qty(ITEMS[id].name, state.items[id], ITEMS[id].nr));
     });
     lines.push("");
     lines.push(T.timeLine + selectedTimeText());

@@ -61,6 +61,10 @@
     dcOpen: function (slots) { return "Open " + slots + "."; },
     dcClosed: "Closed on this day (rest day).",
     dcPast: "This date is in the past. ",
+    kitchen: function (t) { return "Hot food until " + t; },
+    kitchenLate: function (t) { return "No hot food after " + t; },
+    kitchenClosed: "kitchen closed",
+    tipKitchen: function (t) { return "Hot food until " + t; },
     menuOpen: "Open menu",
     menuClose: "Close menu",
     menuName: "Menu"
@@ -103,6 +107,10 @@
     dcOpen: function (slots) { return "Geöffnet " + slots + " Uhr."; },
     dcClosed: "Ruhetag – an diesem Tag ist geschlossen.",
     dcPast: "Dieses Datum liegt in der Vergangenheit. ",
+    kitchen: function (t) { return "Warme Küche bis " + t + " Uhr"; },
+    kitchenLate: function (t) { return "Nach " + t + " Uhr keine warme Küche"; },
+    kitchenClosed: "warme Küche geschlossen",
+    tipKitchen: function (t) { return "Warme Küche bis " + t + " Uhr"; },
     menuOpen: "Menü öffnen",
     menuClose: "Menü schließen",
     menuName: "Speisekarte"
@@ -199,6 +207,18 @@
     var note = EN && e.hinweisEn ? e.hinweisEn : e.hinweis;
     return { from: Math.min(from, to), to: Math.max(from, to), slots: parseSlots(e.zeiten), note: String(note || "").trim() };
   }).filter(Boolean);
+
+  /* Warme Küche bis … (Minuten ab Mitternacht) */
+  var KITCHEN_END = null;
+  if (CFG.warmeKueche) {
+    var km = /^\s*(\d{1,2}):(\d{2})\s*$/.exec(String(CFG.warmeKueche));
+    if (km && +km[1] < 24 && +km[2] < 60) KITCHEN_END = +km[1] * 60 + +km[2];
+    else warn("warmeKueche: unbekanntes Format, erwartet z. B. \"21:30\":", CFG.warmeKueche);
+  }
+  /* liegt das Küchenende innerhalb dieser Öffnungszeit? */
+  function kitchenCut(slot) {
+    return KITCHEN_END != null && KITCHEN_END > slot.from && KITCHEN_END < slot.to ? KITCHEN_END : null;
+  }
 
   var NOTICE_DAYS = typeof CFG.hinweisTageVorher === "number" && CFG.hinweisTageVorher >= 0 ? CFG.hinweisTageVorher : 14;
 
@@ -313,7 +333,9 @@
     for (var i = 0; i < today.slots.length; i++) {
       var s = today.slots[i];
       if (now.minutes >= s.from && now.minutes < s.to) {
-        return { state: "open", text: T.openUntil(hhmm(s.to)), short: T.openUntilShort(hhmm(s.to)) };
+        var cut = kitchenCut(s);
+        var late = cut != null && now.minutes >= cut ? " · " + T.kitchenClosed : "";
+        return { state: "open", text: T.openUntil(hhmm(s.to)) + late, short: T.openUntilShort(hhmm(s.to)) };
       }
     }
     for (var j = 0; j < today.slots.length; j++) {
@@ -358,6 +380,13 @@
       seg.setAttribute("data-to", hhmm(slot.to));
       seg.setAttribute("data-minutes", String(slot.to - slot.from));
       if (opts.label) seg.setAttribute("data-label", opts.label);
+      var cut = kitchenCut(slot);
+      if (cut != null && cut < SCALE_END) {
+        var late = el("span", "seg-late");
+        late.style.left = ((cut - slot.from) / (slot.to - slot.from)) * 100 + "%";
+        seg.appendChild(late);
+        seg.setAttribute("data-kitchen", hhmm(cut));
+      }
       track.appendChild(seg);
     });
     if (opts.now && opts.now.minutes >= SCALE_START && opts.now.minutes <= SCALE_END) {
@@ -441,6 +470,8 @@
         todayEl.appendChild(document.createTextNode(hhmm(slot.from) + " – " + hhmm(slot.to)));
       });
     }
+    var kitchenToday = document.querySelector("[data-kitchen-today]");
+    if (kitchenToday) kitchenToday.hidden = !today.slots.some(function (x) { return kitchenCut(x) != null; });
     var dayTrack = document.querySelector("[data-daybar] [data-track]");
     if (dayTrack) drawTrack(dayTrack, today.slots, { now: now, uncertain: today.kind === "holiday" });
 
@@ -668,6 +699,7 @@
     tip.textContent = "";
     tip.appendChild(el("strong", null, T.tip(seg.getAttribute("data-from"), seg.getAttribute("data-to"))));
     tip.appendChild(el("span", null, T.tipSub(seg.getAttribute("data-label"), formatDuration(parseInt(seg.getAttribute("data-minutes"), 10)))));
+    if (seg.getAttribute("data-kitchen")) tip.appendChild(el("span", "week-tip-kitchen", T.tipKitchen(seg.getAttribute("data-kitchen"))));
     var box = week.getBoundingClientRect();
     var r = seg.getBoundingClientRect();
     tip.hidden = false;
@@ -700,7 +732,27 @@
     if (fallback) fallback.hidden = false;
   }
 
+  /* „Warme Küche bis …“ – überall aus derselben Angabe */
+  function renderKitchen() {
+    var known = CONFIG_OK && KITCHEN_END != null;
+    document.querySelectorAll("[data-kitchen]").forEach(function (e) {
+      if (known) e.textContent = T.kitchen(hhmm(KITCHEN_END));
+      else e.hidden = true;
+    });
+    document.querySelectorAll("[data-kitchen-late]").forEach(function (e) { if (known) e.textContent = T.kitchenLate(hhmm(KITCHEN_END)); });
+    document.querySelectorAll("[data-kitchen-time]").forEach(function (e) { if (known) e.textContent = hhmm(KITCHEN_END); });
+    document.querySelectorAll("[data-kitchen-box]").forEach(function (e) { e.hidden = !known; });
+  }
+
+  /* Englische Seite: Preise im englischen Format (€14.00) */
+  if (EN) {
+    document.querySelectorAll(".price").forEach(function (p) {
+      p.textContent = p.textContent.replace(/(\d+),(\d{2})\s*€/g, "€$1.$2").replace(/\s*p\.\s*P\./, " per person");
+    });
+  }
+
   var start = nowInBerlin();
+  renderKitchen();
   renderSummaries();
   updateStructuredData(start);
   update();
@@ -712,6 +764,7 @@
     now: nowInBerlin,
     hoursFor: hoursFor,
     priceValue: priceValue,
+    kitchenEnd: KITCHEN_END,
     status: function () { return openStatus(nowInBerlin()); },
     weekdayOf: weekdayOf,
     hhmm: hhmm,
@@ -796,6 +849,32 @@
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
     Object.keys(links).forEach(function (id) { spy.observe(document.getElementById(id)); });
+  }
+
+  /* ---------- Speisekarte: aktuelle Kategorie in der Leiste markieren ---------- */
+
+  var menuNav = document.querySelector(".menu-nav");
+  if (menuNav && "IntersectionObserver" in window) {
+    var chips = {};
+    menuNav.querySelectorAll('a[href^="#"]').forEach(function (a) { chips[a.getAttribute("href").slice(1)] = a; });
+    var seen = {};
+    var groupSpy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { seen[entry.target.id] = entry.isIntersecting; });
+      var current = null;
+      document.querySelectorAll(".menu-group[id]").forEach(function (g) { if (!current && seen[g.id] && chips[g.id]) current = g.id; });
+      Object.keys(chips).forEach(function (id) {
+        if (id === current) chips[id].setAttribute("aria-current", "true");
+        else chips[id].removeAttribute("aria-current");
+      });
+      /* in der waagerecht scrollbaren Leiste (Handy) die aktive Kategorie ins Bild holen */
+      if (current && menuNav.scrollWidth > menuNav.clientWidth) {
+        var chip = chips[current];
+        var target = chip.offsetLeft - (menuNav.clientWidth - chip.offsetWidth) / 2;
+        menuNav.scrollTo({ left: Math.max(0, target), behavior: calmNav ? "auto" : "smooth" });
+      }
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    var calmNav = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll(".menu-group[id]").forEach(function (g) { groupSpy.observe(g); });
   }
 
   /* ---------- Sanftes Einblenden beim Scrollen ---------- */

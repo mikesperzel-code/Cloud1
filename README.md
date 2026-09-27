@@ -32,12 +32,18 @@ Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8
 Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
 
 - Adresse und Telefon: Gelbe Seiten, Speisekartenweb, Swipein, Places2 (übereinstimmend)
-- Öffnungszeiten: Gelbe Seiten und Google-Daten (über Places2), Stand der Prüfung 26.09.2026.
-  **Achtung, die Quellen widersprechen sich:**
-  - Sonntag: Gelbe Seiten und Google 11:30–22:00 durchgehend; Swipein und Speisekartenweb 11:30–14:30 und 17:00–22:00.
-  - OpenStreetMap (vor Ort geprüft am 25.09.2025) nennt ganz andere Zeiten: Mo–Sa 11:30–14:00 und 16:30–23:00,
-    So und Feiertage 11:00–23:00 – also auch **montags geöffnet**.
-  - Auf der Website steht die Fassung von Google/Gelbe Seiten. **Bitte unbedingt beim Restaurant bestätigen.**
+- **Speisekarte, Preise, Öffnungszeiten, „Warme Küche bis 21:30 Uhr“, Inhaber (Fam. Vuko) und Leitspruch:**
+  Aushang am Restaurant (Foto September 2026). Das ist die wichtigste Quelle der Website.
+  - Auf dem Aushang stehen drei Zeilen ohne erkennbare Wochentage: 11:30–14:30 und 17:00–23:00 / 17:00–23:00 /
+    11:30–14:30 und 17:00–22:00. Das passt zu Di–Fr / Sa / So bei Gelbe Seiten, Swipein und Speisekartenweb.
+    **Sonntag hat also eine Mittagspause** (Google nannte 11:30–22:00 durchgehend).
+  - OpenStreetMap nennt ganz andere Zeiten (Mo–Sa 11:30–14:00 und 16:30–23:00) – vermutlich veraltet.
+  - Drei Preise lagen auf dem Foto unter einer Spiegelung und fehlen: Nr. 54 Gefüllte Pljeskavica, Nr. 55 und
+    Nr. 56 Ćevapčići (zu sehen ist „15,90 €“, aber nicht sicher welcher Nummer es gehört). Die Nummer von
+    „Scampi vom Grill“ war ebenfalls verdeckt.
+  - Rechtschreibung leicht vereinheitlicht (z. B. „Ćevapčići“ statt „Cevapcici“, „Thunfisch“, „Coupe Dänemark“);
+    Namen, Beilagen und Preise sind wie auf dem Aushang. Die Zusatzstoff-Ziffer „(8)“ bei Nr. 61 fehlt, weil die
+    Erklärung dazu auf dem Foto nicht zu sehen war.
 - Lieferdienst: steht im Google-Profil, Speisekartenweb schreibt dagegen „kein Lieferservice“ – bitte bestätigen.
 - Ausstattung, Service, Kinder, Parken usw.: Google-Unternehmensprofil
 - Lage, „mehrere Stufen am Eingang“ und vegetarische Gerichte: OpenStreetMap (vegetarisch zusätzlich Speisekartenweb).
@@ -47,22 +53,26 @@ Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
   Wegenetz berechnet: S-Bahn Rodgau-Jügesheim → Restaurant rund 590 m (ca. 7–8 Min.),
   Bushaltestelle Rodgau-Passage → Restaurant rund 300 m (ca. 4 Min.), gerechnet mit 80 m pro Minute.
   Die Quellenangabe „© OpenStreetMap-Mitwirkende (ODbL)“ unter der Karte muss stehen bleiben.
-- Gerichte: Namen aus den Fotos im Google-Profil und von speisekarte.menu. Ein Foto heißt dort „Tortilla mit Sahnesoße“,
-  zeigt aber Nudeln – dieses Gericht steht deshalb nicht auf der Website, bis der richtige Name bekannt ist (Cordon Bleu, Dalmatia-Teller,
+- Gerichte, die nur auf Gäste-Fotos bei Google oder bei speisekarte.menu vorkamen, aber nicht auf dem Aushang
+  (Steak mit Reis, Rinderleber mit Bratkartoffeln, Beilagensalat, Kartoffelbrei), sind entfernt. Getränke stehen
+  nicht auf dem Aushang; Wein, Bier, Spirituosen und Kaffee kommen aus dem Google-Profil (ohne Preise). (Cordon Bleu, Dalmatia-Teller,
   Mediterraner Teller, Kartoffelbrei, Calamari; dort auch: veganes Angebot sehr begrenzt). Preise waren online nirgends zu finden.
 - „Beliebt bei unseren Gästen“: Dorade und Palatschinken sind im Google-Profil als „Beliebt“ markiert,
   der Grillteller steht bei speisekarte.menu unter „Popular Items“. Die Bilder sind Zeichnungen, keine Fotos.
+  Die Preise auf diesen Karten werden automatisch aus der Speisekarte übernommen.
 - Lexikon (Aussprache, Begriffe) und Dalmatien-Text: allgemeines Wissen, keine Aussagen über das Restaurant
   („Palatschinken“ ist laut Wikipedia vor allem in Österreich gebräuchlich)
 - Instagram: [@restaurant_dalmatia_](https://www.instagram.com/restaurant_dalmatia_/)
 
 ## Vor dem Veröffentlichen
 
-1. **Impressum** und **Datenschutz**: alle gelb markierten Stellen (`<span class="todo">`) ausfüllen.
+1. **Impressum** und **Datenschutz**: alle gelb markierten Stellen (`<span class="todo">`) ausfüllen –
+   laut Aushang ist Familie Vuko Inhaber, fürs Impressum braucht es aber den vollständigen Namen.
 2. **Öffnungszeiten** mit dem Restaurant abgleichen und in `assets/js/oeffnungszeiten.js` eintragen.
    Das ist die einzige Stelle: Hero, Zeitleisten, Footer, gedruckte Speisekarte und die Daten für Google
    werden daraus erzeugt.
-3. **Preise** (optional): In `index.html` in das jeweilige `<span class="price"></span>` schreiben,
+3. **Preise** stehen vom Aushang drin; die drei fehlenden (Nr. 54–56) oder spätere Änderungen in `index.html`
+   in das jeweilige `<span class="price"></span>` schreiben,
    z. B. `<span class="price">14,90 €</span>` oder bei Getränken `<span class="price">0,2 l 4,50 €</span>`
    (gerechnet wird mit der Zahl direkt vor dem €). Leere Preisfelder werden automatisch ausgeblendet.
 4. **Fotos** (optional): Nur eigene Fotos des Restaurants verwenden – Bilder aus Google-Bewertungen gehören den jeweiligen Gästen.
@@ -83,19 +93,24 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 - Gesetzliche Feiertage in Hessen werden automatisch erkannt. Ohne eigenen Eintrag steht dort
   „Feiertag – Zeiten können abweichen“ (die Balken sind dann schraffiert).
 - Für Google werden Ausnahmen als `specialOpeningHoursSpecification` mitgeliefert.
+- `warmeKueche: "21:30"` steuert „Warme Küche bis 21:30 Uhr“ an allen Stellen: Tageskarte oben, Zeitleisten (danach
+  schraffiert), Fragen, gedruckte Karte und die letzte Abholzeit im Bestellzettel. Nach 21:30 steht oben
+  „Jetzt geöffnet · bis 23:00 Uhr · warme Küche geschlossen“.
 
 ## Bestellzettel (Warenkorb zum Abholen)
 
 - Neben jedem Gericht (außer Getränken) gibt es einen „+“-Knopf, auch auf den Karten „Beliebt bei unseren Gästen“.
   Sobald etwas ausgewählt ist, erscheint unten rechts der Knopf **Bestellzettel** mit der Anzahl.
 - Im Bestellzettel: Mengen ändern, **Wunsch-Abholzeit** (aus den Öffnungszeiten berechnet: frühestens in
-  30 Minuten, im 15-Minuten-Takt, Feiertage und Urlaub werden berücksichtigt) und **Anmerkungen**.
+  30 Minuten, im 15-Minuten-Takt, abends höchstens bis zum Ende der warmen Küche, Feiertage und Urlaub werden
+  berücksichtigt) und **Anmerkungen**.
 - Bestellt wird **telefonisch**: „Anrufen & bestellen“ wählt die Nummer, „Liste kopieren“ bzw. „Teilen“ gibt
   die Auswahl als Text weiter. Direkt über dem Anruf-Knopf steht, ob gerade geöffnet ist
   (z. B. „Geschlossen · öffnet morgen um 11:30 Uhr“). Es ist bewusst **keine Online-Bestellung** – dafür bräuchte es Preise,
   einen Bestellweg (z. B. E-Mail oder Bestellsystem), die Zustimmung des Restaurants und die gesetzlichen
   Pflichtangaben für Online-Verträge.
-- **Preise:** Sobald in `index.html` Preise eingetragen sind, zeigt der Bestellzettel automatisch die Summe.
+- **Preise:** Der Bestellzettel rechnet die Summe aus den Preisen der Karte aus. Fehlt bei einem Gericht der Preis,
+  heißt es „Summe der Gerichte mit Preis“. Bei der Dalmacija-Platte (Preis pro Person) gilt die Menge als Personenzahl.
 - Die Auswahl bleibt nur im Browser (Session Storage) bis der Tab geschlossen wird – siehe Datenschutz.
 - Getränke haben keinen „+“-Knopf (`data-no-order` an der Kategorie in `index.html`).
 
@@ -129,16 +144,24 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 
 | | Leistung | Barrierefreiheit | Best Practices | SEO |
 |---|---|---|---|---|
-| Handy (mit Komprimierung wie beim Webhoster) | 97–98 | 100 | 100 | 100 |
+| Handy (mit Komprimierung wie beim Webhoster) | 96 | 100 | 100 | 100 |
 | Computer | 100 | 100 | 100 | 100 |
 
-axe-core meldet auf allen Seiten 0 Verstöße. Die Schriften sind auf die Zeichen für Deutsch und Kroatisch
+axe-core meldet auf allen Seiten 0 Verstöße. (Handy vorher 97–98: Die vollständige Karte mit 71 Gerichten macht die Seite etwas größer.) Die Schriften sind auf die Zeichen für Deutsch und Kroatisch
 reduziert (rund 150 KB statt 190 KB).
+
+## Speisekarte
+
+- Jedes Gericht hat die **Nummer wie auf der Karte im Restaurant** (`<span class="menu-nr">35</span>`). Die Nummer
+  erscheint auch im Bestellzettel („2 × Nr. 55 Ćevapčići“) – praktisch beim Bestellen am Telefon.
+- Neues Gericht: eine `<li class="menu-item" id="gericht-NUMMER">` in der passenden Kategorie kopieren und anpassen;
+  für die englische Seite die Texte in `assets/js/i18n-en.js` ergänzen.
+- Auf dem Handy läuft die Leiste mit den Kategorien beim Scrollen mit und zeigt, wo man gerade ist.
 
 ## Speisekarte drucken
 
 Unter der Speisekarte gibt es den Knopf „Speisekarte drucken / als PDF speichern“. Er druckt nur die Karte,
-passend auf eine A4-Seite, mit Adresse, Telefon und Öffnungszeiten. Im Druckdialog „Als PDF speichern“
+in drei Spalten auf Vorder- und Rückseite einer A4-Seite, mit Adresse, Telefon, Öffnungszeiten und warmer Küche. Im Druckdialog „Als PDF speichern“
 wählen, um eine PDF-Datei zu erhalten.
 
 ## Sicherheitsnetz bei Tippfehlern
