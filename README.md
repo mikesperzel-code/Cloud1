@@ -92,7 +92,8 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 - „Jetzt geöffnet“, die Tages-Zeitleiste und die Wochenansicht berücksichtigen die Ausnahmen automatisch.
 - Gesetzliche Feiertage in Hessen werden automatisch erkannt. Ohne eigenen Eintrag steht dort
   „Feiertag – Zeiten können abweichen“ (die Balken sind dann schraffiert).
-- Für Google werden Ausnahmen als `specialOpeningHoursSpecification` mitgeliefert.
+- Für Google werden Ausnahmen als `specialOpeningHoursSpecification` mitgeliefert, außerdem die Preisspanne der Karte
+  (`priceRange`, automatisch aus den Preisen berechnet).
 - `warmeKueche: "21:30"` steuert „Warme Küche bis 21:30 Uhr“ an allen Stellen: Tageskarte oben, Zeitleisten (danach
   schraffiert), Fragen, gedruckte Karte und die letzte Abholzeit im Bestellzettel. Nach 21:30 steht oben
   „Jetzt geöffnet · bis 23:00 Uhr · warme Küche geschlossen“.
@@ -157,6 +158,15 @@ reduziert (rund 150 KB statt 190 KB).
 - Neues Gericht: eine `<li class="menu-item" id="gericht-NUMMER">` in der passenden Kategorie kopieren und anpassen;
   für die englische Seite die Texte in `assets/js/i18n-en.js` ergänzen.
 - Auf dem Handy läuft die Leiste mit den Kategorien beim Scrollen mit und zeigt, wo man gerade ist.
+- **Suche** über der Karte: findet Namen, Beschreibungen und Nummern („55“, „Nr. 100“). Akzente und Umlaute sind
+  egal („cevapcici“ findet „Ćevapčići“, „kaese“ findet „Käse“), ein Kategorienname zeigt die ganze Kategorie.
+  Gedruckt wird immer die ganze Karte, auch wenn gerade gesucht wird.
+- Fehlt ein Preis, steht dort `<span class="price price-ask">Preis auf Anfrage</span>` (z. B. Nr. 54–56).
+  Sobald der Preis bekannt ist, einfach den Text durch den Preis ersetzen und `price-ask` entfernen.
+- `data-min="2"` an einem Gericht (Dalmacija-Platte) sorgt dafür, dass der Bestellzettel mit 2 Personen beginnt.
+- **Allergene:** Unter der Karte steht „Informationen zu Allergenen und Zusatzstoffen erhalten Sie auf Nachfrage bei
+  unserem Personal.“ Das ist in Deutschland Pflicht (Lebensmittelinformations-Verordnung). Bitte mit dem Restaurant
+  klären, dass das Personal darüber Auskunft geben kann (oder eine Allergenliste bereithält).
 
 ## Speisekarte drucken
 

@@ -65,6 +65,11 @@
     kitchenLate: function (t) { return "No hot food after " + t; },
     kitchenClosed: "kitchen closed",
     tipKitchen: function (t) { return "Hot food until " + t; },
+    dcKitchen: function (t) { return " Hot food until " + t + "."; },
+    searchPh: "Search dishes or numbers …",
+    searchFound: function (n) { return n === 1 ? "1 dish found" : n + " dishes found"; },
+    searchNone: "No dish found",
+    priceRange: function (a, b) { return "€" + a.toFixed(2) + "–" + b.toFixed(2); },
     menuOpen: "Open menu",
     menuClose: "Close menu",
     menuName: "Menu"
@@ -111,6 +116,11 @@
     kitchenLate: function (t) { return "Nach " + t + " Uhr keine warme Küche"; },
     kitchenClosed: "warme Küche geschlossen",
     tipKitchen: function (t) { return "Warme Küche bis " + t + " Uhr"; },
+    dcKitchen: function (t) { return " Warme Küche bis " + t + " Uhr."; },
+    searchPh: "Gericht oder Nr. suchen …",
+    searchFound: function (n) { return n === 1 ? "1 Gericht gefunden" : n + " Gerichte gefunden"; },
+    searchNone: "Kein Gericht gefunden",
+    priceRange: function (a, b) { return (a.toFixed(2) + "–" + b.toFixed(2)).replace(/\./g, ",") + " €"; },
     menuOpen: "Menü öffnen",
     menuClose: "Menü schließen",
     menuName: "Speisekarte"
@@ -569,7 +579,14 @@
     try { data = JSON.parse(script.textContent); } catch (e) { return; }
 
     var menu = menuSchema();
-    if (menu) data.hasMenu = menu;
+    if (menu) {
+      data.hasMenu = menu;
+      var prices = [];
+      menu.hasMenuSection.forEach(function (sec) {
+        sec.hasMenuItem.forEach(function (it) { if (it.offers) prices.push(parseFloat(it.offers.price)); });
+      });
+      if (prices.length > 1) data.priceRange = T.priceRange(Math.min.apply(null, prices), Math.max.apply(null, prices));
+    }
 
     if (CONFIG_OK) {
       var bySlot = {};
@@ -652,6 +669,7 @@
     if (h.kind === "exception") text = T.dcException(h.note, h.slots.length ? slots : "");
     else if (h.kind === "holiday") text = T.dcHoliday(h.note, slots);
     else text = h.slots.length ? T.dcOpen(slots) : T.dcClosed;
+    if (h.slots.some(function (x) { return kitchenCut(x) != null; })) text += T.dcKitchen(hhmm(KITCHEN_END));
     if (n < today) text = T.dcPast + text;
     return { label: label, text: text, open: h.slots.length > 0 };
   }
@@ -849,6 +867,78 @@
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
     Object.keys(links).forEach(function (id) { spy.observe(document.getElementById(id)); });
+  }
+
+  /* ---------- Speisekarte durchsuchen ---------- */
+
+  var searchBox = document.querySelector("[data-menu-search]");
+  if (searchBox) {
+    var query = searchBox.querySelector("input");
+    var searchStatus = searchBox.querySelector("[data-menu-search-status]");
+    var emptyNote = document.querySelector("[data-menu-empty]");
+    /* „Ćevapčići“ = „cevapcici“, „Käse“ = „kaese“ = „kase“ */
+    var fold = function (text) {
+      var t = String(text).toLowerCase().replace(/đ/g, "d").replace(/ß/g, "ss");
+      if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return t.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
+    };
+    var index = null;
+    var buildIndex = function () {
+      index = [];
+      document.querySelectorAll(".menu-group").forEach(function (group) {
+        var title = group.querySelector(".menu-group-title");
+        var entry = { el: group, text: fold(title ? title.textContent : ""), items: [] };
+        group.querySelectorAll(".menu-item").forEach(function (li) {
+          var nr = li.querySelector(".menu-nr");
+          var name = li.querySelector(".menu-item-name");
+          var desc = li.querySelector(".menu-item-desc");
+          entry.items.push({
+            el: li,
+            nr: nr ? nr.textContent.trim().replace(/^0+/, "") : "",
+            text: fold((name ? name.textContent : "") + " " + (desc ? desc.textContent : ""))
+          });
+        });
+        index.push(entry);
+      });
+    };
+    var matches = function (words, text, nr) {
+      return words.every(function (w) { return /^\d+$/.test(w) ? nr === w.replace(/^0+/, "") : text.indexOf(w) >= 0; });
+    };
+    var chipsByGroup = {};
+    document.querySelectorAll('.menu-nav a[href^="#"]').forEach(function (a) { chipsByGroup[a.getAttribute("href").slice(1)] = a; });
+    var runSearch = function () {
+      if (!index) buildIndex();
+      var words = fold(query.value).split(/[\s,]+/).filter(function (w) { return w && !/^(nr|no)\.?$/.test(w); });
+      var total = 0;
+      index.forEach(function (group) {
+        var wholeGroup = words.length && matches(words, group.text, "");
+        var shown = 0;
+        group.items.forEach(function (item) {
+          var show = !words.length || wholeGroup || matches(words, item.text, item.nr);
+          item.el.classList.toggle("is-filtered-out", !show);
+          if (show) shown++;
+        });
+        group.el.classList.toggle("is-filtered-out", shown === 0);
+        var chip = chipsByGroup[group.el.id];
+        if (chip) chip.classList.toggle("is-empty", shown === 0);
+        total += shown;
+      });
+      searchStatus.textContent = words.length ? (total ? T.searchFound(total) : T.searchNone) : "";
+      if (emptyNote) emptyNote.hidden = !(words.length && !total);
+      searchBox.classList.toggle("is-active", words.length > 0);
+    };
+    /* Klick auf eine Kategorie beendet die Suche, damit das Ziel sichtbar ist */
+    var navForSearch = document.querySelector(".menu-nav");
+    if (navForSearch) navForSearch.addEventListener("click", function (e) {
+      if (e.target.closest("a") && query.value) { query.value = ""; runSearch(); }
+    });
+    query.placeholder = T.searchPh;
+    query.addEventListener("input", runSearch);
+    query.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && query.value) { e.preventDefault(); query.value = ""; runSearch(); }
+      if (e.key === "Enter") { e.preventDefault(); query.blur(); }
+    });
+    searchBox.hidden = false;
   }
 
   /* ---------- Speisekarte: aktuelle Kategorie in der Leiste markieren ---------- */

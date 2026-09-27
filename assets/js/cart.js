@@ -22,6 +22,9 @@
     more: function (n) { return "One more " + n; },
     qty: function (n, q, nr) { return q + " × " + (nr ? "No. " + nr + " " : "") + n; },
     nr: function (nr) { return "No. " + nr; },
+    each: function (p, perPerson) { return perPerson ? p + " per person" : p + " each"; },
+    onRequest: "Price on request",
+    persons: function (q) { return "for " + q + " people"; },
     added: function (n, c) { return n + " added – " + c + (c === 1 ? " item" : " items") + " on the list"; },
     removed: function (n) { return n + " removed"; },
     pickup: "Preferred pick-up time",
@@ -55,6 +58,9 @@
     more: function (n) { return n + ": eins mehr"; },
     qty: function (n, q, nr) { return q + " × " + (nr ? "Nr. " + nr + " " : "") + n; },
     nr: function (nr) { return "Nr. " + nr; },
+    each: function (p, perPerson) { return perPerson ? p + " pro Person" : "je " + p; },
+    onRequest: "Preis auf Anfrage",
+    persons: function (q) { return "für " + q + " Personen"; },
     added: function (n, c) { return n + " hinzugefügt – " + c + (c === 1 ? " Gericht" : " Gerichte") + " auf dem Bestellzettel"; },
     removed: function (n) { return n + " entfernt"; },
     pickup: "Wunsch-Abholzeit",
@@ -123,7 +129,9 @@
       var nrEl = li.querySelector(".menu-nr");
       var nr = nrEl ? nrEl.textContent.trim() : "";
       var id = nr ? "nr-" + nr : group.id + "-" + i;
-      var item = { id: id, nr: nr, name: nameOf(li), price: priceOf(li), li: li };
+      /* Mindestmenge, z. B. Dalmacija-Platte ab 2 Personen (data-min="2") */
+      var min = Math.max(1, parseInt(li.getAttribute("data-min"), 10) || 1);
+      var item = { id: id, nr: nr, name: nameOf(li), price: priceOf(li), min: min, li: li };
       if (!item.name) return;
       item.label = (nr ? T.nr(nr) + " " : "") + item.name; /* für Vorleseprogramme eindeutig */
       ITEMS[id] = item;
@@ -141,7 +149,7 @@
     if (saved && typeof saved === "object") {
       Object.keys(saved.items || {}).forEach(function (id) {
         var q = parseInt(saved.items[id], 10);
-        if (ITEMS[id] && q > 0) state.items[id] = Math.min(q, 99);
+        if (ITEMS[id] && q > 0) state.items[id] = Math.min(Math.max(q, ITEMS[id].min), 99);
       });
       state.note = String(saved.note || "").slice(0, 500);
       state.time = String(saved.time || "");
@@ -358,6 +366,7 @@
       var name = el("span", "cart-row-name");
       if (item.nr) name.appendChild(el("span", "cart-row-nr", T.nr(item.nr)));
       name.appendChild(document.createTextNode(item.name));
+      name.appendChild(el("span", "cart-row-unit", item.price != null ? T.each(fmtMoney(item.price), item.min > 1) : T.onRequest));
       var ctl = makeStepper(id, "order-ctl order-ctl-cart has-qty");
       ctl.qty.textContent = String(q);
       ctl.minus.hidden = false;
@@ -408,7 +417,11 @@
 
   function change(id, delta) {
     var before = state.items[id] || 0;
-    var q = Math.max(0, Math.min(99, before + delta));
+    var min = ITEMS[id].min;
+    var q = before + delta;
+    if (delta > 0 && before === 0) q = min;   /* erster Klick: gleich die Mindestmenge */
+    if (delta < 0 && q < min) q = 0;
+    q = Math.max(0, Math.min(99, q));
     if (q) state.items[id] = q; else delete state.items[id];
     save();
     paintControls(id);
@@ -427,7 +440,10 @@
   function summary() {
     var lines = [T.head, ""];
     ORDER.forEach(function (id) {
-      if (state.items[id]) lines.push(T.qty(ITEMS[id].name, state.items[id], ITEMS[id].nr));
+      var it = ITEMS[id], q = state.items[id];
+      if (!q) return;
+      if (it.min > 1) lines.push((it.nr ? T.nr(it.nr) + " " : "") + it.name + " – " + T.persons(q));
+      else lines.push(T.qty(it.name, q, it.nr));
     });
     lines.push("");
     lines.push(T.timeLine + selectedTimeText());

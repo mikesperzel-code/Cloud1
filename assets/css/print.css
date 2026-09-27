@@ -79,3 +79,8 @@ body.print-menu .print-hours {
 
 /* aufgleitende Antworten (Häufige Fragen) beim Drucken sofort ganz zeigen */
 .faq-list details::details-content { block-size: auto !important; transition: none !important; }
+
+/* Suche und Filter gelten nur am Bildschirm – gedruckt wird immer die ganze Karte */
+.menu-search, .menu-empty { display: none !important; }
+.menu-item.is-filtered-out, .menu-group.is-filtered-out { display: block !important; }
+body.print-menu .menu-allergen { font-size: 8pt; color: #4a5660; }

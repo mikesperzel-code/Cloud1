@@ -886,6 +886,52 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 }
 .menu-nav a:hover { border-color: var(--red); color: var(--red-dark); background: var(--paper); }
 .menu-nav a[aria-current="true"] { border-color: var(--sea-deep); background: var(--sea-deep); color: #fff; }
+/* während der Suche: Kategorien ohne Treffer zurückhaltend (Kontrast bleibt lesbar) */
+.menu-nav a.is-empty { border-style: dashed; border-color: var(--stone-4); background: transparent; color: var(--ink-muted); font-weight: 500; }
+
+/* Suche in der Speisekarte */
+.menu-search {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto 18px;
+}
+.menu-search[hidden] { display: none; }
+.menu-search .icon {
+  position: absolute;
+  left: 18px; top: 15px;
+  width: 20px; height: 20px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+.menu-search-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 18px 10px 48px;
+  border: 1.5px solid var(--stone-3);
+  border-radius: 999px;
+  background: var(--stone);
+  color: var(--ink);
+  font: 500 1rem/1.2 var(--font-body);
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.menu-search-input::placeholder { color: var(--ink-muted); opacity: 1; }
+.menu-search-input:hover { border-color: var(--stone-4); }
+/* deutlicher, aber ruhiger Fokus: dunkler Rand + Schein (statt des roten Rahmens) */
+.menu-search-input:focus, .menu-search-input:focus-visible { outline: none; border-color: var(--sea); background: #fff; box-shadow: 0 0 0 3px rgba(15, 59, 87, .28); }
+.menu-search-status { margin: 8px 0 0; min-height: 1.4em; text-align: center; font-size: .9rem; font-weight: 600; color: var(--sea); }
+.menu-search:not(.is-active) .menu-search-status { min-height: 0; margin: 0; }
+.menu-item.is-filtered-out, .menu-group.is-filtered-out { display: none; }
+.menu-empty {
+  max-width: 560px;
+  margin: 8px auto 40px;
+  padding: 18px 22px;
+  border: 1px dashed var(--stone-4);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--ink-soft);
+}
+.menu-empty[hidden] { display: none; }
+.menu-empty a { color: var(--sea); font-weight: 700; white-space: nowrap; }
 
 .menu-grid {
   columns: 2;
@@ -948,6 +994,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 }
 /* Solange kein Preis eingetragen ist, werden Punkte und Preisfeld ausgeblendet */
 .price:empty { display: none; }
+.price-ask { font-family: var(--font-body); font-size: .85rem; font-style: italic; font-weight: 500; color: var(--ink-muted); }
 .dots:has(+ .price:empty) { display: none; }
 .menu-item-desc { margin: 4px 0 0; font-size: .95rem; color: var(--ink-soft); }
 /* Nummer wie auf der Karte im Restaurant */
@@ -1009,6 +1056,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
   color: var(--sea-deep);
 }
 .menu-sign span { font-size: 1rem; color: var(--ink-muted); }
+.menu-allergen { flex-basis: 100%; margin: 0; font-size: .88rem; color: var(--ink-muted); }
 
 .menu-actions { display: flex; justify-content: center; margin-top: 28px; }
 .print-only { display: none; }
@@ -1200,6 +1248,7 @@ html.cart-open { overflow: hidden; }
   border-bottom: 1px dashed var(--stone-3);
 }
 .cart-row-name { font-weight: 600; }
+.cart-row-unit { display: block; margin-top: 1px; font-size: .82rem; font-weight: 500; color: var(--ink-muted); }
 .cart-row-nr { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; color: var(--ink-muted); }
 .cart-row .order-ctl { margin: 0; }
 .cart-row-price { grid-column: 1 / -1; font-family: var(--font-display); font-weight: 600; color: var(--sea-deep); }
@@ -1888,6 +1937,8 @@ html.cart-open { overflow: hidden; }
 .site-footer a { color: #fff; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .35); }
 .site-footer a:hover { text-decoration-color: #fff; }
 .footer-insta { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.footer-kitchen { margin-top: -.4em; color: var(--sun); }
+.footer-kitchen[hidden] { display: none; }
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -2162,7 +2213,7 @@ html.cart-open { overflow: hidden; }
     left: 0; right: 0; bottom: 0;
     z-index: 60;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--sea-night);
     box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, .5);

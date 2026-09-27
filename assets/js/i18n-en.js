@@ -315,5 +315,10 @@ window.DALMATIA_EN = {
   "Gibt es kleinere Portionen?": "Are there smaller portions?",
   "Ja – unter „Für unsere Senioren“ stehen kleinere Gerichte, zum Beispiel die kleine Grillplatte, kleine Schnitzel oder die kleine gefüllte Pljeskavica.": "Yes – the section “For our senior guests” has smaller dishes, such as the small grill platter, small schnitzels or the small stuffed pljeskavica.",
   "Bis wann gibt es warmes Essen?": "Until when is hot food served?",
-  "Die warme Küche hat bis <span data-kitchen-time=\"\">21:30</span> Uhr geöffnet. Reservieren Sie abends am besten so, dass Sie vorher bestellen können.": "Hot food is served until <span data-kitchen-time=\"\">21:30</span>. In the evening, best book a table early enough to order before then."
+  "Die warme Küche hat bis <span data-kitchen-time=\"\">21:30</span> Uhr geöffnet. Reservieren Sie abends am besten so, dass Sie vorher bestellen können.": "Hot food is served until <span data-kitchen-time=\"\">21:30</span>. In the evening, best book a table early enough to order before then.",
+  "Speisekarte durchsuchen": "Search the menu",
+  "Dazu haben wir nichts auf der Karte gefunden. Vielleicht heißt es bei uns anders – rufen Sie uns einfach an: <a href=\"tel:+4961062789882\">06106 2789882</a>.": "We couldn’t find that on the menu. It may have a different name here – just give us a call: <a href=\"tel:+4961062789882\">+49 6106 2789882</a>.",
+  "Preis auf Anfrage": "Price on request",
+  "Informationen zu Allergenen und Zusatzstoffen erhalten Sie auf Nachfrage bei unserem Personal.": "Please ask our staff for information on allergens and additives.",
+  "Karte": "Menu"
 };
