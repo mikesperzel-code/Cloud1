@@ -94,3 +94,4 @@ body.print-menu .menu-allergen { font-size: 8pt; color: #4a5660; }
 .legal-hero * { color: #000 !important; }
 .legal-layout { display: block !important; margin: 0 !important; }
 .legal-card { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+.deco { display: none !important; }

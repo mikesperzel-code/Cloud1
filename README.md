@@ -22,7 +22,7 @@ assets/img/         Favicon und App-Symbole, Vorschaubild für WhatsApp/Facebook
                     Lageplan der Ortsmitte (lageplan.svg), Zeichnungen der beliebten Gerichte (gericht-*.svg),
                     Olivenzweig (olive.svg), Muster für Papier, Flechtband und Wellen
                     (textur-papier.svg, band-pleter.svg, welle.svg), Sternenhimmel (sterne.svg),
-                    Küstenstädtchen im Footer (skyline.svg)
+                    Küstenstädtchen im Footer (skyline.svg), Zeichnungen für die Seitenränder (deco-*.svg)
 ```
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.
@@ -139,6 +139,11 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
   abends außerdem „warme Küche noch 15 Min.“ (aktualisiert sich jede Minute).
 - **Nacht-Stimmung:** Zwischen 21:30 und 6:00 Uhr zeigt die Küstenszene Mond und Sterne statt Sonnenuntergang,
   der Leuchtturm schaltet sein Licht ein, die Möwen „schlafen“ und ab und zu fällt eine Sternschnuppe.
+- **Seitenränder:** Auf breiten Bildschirmen (ab 1380 px) stehen links und rechts neben dem Inhalt feine Zeichnungen:
+  Olivenzweig, Zitronenzweig, Amphore, Weintrauben, Fische, Anker, Leuchtturm, eine Gajeta (dalmatinisches Boot mit
+  Lateinersegel) und die Windrose der Adria mit den Namen der Winde (Tramontana, Bura, Levant, Jugo, Oštro, Lebić,
+  Pulenat, Maestral). Zweige wiegen sich leicht, Boote schaukeln. Auf Handy und Tablet werden sie gar nicht geladen.
+  Position und Größe stehen direkt in `index.html` (`style="--top:…;--w:…"`).
 - **Beim Scrollen** versinkt die Sonne langsam im Meer (in Browsern, die Scroll-Animationen können – sonst bleibt
   sie einfach stehen). Die Kopfleiste bekommt einen weichen Schatten.
 - **Häufige Fragen:** Links steht eine Kontaktkarte, die live zeigt, ob gerade geöffnet ist.

@@ -2525,6 +2525,48 @@ html.cart-open { overflow: hidden; }
   .lexicon .lexicon-grid:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; border-radius: 12px; }
 }
 
+/* ==========================================================
+   Illustrationen in den Seitenrändern (nur auf breiten Bildschirmen)
+   Olivenzweig, Zitronen, Amphore, Trauben, Fische, Anker, Leuchtturm,
+   Windrose der Adria und eine Gajeta mit Lateinersegel
+   ========================================================== */
+.has-deco { position: relative; isolation: isolate; }
+.hours { z-index: 1; } /* Wellenkanten bleiben über den Nachbarabschnitten */
+.deco { display: none; }
+@media (min-width: 1380px) {
+  .deco {
+    --half: 580px;        /* halbe Inhaltsbreite */
+    --gap: 22px;          /* Abstand zum Inhalt */
+    --room: calc(50% - var(--half) - var(--gap) - 14px);
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .deco-img {
+    position: absolute;
+    top: var(--top, 0);
+    width: min(var(--w, 200px), var(--room));
+    height: auto;
+    opacity: .9;
+  }
+  .deco-l { right: calc(50% + var(--half) + var(--gap)); }
+  .deco-r { left: calc(50% + var(--half) + var(--gap)); }
+  .deco-img.is-flip { scale: -1 1; }
+  .deco-legal { --half: 520px; }
+}
+@media (min-width: 1380px) and (prefers-reduced-motion: no-preference) {
+  .deco-img.is-hanging { transform-origin: 50% 0; animation: sway 9s ease-in-out infinite alternate; }
+  .deco-img.is-floating { animation: float 7s ease-in-out infinite alternate; }
+  .deco-img.is-turning { animation: turn 60s linear infinite; }
+  .deco-r.is-hanging { animation-delay: -4s; }
+}
+@keyframes sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+@keyframes float { from { translate: 0 -6px; } to { translate: 0 8px; } }
+@keyframes turn { to { rotate: 360deg; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
