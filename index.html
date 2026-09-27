@@ -112,6 +112,17 @@
       <stop offset=".45" stop-color="#e59a62" stop-opacity=".12"/>
       <stop offset="1" stop-color="#e59a62" stop-opacity="0"/>
     </radialGradient>
+    <!-- Abendhimmel über der Adria: nach unten zum Horizont warm -->
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0a46e" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#d98672" stop-opacity=".14"/>
+      <stop offset=".78" stop-color="#e8946a" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#f6c47e" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="seaglow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2b47a" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#f2b47a" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#174a68"/>
       <stop offset="1" stop-color="#0a2a3e"/>
@@ -223,6 +234,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Spezialitäten-Restaurant · Rodgau-Jügesheim</p>
           <h1 id="hero-title" class="hero-title"><span class="visually-hidden">Restaurant </span>Dalmatia</h1>
+          <svg class="hero-swash" viewBox="0 0 360 26" aria-hidden="true" focusable="false"><path d="M4 18C52 8 104 4 156 7c40 2 70 9 108 9 34 0 64-6 92-12"/><path d="M216 21c28 1 58-2 88-8" opacity=".55"/></svg>
           <p class="hero-sub">Kroatische &amp; Balkan-Küche</p>
           <p class="hero-lead">Grillspezialitäten, Fisch, Steaks und Schnitzel – mitten in Jügesheim, direkt am Rathaus.</p>
           <div class="hero-actions">
@@ -276,12 +288,14 @@
 
       <!-- Dalmatinische Küste in der Abenddämmerung – breite Bildschirme -->
       <svg class="hero-scene hero-scene-wide" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <rect class="sky" x="0" y="0" width="1440" height="252" fill="url(#dusk)"/>
         <rect class="glow" x="0" y="0" width="1440" height="360" fill="url(#glow)"/>
         <circle class="sun" cx="720" cy="250" r="54" fill="#f4cf8e"/>
         <path fill="#285f80" d="M0 250V232c70-10 150-14 230-4 70 9 130 16 200 22z"/>
         <path fill="#285f80" d="M860 250c70-14 150-24 240-18 70 5 130-12 210-8 60 3 100 10 130 14v12z"/>
         <path fill="#1f5070" d="M300 250c50-9 110-12 170-6 30 3 50 5 70 6z"/>
         <rect x="0" y="250" width="1440" height="110" fill="url(#sea)"/>
+        <rect class="seaglow" x="0" y="250" width="1440" height="70" fill="url(#seaglow)"/>
         <g class="shimmer" stroke="#f4cf8e" stroke-linecap="round" stroke-width="3" opacity=".75">
           <path d="M676 262h88"/><path d="M688 274h64" opacity=".8"/><path d="M698 286h44" opacity=".6"/><path d="M706 298h28" opacity=".45"/>
         </g>
@@ -298,11 +312,13 @@
       </svg>
       <!-- Dieselbe Szene, enger gestellt für Handys -->
       <svg class="hero-scene hero-scene-narrow" viewBox="0 0 720 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <rect class="sky" x="0" y="0" width="720" height="252" fill="url(#dusk)"/>
         <rect class="glow" x="0" y="0" width="720" height="360" fill="url(#glow)"/>
         <circle class="sun" cx="360" cy="250" r="50" fill="#f4cf8e"/>
         <path fill="#285f80" d="M150 250c40-9 90-12 140-6 20 2 40 4 50 6z"/>
         <path fill="#285f80" d="M430 250c40-10 90-15 150-11 50 3 100 6 140 7v4z"/>
         <rect x="0" y="250" width="720" height="110" fill="url(#sea)"/>
+        <rect class="seaglow" x="0" y="250" width="720" height="70" fill="url(#seaglow)"/>
         <g class="shimmer" stroke="#f4cf8e" stroke-linecap="round" stroke-width="3" opacity=".75">
           <path d="M318 262h84"/><path d="M329 274h62" opacity=".8"/><path d="M339 286h42" opacity=".6"/><path d="M347 298h26" opacity=".45"/>
         </g>
@@ -325,13 +341,8 @@
       <div class="wrap intro-grid reveal">
         <div>
           <p class="eyebrow eyebrow-red"><span lang="hr">Dobro došli</span> – Willkommen</p>
-          <h2 id="kueche-title" class="section-title">Die Küche Kroatiens und des Balkans – mitten in Jügesheim</h2>
+          <h2 id="kueche-title" class="section-title" data-i18n>Die Küche Kroatiens und des Balkans – <em>mitten in Jügesheim</em></h2>
           <img class="olive" src="assets/img/olive.svg" width="320" height="120" alt="" loading="lazy" decoding="async">
-          <!-- Leitspruch vom Aushang am Restaurant -->
-          <figure class="motto">
-            <blockquote><p>Gastfreundschaft und Qualität ist unser höchstes Gebot.</p></blockquote>
-            <figcaption>Ihre Fam. Vuko</figcaption>
-          </figure>
         </div>
         <div class="intro-text">
           <p data-i18n>Im Dalmatia kommen die Klassiker der kroatischen und Balkan-Küche auf den Tisch: <strong>Ćevapčići</strong>, <strong>gefüllte Pljeskavica</strong> und <strong>Ražnjići</strong> vom Grill, der <strong>Dalmatia-Teller</strong>, <strong>Dorade</strong> und <strong>Calamari</strong>, dazu Rumpsteaks, Lamm, zehn Schnitzel-Variationen und zum Abschluss <strong>Palatschinken</strong>.</p>
@@ -343,10 +354,15 @@
             <li>Allein essen</li>
             <li>Gruppen</li>
           </ul>
+          <!-- Leitspruch vom Aushang am Restaurant -->
+          <figure class="motto">
+            <blockquote><p>Gastfreundschaft und Qualität ist unser höchstes Gebot.</p></blockquote>
+            <figcaption>Ihre Fam. Vuko</figcaption>
+          </figure>
         </div>
       </div>
 
-      <ul class="wrap facts reveal" role="list">
+      <ul class="wrap facts reveal stagger" role="list">
         <li class="fact">
           <svg class="fact-icon" aria-hidden="true"><use href="#i-clock"/></svg>
           <span class="fact-title">Mittag &amp; Abend</span>
@@ -376,22 +392,25 @@
       <div class="wrap">
         <div class="favorites-head">
           <p class="eyebrow eyebrow-red" lang="hr">Omiljeno</p>
-          <h2 id="fav-title" class="section-title">Beliebt bei unseren Gästen</h2>
+          <h2 id="fav-title" class="section-title" data-i18n>Beliebt bei unseren <em>Gästen</em></h2>
         </div>
-        <ul class="favorites-grid reveal" role="list">
+        <ul class="favorites-grid reveal stagger" role="list">
           <li class="dish" data-order="nr-76">
+            <span class="dish-badge">Beliebt</span>
             <img class="dish-img" src="assets/img/gericht-dorade.svg" width="240" height="240" alt="" loading="lazy" decoding="async">
             <h3 class="dish-name">Dorade gegrillt</h3>
             <p class="dish-text">Rund 400 g Goldbrasse vom Grill – mit Spinat, Salzkartoffeln und Salat.</p>
             <a class="dish-link" href="#gericht-76">In der Speisekarte <span class="arrow" aria-hidden="true">→</span></a>
           </li>
           <li class="dish" data-order="nr-51">
+            <span class="dish-badge">Beliebt</span>
             <img class="dish-img" src="assets/img/gericht-grillteller.svg" width="240" height="240" alt="" loading="lazy" decoding="async">
             <h3 class="dish-name">Mix-Grill-Teller</h3>
             <p class="dish-text">Ćevapčići, Schweinekotelett, Rumpsteak und Speck – mit Djuvec-Reis und Pommes frites.</p>
             <a class="dish-link" href="#gericht-51">In der Speisekarte <span class="arrow" aria-hidden="true">→</span></a>
           </li>
           <li class="dish" data-order="nr-125">
+            <span class="dish-badge">Beliebt</span>
             <img class="dish-img" src="assets/img/gericht-palatschinken.svg" width="240" height="240" alt="" loading="lazy" decoding="async">
             <h3 class="dish-name">Palatschinken</h3>
             <p class="dish-text">Dünne Pfannkuchen mit Konfitüre oder Nutella und Sahne – der süße Abschluss.</p>
@@ -920,12 +939,12 @@
         <div class="lexicon-head">
           <div>
             <p class="eyebrow eyebrow-red" lang="hr">Mali rječnik</p>
-            <h2 id="lexikon-title" class="section-title">Kleines Balkan-Lexikon</h2>
+            <h2 id="lexikon-title" class="section-title" data-i18n>Kleines <em>Balkan</em>-Lexikon</h2>
           </div>
           <p data-i18n class="section-lead">Dalmatien – kroatisch <em lang="hr">Dalmacija</em> – heißt die kroatische Adriaküste rund um Zadar, Šibenik, Split und Dubrovnik. Damit Sie auf der Karte wissen, was Sie erwartet, hier die wichtigsten Begriffe:</p>
         </div>
 
-        <ul class="lexicon-grid reveal" role="list">
+        <ul class="lexicon-grid reveal stagger" role="list">
           <li class="lex">
             <svg class="lex-icon" aria-hidden="true"><use href="#lex-cevapi"/></svg>
             <p class="lex-word" lang="hr">Ćevapčići</p>
@@ -989,22 +1008,23 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow eyebrow-red">Gut zu wissen</p>
-          <h2 id="info-title" class="section-title">Alles für Ihren Besuch</h2>
+          <h2 id="info-title" class="section-title" data-i18n>Alles für Ihren <em>Besuch</em></h2>
         </div>
 
-        <div class="info-grid reveal">
+        <div class="info-grid reveal stagger">
           <div class="info-card">
             <h3><svg class="info-icon" aria-hidden="true"><use href="#i-bell"/></svg>Service</h3>
+            <svg class="info-mark" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg>
             <ul role="list">
               <li>Speisen vor Ort mit Bedienung am Tisch</li>
               <li>Zum Mitnehmen</li>
-              <li>Lieferung: bitte telefonisch erfragen</li>
               <li>Sitzplätze im Freien</li>
               <li>Bar vor Ort</li>
             </ul>
           </div>
           <div class="info-card">
             <h3><svg class="info-icon" aria-hidden="true"><use href="#i-calendar"/></svg>Reservierung</h3>
+            <svg class="info-mark" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
             <ul role="list">
               <li>Reservierungen möglich</li>
               <li>Für Mittag- und Abendessen empfohlen</li>
@@ -1013,6 +1033,7 @@
           </div>
           <div class="info-card">
             <h3><svg class="info-icon" aria-hidden="true"><use href="#i-child"/></svg>Kinder</h3>
+            <svg class="info-mark" aria-hidden="true" focusable="false"><use href="#i-child"/></svg>
             <ul role="list">
               <li>Kinderfreundlich</li>
               <li>Speisekarte für Kinder</li>
@@ -1021,6 +1042,7 @@
           </div>
           <div class="info-card">
             <h3><svg class="info-icon" aria-hidden="true"><use href="#i-access"/></svg>Barrierefreiheit</h3>
+            <svg class="info-mark" aria-hidden="true" focusable="false"><use href="#i-access"/></svg>
             <ul role="list">
               <li>Rollstuhlgerechte Sitzgelegenheiten</li>
               <li>Rollstuhlgerechter Parkplatz</li>
@@ -1029,6 +1051,7 @@
           </div>
           <div class="info-card">
             <h3><svg class="info-icon" aria-hidden="true"><use href="#i-car"/></svg>Parken</h3>
+            <svg class="info-mark" aria-hidden="true" focusable="false"><use href="#i-car"/></svg>
             <ul role="list">
               <li>Kostenlose Parkplätze</li>
               <li>Kostenlose Parkplätze an der Straße</li>
@@ -1038,6 +1061,7 @@
           </div>
           <div class="info-card">
             <h3><svg class="info-icon" aria-hidden="true"><use href="#i-paw"/></svg>Außerdem</h3>
+            <svg class="info-mark" aria-hidden="true" focusable="false"><use href="#i-paw"/></svg>
             <ul role="list">
               <li>Hunde erlaubt</li>
               <li>Kartenzahlung (Kreditkarte)</li>
@@ -1103,7 +1127,7 @@
       <div class="wrap location-grid">
         <div class="location-main reveal">
           <p class="eyebrow eyebrow-red" lang="hr">Kako do nas</p>
-          <h2 id="anfahrt-title" class="section-title">Anfahrt</h2>
+          <h2 id="anfahrt-title" class="section-title" data-i18n>So finden Sie <em>zu uns</em></h2>
           <address class="location-address">
             <strong>Restaurant Dalmatia</strong><br>
             Hintergasse 15<br>
@@ -1122,7 +1146,7 @@
           </div>
         </div>
 
-        <ul class="ways reveal" role="list">
+        <ul class="ways reveal stagger" role="list">
           <li class="way">
             <svg class="way-icon" aria-hidden="true"><use href="#i-train"/></svg>
             <div>
@@ -1176,57 +1200,57 @@
       <div class="wrap faq-grid">
         <div>
           <p class="eyebrow eyebrow-red" lang="hr">Pitanja</p>
-          <h2 id="faq-title" class="section-title">Häufige Fragen</h2>
+          <h2 id="faq-title" class="section-title" data-i18n>Häufige <em>Fragen</em></h2>
           <p data-i18n class="section-lead">Ihre Frage ist nicht dabei? Rufen Sie uns einfach an: <a href="tel:+4961062789882">06106 2789882</a>.</p>
           <img class="olive olive-faq" src="assets/img/olive.svg" width="320" height="120" alt="" loading="lazy" decoding="async">
         </div>
         <div class="faq-list">
           <details>
-            <summary>Muss ich reservieren?</summary>
+            <summary><span class="faq-n" aria-hidden="true">01</span>Muss ich reservieren?</summary>
             <p>Reservierungen sind möglich und für Mittag- und Abendessen empfohlen – am einfachsten telefonisch unter 06106 2789882.</p>
           </details>
           <details>
-            <summary>Kann ich mit einer größeren Gruppe kommen?</summary>
+            <summary><span class="faq-n" aria-hidden="true">02</span>Kann ich mit einer größeren Gruppe kommen?</summary>
             <p>Ja, das Dalmatia ist gut für Gruppen geeignet. Bitte reservieren Sie in diesem Fall vorher telefonisch.</p>
           </details>
           <details>
-            <summary>Gibt es Essen zum Mitnehmen?</summary>
+            <summary><span class="faq-n" aria-hidden="true">03</span>Gibt es Essen zum Mitnehmen?</summary>
             <p>Ja, Speisen gibt es auch zum Mitnehmen. Tipp: Stellen Sie sich mit „+“ in der Speisekarte einen Bestellzettel zusammen und rufen Sie uns dann an.</p>
           </details>
           <details>
-            <summary>Gibt es vegetarische Gerichte?</summary>
+            <summary><span class="faq-n" aria-hidden="true">04</span>Gibt es vegetarische Gerichte?</summary>
             <p>Ja, zum Beispiel Gemüseauflauf und Bandnudeln „Vegetariana“. Fragen Sie gern nach weiteren Möglichkeiten.</p>
           </details>
           <details>
-            <summary>Gibt es vegane Gerichte?</summary>
+            <summary><span class="faq-n" aria-hidden="true">05</span>Gibt es vegane Gerichte?</summary>
             <p>Das vegane Angebot ist sehr begrenzt. Fragen Sie am besten vorher telefonisch nach.</p>
           </details>
           <details>
-            <summary>Sind Kinder willkommen?</summary>
+            <summary><span class="faq-n" aria-hidden="true">06</span>Sind Kinder willkommen?</summary>
             <p>Sehr gerne – es gibt Hochstühle und eigene Gerichte für kleine Gäste, zum Beispiel das „Rotkäppchen“-Schnitzel, Ćevapčići Mini, Chicken Nuggets oder Spätzle mit Rahmsauce.</p>
           </details>
           <details>
-            <summary>Gibt es kleinere Portionen?</summary>
+            <summary><span class="faq-n" aria-hidden="true">07</span>Gibt es kleinere Portionen?</summary>
             <p>Ja – unter „Für unsere Senioren“ stehen kleinere Gerichte, zum Beispiel die kleine Grillplatte, kleine Schnitzel oder die kleine gefüllte Pljeskavica.</p>
           </details>
           <details>
-            <summary>Bis wann gibt es warmes Essen?</summary>
+            <summary><span class="faq-n" aria-hidden="true">08</span>Bis wann gibt es warmes Essen?</summary>
             <p data-i18n>Die warme Küche hat bis <span data-kitchen-time>21:30</span> Uhr geöffnet. Reservieren Sie abends am besten so, dass Sie vorher bestellen können.</p>
           </details>
           <details>
-            <summary>Darf ich meinen Hund mitbringen?</summary>
+            <summary><span class="faq-n" aria-hidden="true">09</span>Darf ich meinen Hund mitbringen?</summary>
             <p>Ja, Hunde sind erlaubt.</p>
           </details>
           <details>
-            <summary>Kann ich mit Karte zahlen?</summary>
+            <summary><span class="faq-n" aria-hidden="true">10</span>Kann ich mit Karte zahlen?</summary>
             <p>Ja, Kreditkarten werden akzeptiert.</p>
           </details>
           <details>
-            <summary>Ist das Restaurant barrierefrei?</summary>
+            <summary><span class="faq-n" aria-hidden="true">11</span>Ist das Restaurant barrierefrei?</summary>
             <p>Es gibt rollstuhlgerechte Sitzplätze und einen rollstuhlgerechten Parkplatz. Am Eingang gibt es mehrere Stufen – rufen Sie am besten vorher kurz an.</p>
           </details>
           <details>
-            <summary>Wo kann ich parken?</summary>
+            <summary><span class="faq-n" aria-hidden="true">12</span>Wo kann ich parken?</summary>
             <p>Kostenlos an der Straße und im Parkhaus in der Nähe.</p>
           </details>
         </div>
@@ -1237,7 +1261,7 @@
     <section class="section cta" aria-labelledby="cta-title">
       <div class="wrap cta-inner">
         <div>
-          <h2 id="cta-title" class="cta-title">Tisch reservieren</h2>
+          <h2 id="cta-title" class="cta-title" data-i18n>Tisch <em>reservieren</em></h2>
           <p class="cta-text">Für Mittag- und Abendessen empfehlen wir eine Reservierung – rufen Sie einfach kurz an.</p>
         </div>
         <a class="cta-phone" href="tel:+4961062789882">

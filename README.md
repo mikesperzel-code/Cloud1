@@ -45,7 +45,8 @@ Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
     Namen, Beilagen und Preise sind wie auf dem Aushang. Die Zusatzstoff-Ziffer „(8)“ bei Nr. 61 fehlt, weil die
     Erklärung dazu auf dem Foto nicht zu sehen war.
 - Lieferdienst: steht im Google-Profil, Speisekartenweb schreibt dagegen „kein Lieferservice“; bei Lieferportalen ist das
-  Restaurant nicht zu finden. Auf der Website steht deshalb „Lieferung: bitte telefonisch erfragen“ – bitte bestätigen.
+  Restaurant nicht zu finden. Deshalb steht auf der Website **nichts zur Lieferung**. Falls das Restaurant liefert, in
+  `index.html` unter „Service“ einen Punkt ergänzen.
 - Ausstattung, Service, Kinder, Parken usw.: Google-Unternehmensprofil
 - Lage, „mehrere Stufen am Eingang“ und vegetarische Gerichte: OpenStreetMap (vegetarisch zusätzlich Speisekartenweb).
   Das Rathaus Rodgau hat dieselbe Adresse (Hintergasse 15) – „direkt am Rathaus“ stimmt.
@@ -138,6 +139,9 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
   abends außerdem „warme Küche noch 15 Min.“ (aktualisiert sich jede Minute).
 - **Nacht-Stimmung:** Zwischen 21:30 und 6:00 Uhr zeigt die Küstenszene Mond und Sterne statt Sonnenuntergang,
   der Leuchtturm schaltet sein Licht ein, die Möwen „schlafen“ und ab und zu fällt eine Sternschnuppe.
+- **Abendstimmung:** Über der Küstenszene liegt ein warmer Sonnenuntergangs-Himmel, das Meer spiegelt das Licht; unter
+  dem Namen zeichnet sich beim Laden ein goldener Schwung. Überschriften haben kursive Akzentwörter, Karten erscheinen
+  beim Scrollen nacheinander, die Lieblingsgerichte tragen ein „Beliebt“-Band, die häufigen Fragen sind nummeriert.
 - **Gestaltung:** Stempel „Kroatische Küche · Rodgau · Dobar tek“ mit Schachbrett-Wappen an der Tageskarte,
   die Sonne geht beim Laden auf, feine rote Lesefortschritt-Linie unter der Kopfleiste, pulsierende Markierung
   im Lageplan, aufgleitende Antworten bei den häufigen Fragen und ein Küstenstädtchen bei Nacht im Footer.

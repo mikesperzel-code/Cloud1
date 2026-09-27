@@ -2197,6 +2197,159 @@ html.cart-open { overflow: hidden; }
 /* eigener Streifen für die Silhouette – dort hat auch der Bestellzettel-Knopf Platz */
 .footer-bottom { padding-bottom: 108px; }
 
+/* ==========================================================
+   Feinschliff: Abendhimmel, Goldschwung, kursive Akzente,
+   gestaffeltes Einblenden, Lieblingsgerichte, Fragen, Info-Karten
+   ========================================================== */
+::selection { background: rgba(244, 207, 142, .8); color: var(--ink); }
+
+/* Abendhimmel über der Adria – nachts nur noch ein Hauch */
+.hero-scene .sky, .hero-scene .seaglow { transition: opacity 1.5s; }
+.hero.is-night .sky { opacity: .1; }
+.hero.is-night .seaglow { opacity: .3; }
+
+/* goldener Schwung unter dem Namen */
+.hero-swash {
+  display: block;
+  width: min(340px, 64%);
+  height: auto;
+  margin: -2px 0 18px 4px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-swash path { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.3s .3s cubic-bezier(.6, 0, .2, 1) forwards; }
+  .hero-swash path + path { animation-delay: 1.05s; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* kursive Akzente in den Überschriften */
+.section-title em, .cta-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--red);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+.cta-title em { color: var(--sun); }
+
+/* Karten erscheinen nacheinander (eigene Eigenschaft „translate“, damit Hover-Effekte erhalten bleiben) */
+.js-reveal .reveal.stagger { opacity: 1; transform: none; }
+.js-reveal .reveal.stagger > * {
+  opacity: 0;
+  translate: 0 22px;
+  transition: opacity .6s ease var(--d, 0s), translate .75s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), transform .3s ease, box-shadow .3s ease;
+}
+.js-reveal .reveal.stagger.is-visible > * { opacity: 1; translate: none; }
+.reveal.stagger > :nth-child(2) { --d: .08s; }
+.reveal.stagger > :nth-child(3) { --d: .16s; }
+.reveal.stagger > :nth-child(4) { --d: .24s; }
+.reveal.stagger > :nth-child(5) { --d: .32s; }
+.reveal.stagger > :nth-child(6) { --d: .4s; }
+.reveal.stagger > :nth-child(n+7) { --d: .48s; }
+
+/* Buttons mit etwas Tiefe */
+.btn-red {
+  background: linear-gradient(180deg, #c42b36 0%, #a81f29 100%);
+  box-shadow: 0 10px 20px -12px rgba(143, 26, 34, .85), inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+.btn-red:hover { background: linear-gradient(180deg, #b22530 0%, #8f1a22 100%); }
+
+/* Lieblingsgerichte: warmes Licht, Teller mit Schein, Band „Beliebt“ */
+.favorites { background: radial-gradient(60% 42% at 50% 64%, rgba(233, 150, 100, .15), transparent 72%); }
+.dish {
+  overflow: hidden;
+  border: 1px solid rgba(199, 180, 140, .35);
+  background: linear-gradient(180deg, #fffdf8 0%, #fcf5e8 100%);
+}
+.dish-img {
+  padding: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 207, 142, .5) 0 56%, rgba(244, 207, 142, 0) 70%);
+}
+.dish-badge {
+  position: absolute;
+  top: 26px; left: -34px;
+  z-index: 1;
+  width: 150px;
+  padding: 6px 0 5px;
+  transform: rotate(-45deg);
+  background: linear-gradient(180deg, #c42b36, #a81f29);
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px -4px rgba(143, 26, 34, .7);
+  pointer-events: none;
+}
+
+/* Info-Karten: Verlaufskante oben, großes Symbol als Wasserzeichen */
+.info-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid transparent;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box, linear-gradient(90deg, var(--red), var(--gold)) border-box;
+}
+.info-mark {
+  position: absolute;
+  right: -26px; bottom: -30px;
+  width: 150px; height: 150px;
+  color: var(--red);
+  opacity: .055;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.info-card li + li { border-top: 1px solid rgba(199, 180, 140, .28); }
+
+/* Häufige Fragen als Karte mit Nummern */
+.faq-list {
+  --faq-pad: 30px;
+  padding: 4px var(--faq-pad);
+  border: 1px solid rgba(199, 180, 140, .35);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.faq-list details { margin-inline: calc(-1 * var(--faq-pad)); padding-inline: var(--faq-pad); transition: background-color .25s; }
+.faq-list details:first-child { border-top: 0; border-radius: 20px 20px 0 0; }
+.faq-list details:last-child { border-bottom: 0; border-radius: 0 0 20px 20px; }
+.faq-list details[open] { background: linear-gradient(90deg, rgba(244, 207, 142, .22), rgba(244, 207, 142, 0) 70%); }
+.faq-list summary { display: flex; align-items: baseline; }
+.faq-n {
+  flex: none;
+  width: 2.6rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 500;
+  color: #8a6424; /* dunkles Gold – lesbar auch auf hellem Grund */
+}
+.faq-list details[open] summary { color: var(--red-dark); }
+.faq-list details p { padding-left: 2.6rem; }
+
+/* Lageplan wie ein gedrucktes Kärtchen */
+.map-frame {
+  border: 6px solid #fff;
+  box-shadow: 0 1px 2px rgba(10, 42, 62, .08), 0 24px 44px -26px rgba(10, 42, 62, .55);
+}
+
+/* Leitspruch in der rechten Spalte */
+.intro-text .motto { margin-top: 30px; }
+
+@media (max-width: 560px) {
+  .faq-list { --faq-pad: 18px; }
+  .faq-n { width: 2.1rem; }
+  .faq-list details p { padding-left: 2.1rem; padding-right: 8px; }
+  .hero-swash { margin-bottom: 14px; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }

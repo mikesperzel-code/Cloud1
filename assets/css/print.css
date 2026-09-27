@@ -85,3 +85,6 @@ body.print-menu .print-hours {
 .menu-item.is-filtered-out, .menu-group.is-filtered-out { display: block !important; }
 body.print-menu .menu-allergen { font-size: 8pt; color: #4a5660; }
 .menu-item::before, .cart-fly { display: none !important; }
+.reveal > * { opacity: 1 !important; translate: none !important; }
+.hero-swash, .dish-badge, .info-mark { display: none !important; }
+.faq-list { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
