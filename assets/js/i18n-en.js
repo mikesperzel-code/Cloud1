@@ -72,7 +72,7 @@ window.DALMATIA_EN = {
   "Gut zu wissen": "Good to know",
   "Alles für Ihren Besuch": "Everything for your visit",
   "Speisen vor Ort mit Bedienung am Tisch": "Dine-in with table service",
-  "Lieferdienst": "Delivery",
+  "Lieferung: bitte telefonisch erfragen": "Delivery: please ask by phone",
   "Bar vor Ort": "Bar on site",
   "Reservierung": "Reservations",
   "Reservierungen möglich": "Reservations possible",

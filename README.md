@@ -44,7 +44,8 @@ Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
   - Rechtschreibung leicht vereinheitlicht (z. B. „Ćevapčići“ statt „Cevapcici“, „Thunfisch“, „Coupe Dänemark“);
     Namen, Beilagen und Preise sind wie auf dem Aushang. Die Zusatzstoff-Ziffer „(8)“ bei Nr. 61 fehlt, weil die
     Erklärung dazu auf dem Foto nicht zu sehen war.
-- Lieferdienst: steht im Google-Profil, Speisekartenweb schreibt dagegen „kein Lieferservice“ – bitte bestätigen.
+- Lieferdienst: steht im Google-Profil, Speisekartenweb schreibt dagegen „kein Lieferservice“; bei Lieferportalen ist das
+  Restaurant nicht zu finden. Auf der Website steht deshalb „Lieferung: bitte telefonisch erfragen“ – bitte bestätigen.
 - Ausstattung, Service, Kinder, Parken usw.: Google-Unternehmensprofil
 - Lage, „mehrere Stufen am Eingang“ und vegetarische Gerichte: OpenStreetMap (vegetarisch zusätzlich Speisekartenweb).
   Das Rathaus Rodgau hat dieselbe Adresse (Hintergasse 15) – „direkt am Rathaus“ stimmt.
@@ -133,6 +134,8 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 
 - **Besuch planen:** Unter den Öffnungszeiten kann man ein Datum wählen und sieht sofort, ob geöffnet ist –
   inklusive Ausnahmen und hessischer Feiertage.
+- **Countdown:** Kurz vor Öffnung oder Schluss zeigt die Statusanzeige „öffnet in 25 Min.“ bzw. „schließt in 20 Min.“,
+  abends außerdem „warme Küche noch 15 Min.“ (aktualisiert sich jede Minute).
 - **Nacht-Stimmung:** Zwischen 21:30 und 6:00 Uhr zeigt die Küstenszene Mond und Sterne statt Sonnenuntergang,
   der Leuchtturm schaltet sein Licht ein, die Möwen „schlafen“ und ab und zu fällt eine Sternschnuppe.
 - **Gestaltung:** Stempel „Kroatische Küche · Rodgau · Dobar tek“ mit Schachbrett-Wappen an der Tageskarte,
@@ -160,7 +163,8 @@ reduziert (rund 150 KB statt 190 KB).
 - Auf dem Handy läuft die Leiste mit den Kategorien beim Scrollen mit und zeigt, wo man gerade ist.
 - **Suche** über der Karte: findet Namen, Beschreibungen und Nummern („55“, „Nr. 100“). Akzente und Umlaute sind
   egal („cevapcici“ findet „Ćevapčići“, „kaese“ findet „Käse“), ein Kategorienname zeigt die ganze Kategorie.
-  Gedruckt wird immer die ganze Karte, auch wenn gerade gesucht wird.
+  Gedruckt wird immer die ganze Karte, auch wenn gerade gesucht wird. Am Computer springt die Taste **/** in die Suche.
+- Gerichte auf dem Bestellzettel sind in der Karte golden hinterlegt – so sieht man beim Scrollen, was schon ausgewählt ist.
 - Fehlt ein Preis, steht dort `<span class="price price-ask">Preis auf Anfrage</span>` (z. B. Nr. 54–56).
   Sobald der Preis bekannt ist, einfach den Text durch den Preis ersetzen und `price-ask` entfernen.
 - `data-min="2"` an einem Gericht (Dalmacija-Platte) sorgt dafür, dass der Bestellzettel mit 2 Personen beginnt.

@@ -25,6 +25,9 @@
   var T = EN ? {
     phoneHours: "Opening hours by phone: ",
     openUntil: function (t) { return "Open now · until " + t; },
+    closesIn: function (m, t) { return "Open now · closes in " + m + " min (" + t + ")"; },
+    opensIn: function (m, t) { return "Closed · opens in " + m + " min (" + t + ")"; },
+    kitchenLeft: function (m) { return " · hot food for another " + m + " min"; },
     openUntilShort: function (t) { return "Open until " + t; },
     holidayToday: function (n) { return "Public holiday today (" + n + ") · hours may differ"; },
     holidayShort: "Public holiday",
@@ -76,6 +79,9 @@
   } : {
     phoneHours: "Öffnungszeiten telefonisch: ",
     openUntil: function (t) { return "Jetzt geöffnet · bis " + t + " Uhr"; },
+    closesIn: function (m, t) { return "Jetzt geöffnet · schließt in " + m + " Min. (" + t + " Uhr)"; },
+    opensIn: function (m, t) { return "Geschlossen · öffnet in " + m + " Min. (" + t + " Uhr)"; },
+    kitchenLeft: function (m) { return " · warme Küche noch " + m + " Min."; },
     openUntilShort: function (t) { return "Geöffnet bis " + t; },
     holidayToday: function (n) { return "Heute Feiertag (" + n + ") · Zeiten können abweichen"; },
     holidayShort: "Heute Feiertag",
@@ -332,7 +338,8 @@
     for (var y = 0; y < yesterday.slots.length; y++) {
       var ys = yesterday.slots[y];
       if (ys.to > 1440 && now.minutes < ys.to - 1440) {
-        return { state: "open", text: T.openUntil(hhmm(ys.to)), short: T.openUntilShort(hhmm(ys.to)) };
+        var rest = ys.to - 1440 - now.minutes;
+        return { state: "open", text: rest <= 45 ? T.closesIn(rest, hhmm(ys.to)) : T.openUntil(hhmm(ys.to)), short: T.openUntilShort(hhmm(ys.to)) };
       }
     }
 
@@ -344,14 +351,20 @@
       var s = today.slots[i];
       if (now.minutes >= s.from && now.minutes < s.to) {
         var cut = kitchenCut(s);
-        var late = cut != null && now.minutes >= cut ? " · " + T.kitchenClosed : "";
-        return { state: "open", text: T.openUntil(hhmm(s.to)) + late, short: T.openUntilShort(hhmm(s.to)) };
+        var left = s.to - now.minutes;
+        var kitchen = "";
+        if (cut != null && now.minutes >= cut) kitchen = " · " + T.kitchenClosed;
+        else if (cut != null && cut - now.minutes <= 60) kitchen = T.kitchenLeft(cut - now.minutes);
+        /* kurz vor Schluss als Countdown */
+        var main = left <= 45 ? T.closesIn(left, hhmm(s.to)) : T.openUntil(hhmm(s.to));
+        return { state: "open", text: main + kitchen, short: T.openUntilShort(hhmm(s.to)) };
       }
     }
     for (var j = 0; j < today.slots.length; j++) {
       if (today.slots[j].from > now.minutes) {
         var at = hhmm(today.slots[j].from);
-        return { state: "closed", text: T.opensToday(at), short: T.opensAtShort(at) };
+        var wait = today.slots[j].from - now.minutes;
+        return { state: "closed", text: wait <= 60 ? T.opensIn(wait, at) : T.opensToday(at), short: T.opensAtShort(at) };
       }
     }
     var prefix = today.kind === "exception" && !today.slots.length ? T.closedToday(today.note) : T.closed;
@@ -876,6 +889,7 @@
     var query = searchBox.querySelector("input");
     var searchStatus = searchBox.querySelector("[data-menu-search-status]");
     var emptyNote = document.querySelector("[data-menu-empty]");
+    var calmNavSearch = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     /* „Ćevapčići“ = „cevapcici“, „Käse“ = „kaese“ = „kase“ */
     var fold = function (text) {
       var t = String(text).toLowerCase().replace(/đ/g, "d").replace(/ß/g, "ss");
@@ -933,6 +947,15 @@
       if (e.target.closest("a") && query.value) { query.value = ""; runSearch(); }
     });
     query.placeholder = T.searchPh;
+    query.setAttribute("aria-keyshortcuts", "/");
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.closest("input, textarea, select, [contenteditable]") || t.closest("dialog[open]"))) return;
+      e.preventDefault();
+      query.focus();
+      query.scrollIntoView({ block: "center", behavior: calmNavSearch ? "auto" : "smooth" });
+    });
     query.addEventListener("input", runSearch);
     query.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && query.value) { e.preventDefault(); query.value = ""; runSearch(); }

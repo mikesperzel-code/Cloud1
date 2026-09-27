@@ -185,7 +185,7 @@
     plus.type = "button";
     plus.appendChild(el("span", null, "+")).setAttribute("aria-hidden", "true");
     minus.addEventListener("click", function () { change(id, -1); });
-    plus.addEventListener("click", function () { change(id, +1); });
+    plus.addEventListener("click", function () { change(id, +1, plus); });
     box.appendChild(minus);
     box.appendChild(qty);
     box.appendChild(plus);
@@ -415,7 +415,31 @@
     fab.setAttribute("aria-label", T.fab + ": " + T.count(c));
   }
 
-  function change(id, delta) {
+  /* kleiner roter Punkt fliegt vom „+“ zum Bestellzettel-Knopf */
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fly(from) {
+    if (calm || fab.hidden || !from || !from.animate || dlg.open) return;
+    var a = from.getBoundingClientRect(), b = fab.getBoundingClientRect();
+    if (!a.width) return;
+    var dot = el("span", "cart-fly");
+    dot.setAttribute("aria-hidden", "true");
+    dot.style.left = a.left + a.width / 2 + "px";
+    dot.style.top = a.top + a.height / 2 + "px";
+    document.body.appendChild(dot);
+    var dx = b.left + b.width - 27 - (a.left + a.width / 2);
+    var dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    var anim = dot.animate([
+      { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+      { transform: "translate(calc(-50% + " + dx * 0.55 + "px), calc(-50% + " + (dy * 0.55 - 60) + "px)) scale(.8)", opacity: 1, offset: 0.55 },
+      { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(.35)", opacity: 0.4 }
+    ], { duration: 650, easing: "cubic-bezier(.45, 0, .55, 1)" });
+    anim.onfinish = function () {
+      dot.remove();
+      fab.classList.remove("is-bump"); void fab.offsetWidth; fab.classList.add("is-bump");
+    };
+  }
+
+  function change(id, delta, source) {
     var before = state.items[id] || 0;
     var min = ITEMS[id].min;
     var q = before + delta;
@@ -429,7 +453,8 @@
     if (dlg.open) renderList();
     if (delta > 0) {
       announce(T.added(ITEMS[id].label, count()));
-      if (before === 0) { fab.classList.remove("is-bump"); void fab.offsetWidth; fab.classList.add("is-bump"); }
+      if (calm || !source || dlg.open) { if (before === 0) { fab.classList.remove("is-bump"); void fab.offsetWidth; fab.classList.add("is-bump"); } }
+      else fly(source);
     } else if (!q) {
       announce(T.removed(ITEMS[id].label));
     }
