@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>Speisekarte mit Plus-Knopf (Illustration)</title>
+  <ellipse cx="100" cy="182" rx="66" ry="7" fill="#0a2a3e" opacity=".08"/>
+  <circle cx="100" cy="100" r="86" fill="#fffdf8" stroke="#e0d5bf" stroke-width="2"/>
+  <circle cx="100" cy="100" r="70" fill="none" stroke="#ede5d5" stroke-width="2"/>
+  <g transform="rotate(-7 100 100)">
+    <rect x="58" y="38" width="86" height="120" rx="6" fill="#fff" stroke="#c7b48c" stroke-width="2"/>
+    <path d="M58 44a6 6 0 0 1 6-6h74a6 6 0 0 1 6 6v12H58z" fill="#0f3b57"/>
+    <path d="M66 44h6v6h-6zM72 50h6v6h-6zM78 44h6v6h-6z" fill="#b3232d"/>
+    <path d="M72 44h6v6h-6zM66 50h6v6h-6zM78 50h6v6h-6z" fill="#fff"/>
+    <path d="M108 47h26" stroke="#f4cf8e" stroke-width="3" stroke-linecap="round"/>
+    <rect x="63" y="91" width="76" height="24" rx="5" fill="#f4cf8e" opacity=".55"/>
+    <g stroke-linecap="round" stroke-width="3.2">
+      <path d="M70 74h36M70 84h22M70 101h40M70 108h24M70 128h34M70 138h20" stroke="#c7b48c"/>
+      <path d="M122 74h12M122 101h12M122 128h12" stroke="#0f3b57"/>
+    </g>
+  </g>
+  <circle cx="150" cy="120" r="19" fill="#b3232d"/>
+  <circle cx="150" cy="120" r="19" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/>
+  <path d="M150 111v18M141 120h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M166 96l7-7M172 108l9-2M160 88l1-9" stroke="#bd8a33" stroke-width="3" stroke-linecap="round"/>
+</svg>

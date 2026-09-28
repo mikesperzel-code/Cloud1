@@ -3,7 +3,7 @@
 
    Alles auf der Website wird aus dieser Datei erzeugt:
    „Jetzt geöffnet“-Anzeige, Zeitleisten, Footer, gedruckte
-   Speisekarte, Hinweis-Banner, Abholzeiten im Bestellzettel
+   Speisekarte, Hinweis-Banner, Abholzeiten im Fenster „Ihre Abholung“
    und die Daten für Google.
 
    Stand: Aushang am Restaurant (Foto September 2026).
@@ -25,7 +25,7 @@ window.DALMATIA_ZEITEN = {
   },
 
   /* Warme Küche bis (laut Aushang am Restaurant). Leer lassen ("") = keine Angabe.
-     Danach wird in den Zeitleisten heller gezeichnet und der Bestellzettel bietet
+     Danach wird in den Zeitleisten heller gezeichnet und die Abholung bietet
      keine späteren Abholzeiten an. */
   warmeKueche: "21:30",
 

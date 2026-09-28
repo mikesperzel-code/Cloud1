@@ -1,8 +1,8 @@
-/* Restaurant Dalmatia – Bestellzettel zum Abholen.
+/* Restaurant Dalmatia – Abholung (nur Selbstabholung, keine Lieferung).
    Gäste wählen Gerichte aus der Speisekarte, eine Wunsch-Abholzeit und Anmerkungen.
    Bestellt wird telefonisch: Es gibt keine Online-Bestellung und es werden keine Daten verschickt.
    Die Auswahl bleibt nur im Browser (sessionStorage) bis der Tab geschlossen wird.
-   Sobald in index.html Preise eingetragen sind, rechnet der Bestellzettel die Summe automatisch aus. */
+   Sobald in index.html Preise eingetragen sind, rechnet die Abholliste die Summe automatisch aus. */
 (function () {
   "use strict";
 
@@ -10,14 +10,14 @@
   var EN = window.DALMATIA_LANG === "en";
   var LOCALE = EN ? "en-GB" : "de-DE";
   var PHONE = EN ? "+49 6106 2789882" : "06106 2789882";
-  var STORE = "dalmatia-bestellzettel";
+  var STORE = "dalmatia-abholung";
 
   var T = EN ? {
-    fab: "Order list",
-    title: "Your order list",
-    sub: "for pick-up",
+    fab: "Pick-up",
+    title: "Your pick-up list",
+    sub: "Collection only · no delivery",
     empty: "Nothing selected yet. Tap “+” next to a dish on the menu.",
-    add: function (n) { return "Add " + n + " to the order list"; },
+    add: function (n) { return "Add " + n + " to your pick-up list"; },
     less: function (n) { return "One less " + n; },
     more: function (n) { return "One more " + n; },
     qty: function (n, q, nr) { return q + " × " + (nr ? "No. " + nr + " " : "") + n; },
@@ -25,7 +25,7 @@
     each: function (p, perPerson) { return perPerson ? p + " per person" : p + " each"; },
     onRequest: "Price on request",
     persons: function (q) { return "for " + q + " people"; },
-    added: function (n, c) { return n + " added – " + c + (c === 1 ? " item" : " items") + " on the list"; },
+    added: function (n, c) { return n + " added – " + c + (c === 1 ? " item" : " items") + " on your pick-up list"; },
     removed: function (n) { return n + " removed"; },
     pickup: "Preferred pick-up time",
     asap: "As soon as possible",
@@ -34,7 +34,7 @@
     total: "Total",
     partial: "Total of dishes with a price",
     pricesByPhone: "We’ll tell you the prices on the phone.",
-    how: "How it works: call us and read out your list – we’ll confirm the pick-up time and the price.",
+    how: "How it works: call us and read out your list – we’ll confirm the pick-up time and the price. You collect your food at the restaurant.",
     call: "Call to order",
     copy: "Copy list",
     copied: "Copied!",
@@ -49,11 +49,11 @@
     today: "Today", tomorrow: "Tomorrow", holiday: "public holiday",
     count: function (c) { return c + (c === 1 ? " item" : " items"); }
   } : {
-    fab: "Bestellzettel",
-    title: "Ihr Bestellzettel",
-    sub: "zum Abholen",
+    fab: "Abholung",
+    title: "Ihre Abholung",
+    sub: "Nur Selbstabholung · keine Lieferung",
     empty: "Noch nichts ausgewählt. Tippen Sie in der Speisekarte neben einem Gericht auf „+“.",
-    add: function (n) { return n + " zum Bestellzettel hinzufügen"; },
+    add: function (n) { return n + " zur Abholung hinzufügen"; },
     less: function (n) { return n + ": eins weniger"; },
     more: function (n) { return n + ": eins mehr"; },
     qty: function (n, q, nr) { return q + " × " + (nr ? "Nr. " + nr + " " : "") + n; },
@@ -61,7 +61,7 @@
     each: function (p, perPerson) { return perPerson ? p + " pro Person" : "je " + p; },
     onRequest: "Preis auf Anfrage",
     persons: function (q) { return "für " + q + " Personen"; },
-    added: function (n, c) { return n + " hinzugefügt – " + c + (c === 1 ? " Gericht" : " Gerichte") + " auf dem Bestellzettel"; },
+    added: function (n, c) { return n + " hinzugefügt – " + c + (c === 1 ? " Gericht" : " Gerichte") + " für die Abholung"; },
     removed: function (n) { return n + " entfernt"; },
     pickup: "Wunsch-Abholzeit",
     asap: "So bald wie möglich",
@@ -70,7 +70,7 @@
     total: "Summe",
     partial: "Summe der Gerichte mit Preis",
     pricesByPhone: "Die Preise nennen wir Ihnen gerne am Telefon.",
-    how: "So geht’s: Rufen Sie uns an und lesen Sie Ihre Auswahl vor – wir bestätigen Abholzeit und Preis.",
+    how: "So geht’s: Rufen Sie uns an und lesen Sie Ihre Auswahl vor – wir bestätigen Abholzeit und Preis. Abgeholt wird bei uns im Restaurant.",
     call: "Anrufen & bestellen",
     copy: "Liste kopieren",
     copied: "Kopiert!",
@@ -415,7 +415,7 @@
     fab.setAttribute("aria-label", T.fab + ": " + T.count(c));
   }
 
-  /* kleiner roter Punkt fliegt vom „+“ zum Bestellzettel-Knopf */
+  /* kleiner roter Punkt fliegt vom „+“ zum Abholung-Knopf */
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function fly(from) {
     if (calm || fab.hidden || !from || !from.animate || dlg.open) return;

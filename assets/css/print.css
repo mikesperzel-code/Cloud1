@@ -14,6 +14,8 @@ body { background: #fff; font-size: 10.5pt; padding: 0 !important; }
 .section { padding-block: 24px; }
 .fact, .info-card, .lex, .way, .menu-card, .map-frame { box-shadow: none !important; }
 .reveal { opacity: 1 !important; transform: none !important; }
+/* auch noch nicht eingeblendete Karten (Einblenden beim Scrollen) mitdrucken */
+.reveal.stagger > * { opacity: 1 !important; translate: none !important; transition: none !important; }
 .menu-nav, .header-status, .favorites, .datecheck, .hero-stars, .order-ctl, .cart-fab, .cart, .menu-tip, .lang-switch,
 .hero-stamp { display: none !important; }
 .map { break-inside: avoid; }
@@ -95,3 +97,8 @@ body.print-menu .menu-allergen { font-size: 8pt; color: #4a5660; }
 .legal-layout { display: block !important; margin: 0 !important; }
 .legal-card { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
 .deco { display: none !important; }
+/* Abholservice und Wegweiser */
+.pickup-ticket { filter: none !important; }
+.pickup-main, .pickup-stub { -webkit-mask: none !important; mask: none !important; }
+.pickup-step + .pickup-step::before, .pickup-call, .pickup-art, .signpost { display: none !important; }
+.location-side { position: static !important; }

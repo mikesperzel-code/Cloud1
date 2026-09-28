@@ -16,7 +16,7 @@ assets/js/oeffnungszeiten.js   ÖFFNUNGSZEITEN, Urlaub & Sonderzeiten – die ei
 assets/js/main.js   Öffnungsstatus, Zeitleisten, Hinweis-Banner, Feiertage, Drucken, Mobilmenü
 assets/js/i18n-en.js  Englische Übersetzungen (deutscher Text → englischer Text)
 assets/js/i18n.js   Schaltet mit ?lang=en auf Englisch um
-assets/js/cart.js   Bestellzettel zum Abholen (Warenkorb)
+assets/js/cart.js   Abholung – Auswahl zum Abholen (Warenkorb)
 assets/fonts/       Lokal eingebundene Schriften (Fraunces, Figtree – SIL OFL)
 assets/img/         Favicon und App-Symbole, Vorschaubild für WhatsApp/Facebook (share.jpg),
                     Lageplan der Ortsmitte (lageplan.svg), Zeichnungen der beliebten Gerichte (gericht-*.svg),
@@ -38,15 +38,17 @@ Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
     11:30–14:30 und 17:00–22:00. Das passt zu Di–Fr / Sa / So bei Gelbe Seiten, Swipein und Speisekartenweb.
     **Sonntag hat also eine Mittagspause** (Google nannte 11:30–22:00 durchgehend).
   - OpenStreetMap nennt ganz andere Zeiten (Mo–Sa 11:30–14:00 und 16:30–23:00) – vermutlich veraltet.
-  - Drei Preise lagen auf dem Foto unter einer Spiegelung und fehlen: Nr. 54 Gefüllte Pljeskavica, Nr. 55 und
-    Nr. 56 Ćevapčići (zu sehen ist „15,90 €“, aber nicht sicher welcher Nummer es gehört). Die Nummer von
-    „Scampi vom Grill“ war ebenfalls verdeckt.
+  - Zwei Preise lagen auf dem Foto unter einer Spiegelung und fehlen: Nr. 54 Gefüllte Pljeskavica und Nr. 55
+    Ćevapčići. Der Preis von Nr. 56 (15,90 €) ließ sich mit stärkerer Bildbearbeitung lesen: Er steht – wie alle
+    Preise auf dem Aushang leicht schräg – in der Zeile von Nr. 56. Die Nummer von „Scampi vom Grill“ war verdeckt.
   - Rechtschreibung leicht vereinheitlicht (z. B. „Ćevapčići“ statt „Cevapcici“, „Thunfisch“, „Coupe Dänemark“);
     Namen, Beilagen und Preise sind wie auf dem Aushang. Die Zusatzstoff-Ziffer „(8)“ bei Nr. 61 fehlt, weil die
     Erklärung dazu auf dem Foto nicht zu sehen war.
-- Lieferdienst: steht im Google-Profil, Speisekartenweb schreibt dagegen „kein Lieferservice“; bei Lieferportalen ist das
-  Restaurant nicht zu finden. Deshalb steht auf der Website **nichts zur Lieferung**. Falls das Restaurant liefert, in
-  `index.html` unter „Service“ einen Punkt ergänzen.
+- Lieferung: Es gibt **nur Abholung** (Angabe des Auftraggebers; Speisekartenweb schreibt ebenfalls „kein Lieferservice“,
+  bei Lieferportalen ist das Restaurant nicht zu finden – nur das Google-Profil nennt einen Lieferdienst). Die Website
+  sagt deshalb an mehreren Stellen „keine Lieferung“: Abschnitt „Bestellen & selbst abholen“, Fenster „Ihre Abholung“,
+  Info-Karte „Service“ und Frage 03. Sollte sich das ändern, diese Stellen anpassen.
+- „Telefon/Fax: 06106 - 2789882“ steht auf dem Aushang – deshalb im Impressum „Telefon und Fax“.
 - Ausstattung, Service, Kinder, Parken usw.: Google-Unternehmensprofil
 - Lage, „mehrere Stufen am Eingang“ und vegetarische Gerichte: OpenStreetMap (vegetarisch zusätzlich Speisekartenweb).
   Das Rathaus Rodgau hat dieselbe Adresse (Hintergasse 15) – „direkt am Rathaus“ stimmt.
@@ -73,7 +75,7 @@ Es sind nur Angaben enthalten, die öffentlich auffindbar waren:
 2. **Öffnungszeiten** mit dem Restaurant abgleichen und in `assets/js/oeffnungszeiten.js` eintragen.
    Das ist die einzige Stelle: Hero, Zeitleisten, Footer, gedruckte Speisekarte und die Daten für Google
    werden daraus erzeugt.
-3. **Preise** stehen vom Aushang drin; die drei fehlenden (Nr. 54–56) oder spätere Änderungen in `index.html`
+3. **Preise** stehen vom Aushang drin; die zwei fehlenden (Nr. 54 und 55) oder spätere Änderungen in `index.html`
    in das jeweilige `<span class="price"></span>` schreiben,
    z. B. `<span class="price">14,90 €</span>` oder bei Getränken `<span class="price">0,2 l 4,50 €</span>`
    (gerechnet wird mit der Zahl direkt vor dem €). Leere Preisfelder werden automatisch ausgeblendet.
@@ -97,14 +99,19 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
 - Für Google werden Ausnahmen als `specialOpeningHoursSpecification` mitgeliefert, außerdem die Preisspanne der Karte
   (`priceRange`, automatisch aus den Preisen berechnet).
 - `warmeKueche: "21:30"` steuert „Warme Küche bis 21:30 Uhr“ an allen Stellen: Tageskarte oben, Zeitleisten (danach
-  schraffiert), Fragen, gedruckte Karte und die letzte Abholzeit im Bestellzettel. Nach 21:30 steht oben
+  schraffiert), Fragen, gedruckte Karte, Abholservice und die letzte Abholzeit im Fenster „Ihre Abholung“. Nach 21:30 steht oben
   „Jetzt geöffnet · bis 23:00 Uhr · warme Küche geschlossen“.
 
-## Bestellzettel (Warenkorb zum Abholen)
+## Abholung (nur Selbstabholung – keine Lieferung)
 
+- Name: früher „Bestellzettel“, jetzt überall **Abholung** – damit klar ist, dass nichts geliefert wird.
+  Der Knopf unten rechts heißt „Abholung“, das Fenster „Ihre Abholung – Nur Selbstabholung · keine Lieferung“.
+- Abschnitt **„Bestellen & selbst abholen“** (`#abholen`, auch im Menü oben): drei gezeichnete Schritte
+  Aussuchen → Anrufen → Abholen, gestaltet wie ein Abrisszettel mit Stempel „nur Abholung“, rechts Telefonnummer,
+  Live-Status und „Anrufen & bestellen“.
 - Neben jedem Gericht (außer Getränken) gibt es einen „+“-Knopf, auch auf den Karten „Beliebt bei unseren Gästen“.
-  Sobald etwas ausgewählt ist, erscheint unten rechts der Knopf **Bestellzettel** mit der Anzahl.
-- Im Bestellzettel: Mengen ändern, **Wunsch-Abholzeit** (aus den Öffnungszeiten berechnet: frühestens in
+  Sobald etwas ausgewählt ist, erscheint unten rechts der Knopf **Abholung** mit der Anzahl.
+- Im Fenster „Ihre Abholung“: Mengen ändern, **Wunsch-Abholzeit** (aus den Öffnungszeiten berechnet: frühestens in
   30 Minuten, im 15-Minuten-Takt, abends höchstens bis zum Ende der warmen Küche, Feiertage und Urlaub werden
   berücksichtigt) und **Anmerkungen**.
 - Bestellt wird **telefonisch**: „Anrufen & bestellen“ wählt die Nummer, „Liste kopieren“ bzw. „Teilen“ gibt
@@ -112,7 +119,7 @@ In `assets/js/oeffnungszeiten.js` unter `ausnahmen` eintragen, z. B.:
   (z. B. „Geschlossen · öffnet morgen um 11:30 Uhr“). Es ist bewusst **keine Online-Bestellung** – dafür bräuchte es Preise,
   einen Bestellweg (z. B. E-Mail oder Bestellsystem), die Zustimmung des Restaurants und die gesetzlichen
   Pflichtangaben für Online-Verträge.
-- **Preise:** Der Bestellzettel rechnet die Summe aus den Preisen der Karte aus. Fehlt bei einem Gericht der Preis,
+- **Preise:** Das Fenster rechnet die Summe aus den Preisen der Karte aus. Fehlt bei einem Gericht der Preis,
   heißt es „Summe der Gerichte mit Preis“. Bei der Dalmacija-Platte (Preis pro Person) gilt die Menge als Personenzahl.
 - Die Auswahl bleibt nur im Browser (Session Storage) bis der Tab geschlossen wird – siehe Datenschutz.
 - Getränke haben keinen „+“-Knopf (`data-no-order` an der Kategorie in `index.html`).
@@ -172,17 +179,17 @@ reduziert (rund 150 KB statt 190 KB).
 ## Speisekarte
 
 - Jedes Gericht hat die **Nummer wie auf der Karte im Restaurant** (`<span class="menu-nr">35</span>`). Die Nummer
-  erscheint auch im Bestellzettel („2 × Nr. 55 Ćevapčići“) – praktisch beim Bestellen am Telefon.
+  erscheint auch in der Abholung („2 × Nr. 55 Ćevapčići“) – praktisch beim Bestellen am Telefon.
 - Neues Gericht: eine `<li class="menu-item" id="gericht-NUMMER">` in der passenden Kategorie kopieren und anpassen;
   für die englische Seite die Texte in `assets/js/i18n-en.js` ergänzen.
 - Auf dem Handy läuft die Leiste mit den Kategorien beim Scrollen mit und zeigt, wo man gerade ist.
 - **Suche** über der Karte: findet Namen, Beschreibungen und Nummern („55“, „Nr. 100“). Akzente und Umlaute sind
   egal („cevapcici“ findet „Ćevapčići“, „kaese“ findet „Käse“), ein Kategorienname zeigt die ganze Kategorie.
   Gedruckt wird immer die ganze Karte, auch wenn gerade gesucht wird. Am Computer springt die Taste **/** in die Suche.
-- Gerichte auf dem Bestellzettel sind in der Karte golden hinterlegt – so sieht man beim Scrollen, was schon ausgewählt ist.
-- Fehlt ein Preis, steht dort `<span class="price price-ask">Preis auf Anfrage</span>` (z. B. Nr. 54–56).
+- Gerichte für die Abholung sind in der Karte golden hinterlegt – so sieht man beim Scrollen, was schon ausgewählt ist.
+- Fehlt ein Preis, steht dort `<span class="price price-ask">Preis auf Anfrage</span>` (z. B. Nr. 54 und 55).
   Sobald der Preis bekannt ist, einfach den Text durch den Preis ersetzen und `price-ask` entfernen.
-- `data-min="2"` an einem Gericht (Dalmacija-Platte) sorgt dafür, dass der Bestellzettel mit 2 Personen beginnt.
+- `data-min="2"` an einem Gericht (Dalmacija-Platte) sorgt dafür, dass die Abholung mit 2 Personen beginnt.
 - **Allergene:** Unter der Karte steht „Informationen zu Allergenen und Zusatzstoffen erhalten Sie auf Nachfrage bei
   unserem Personal.“ Das ist in Deutschland Pflicht (Lebensmittelinformations-Verordnung). Bitte mit dem Restaurant
   klären, dass das Personal darüber Auskunft geben kann (oder eine Allergenliste bereithält).

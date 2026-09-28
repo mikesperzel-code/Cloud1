@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>Telefon (Illustration)</title>
+  <ellipse cx="100" cy="182" rx="66" ry="7" fill="#0a2a3e" opacity=".08"/>
+  <circle cx="100" cy="100" r="86" fill="#fffdf8" stroke="#e0d5bf" stroke-width="2"/>
+  <circle cx="100" cy="100" r="70" fill="none" stroke="#ede5d5" stroke-width="2"/>
+  <g fill="none" stroke="#bd8a33" stroke-width="3.5" stroke-linecap="round">
+    <path d="M150 50a30 30 0 0 1 12 20M156 36a46 46 0 0 1 20 32"/>
+    <path d="M50 50a30 30 0 0 0-12 20M44 36a46 46 0 0 0-20 32"/>
+  </g>
+  <path d="M58 150h84c6 0 9-4 8-9l-13-48H63l-13 48c-1 5 2 9 8 9z" fill="#b3232d"/>
+  <path d="M67 99h66" stroke="#d6545d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M52 75c0-14 21-24 48-24s48 10 48 24v7c0 4-3 7-7 7h-15c-4 0-7-3-7-7v-5c-6-2-12-3-19-3s-13 1-19 3v5c0 4-3 7-7 7H59c-4 0-7-3-7-7z" fill="#8f1a22"/>
+  <path d="M62 69c8-7 22-11 38-11" stroke="#b3434b" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="100" cy="122" r="21" fill="#fffdf8" stroke="#8f1a22" stroke-width="2"/>
+  <g fill="#e0d5bf">
+    <circle cx="100" cy="108" r="3.2"/><circle cx="110" cy="112" r="3.2"/><circle cx="114" cy="122" r="3.2"/>
+    <circle cx="110" cy="132" r="3.2"/><circle cx="100" cy="136" r="3.2"/><circle cx="90" cy="132" r="3.2"/>
+    <circle cx="86" cy="122" r="3.2"/><circle cx="90" cy="112" r="3.2"/>
+  </g>
+  <circle cx="100" cy="122" r="7" fill="#0f3b57"/>
+</svg>

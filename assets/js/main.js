@@ -791,7 +791,7 @@
   update();
   setupDatecheck(start);
 
-  /* Schnittstelle für den Bestellzettel (assets/js/cart.js) */
+  /* Schnittstelle für die Abholung (assets/js/cart.js) */
   window.DALMATIA_HOURS = {
     ok: CONFIG_OK,
     now: nowInBerlin,

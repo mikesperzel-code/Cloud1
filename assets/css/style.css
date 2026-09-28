@@ -1019,7 +1019,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .menu-item-desc { margin: 4px 0 0; font-size: .95rem; color: var(--ink-soft); }
 /* Nummer wie auf der Karte im Restaurant */
 .menu-item { --nr-w: 2.2rem; position: relative; isolation: isolate; }
-/* ausgewählte Gerichte (auf dem Bestellzettel) und Zeile unter der Maus leicht hinterlegen */
+/* ausgewählte Gerichte (für die Abholung) und Zeile unter der Maus leicht hinterlegen */
 .menu-item::before {
   content: "";
   position: absolute;
@@ -1106,7 +1106,7 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .menu-actions { display: flex; justify-content: center; margin-top: 28px; }
 .print-only { display: none; }
 
-/* ---------- Bestellzettel (zum Abholen) ---------- */
+/* ---------- Abholung (nur Selbstabholung) ---------- */
 .menu-tip {
   display: inline-flex;
   align-items: flex-start;
@@ -1247,7 +1247,7 @@ html.cart-open { overflow: hidden; }
   gap: 16px;
   padding: 28px 24px 18px;
   background: var(--stone);
-  border-bottom: 1px solid var(--stone-3);
+  border-bottom: 2px dashed var(--stone-3);
 }
 .cart-head::before {
   content: "";
@@ -1316,7 +1316,7 @@ html.cart-open { overflow: hidden; }
   gap: 12px;
   padding: 16px 24px calc(18px + env(safe-area-inset-bottom));
   background: var(--stone);
-  border-top: 1px solid var(--stone-3);
+  border-top: 2px dashed var(--stone-3);
 }
 .cart-foot p { margin: 0; }
 .cart-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; color: var(--ink-soft); }
@@ -2306,7 +2306,7 @@ html.cart-open { overflow: hidden; }
 
 /* Footer: Küstenstädtchen bei Nacht */
 .site-footer { background: url("../img/skyline.svg") center bottom / 100% 100px no-repeat, var(--ink); }
-/* eigener Streifen für die Silhouette – dort hat auch der Bestellzettel-Knopf Platz */
+/* eigener Streifen für die Silhouette – dort hat auch der Abholung-Knopf Platz */
 .footer-bottom { padding-bottom: 108px; }
 
 /* ==========================================================
@@ -2738,6 +2738,236 @@ html.cart-open { overflow: hidden; }
   .location-actions .btn { flex: 1 1 auto; }
   .week-time { font-size: .95rem; }
 }
+
+/* ---------- Abholservice: gestaltet wie ein Abrisszettel ---------- */
+.pickup { padding-top: clamp(8px, 2vw, 24px); }
+.pickup-ticket {
+  --stub-w: 300px;
+  --gap: clamp(16px, 2.4vw, 30px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--stub-w);
+  filter: drop-shadow(0 1px 1px rgba(10, 42, 62, .07)) drop-shadow(0 14px 20px rgba(10, 42, 62, .1));
+}
+/* ausgestanzte Halbkreise an der Abrisskante */
+.pickup-main, .pickup-stub { --n: #0000 12.5px, #000 13px; }
+.pickup-main {
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 52px) clamp(28px, 4vw, 44px);
+  border-radius: 20px 0 0 20px;
+  background: var(--paper);
+  -webkit-mask: radial-gradient(circle 13px at 100% 0, var(--n)) top / 100% 51% no-repeat, radial-gradient(circle 13px at 100% 100%, var(--n)) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 13px at 100% 0, var(--n)) top / 100% 51% no-repeat, radial-gradient(circle 13px at 100% 100%, var(--n)) bottom / 100% 51% no-repeat;
+}
+.pickup-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 36px 26px;
+  border-left: 2px dashed var(--stone-3);
+  border-radius: 0 20px 20px 0;
+  text-align: center;
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(244, 207, 142, .3), transparent 70%),
+    var(--paper);
+  -webkit-mask: radial-gradient(circle 13px at 0 0, var(--n)) top / 100% 51% no-repeat, radial-gradient(circle 13px at 0 100%, var(--n)) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 13px at 0 0, var(--n)) top / 100% 51% no-repeat, radial-gradient(circle 13px at 0 100%, var(--n)) bottom / 100% 51% no-repeat;
+}
+.pickup-head { max-width: 38rem; margin-bottom: clamp(26px, 3.4vw, 40px); }
+.pickup-lead { margin: 14px 0 0; color: var(--ink-soft); font-size: 1.05rem; }
+.pickup-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pickup-step { position: relative; text-align: center; }
+.pickup-art { display: block; width: min(148px, 72%); height: auto; margin: 0 auto 14px; }
+/* gepunkteter Pfeil von Schritt zu Schritt */
+.pickup-step + .pickup-step::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: calc(var(--gap) / -2);
+  width: 58px;
+  height: 20px;
+  translate: -50% 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 20'%3E%3Cg fill='none' stroke='%23bd8a33' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 15Q27 0 49 11' stroke-dasharray='.1 5.5'/%3E%3Cpath d='M42 5.5l8.5 6-9.5 3.5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.pickup-step-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--sea-deep);
+}
+.pickup-n {
+  display: inline-grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font: 700 .88rem/1 var(--font-body);
+}
+.pickup-step p { max-width: 17rem; margin: 0 auto; color: var(--ink-soft); font-size: .96rem; line-height: 1.5; }
+.pickup-step a { color: var(--sea); font-weight: 600; }
+
+/* Stempel „nur Abholung“ */
+.pickup-stamp {
+  display: grid;
+  margin: 0 0 8px;
+  padding: 7px 16px 8px;
+  border: 3px solid currentColor;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3.5px currentColor;
+  color: var(--red);
+  font: 800 1.05rem/1.05 var(--font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  rotate: -8deg;
+  opacity: .88;
+  /* leicht ungleichmäßige Farbe wie bei einem echten Stempel */
+  -webkit-mask: radial-gradient(circle at 30% 40%, #000 55%, rgba(0, 0, 0, .78) 56% 60%, #000 61%) 0 0 / 11px 9px;
+  mask: radial-gradient(circle at 30% 40%, #000 55%, rgba(0, 0, 0, .78) 56% 60%, #000 61%) 0 0 / 11px 9px;
+}
+.pickup-stamp span { font-size: .66rem; letter-spacing: .3em; }
+.pickup-stub-kicker { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-muted); }
+.pickup-phone {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--sea-deep);
+  white-space: nowrap;
+}
+.pickup-status { display: block; max-width: 16rem; color: var(--ink); font-size: .9rem; line-height: 1.45; text-wrap: balance; }
+.pickup-status .status-dot { display: inline-block; margin: 0 8px 1px 0; vertical-align: middle; }
+.pickup-status.is-open .status-dot { background: #2f9e55; box-shadow: 0 0 0 4px rgba(47, 158, 85, .18); }
+.pickup-status.is-closed .status-dot { background: var(--red); }
+.pickup-status.is-unknown .status-dot { background: var(--gold); }
+.pickup-call { margin-top: 4px; }
+.pickup-stub-note { margin: 4px 0 0; max-width: 15rem; font-size: .84rem; color: var(--ink-muted); }
+
+@media (max-width: 1000px) {
+  .pickup-ticket { grid-template-columns: minmax(0, 1fr); }
+  .pickup-main {
+    border-radius: 20px 20px 0 0;
+    -webkit-mask: radial-gradient(circle 13px at 0 100%, var(--n)) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 100%, var(--n)) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle 13px at 0 100%, var(--n)) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 100%, var(--n)) right / 51% 100% no-repeat;
+  }
+  .pickup-stub {
+    border-left: 0;
+    border-top: 2px dashed var(--stone-3);
+    border-radius: 0 0 20px 20px;
+    -webkit-mask: radial-gradient(circle 13px at 0 0, var(--n)) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 0, var(--n)) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle 13px at 0 0, var(--n)) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 0, var(--n)) right / 51% 100% no-repeat;
+  }
+}
+@media (max-width: 700px) {
+  .pickup-steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .pickup-step {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    text-align: left;
+  }
+  .pickup-art { grid-row: span 2; width: 84px; margin: 0; }
+  .pickup-step-title { justify-content: flex-start; margin: 0 0 2px; font-size: 1.2rem; }
+  .pickup-step p { max-width: none; margin: 0; align-self: start; }
+  .pickup-step + .pickup-step::before {
+    top: -18px; left: 42px;
+    width: 2px; height: 16px;
+    translate: -50% 0;
+    background: radial-gradient(circle, var(--gold) 1.2px, transparent 1.6px) center top / 2px 5px repeat-y;
+  }
+  .pickup-phone { font-size: 1.6rem; }
+}
+
+/* ---------- Wegweiser in der Anfahrt ---------- */
+.location-side { grid-area: map; align-self: start; }
+.location .location-side .map { position: static; }
+@media (min-width: 821px) {
+  .location-side { position: sticky; top: calc(var(--header-h) + 24px); }
+}
+.signpost { position: relative; width: min(100%, 480px); margin: 34px auto 0; padding-bottom: 14px; }
+.signpost::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: -12px; bottom: 32px;
+  width: 12px;
+  translate: -50% 0;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(90deg, #87653a, #b48c55 45%, #8a683c);
+}
+.signpost-boards {
+  position: relative;
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0 0 22px;
+  list-style: none;
+  filter: drop-shadow(0 2px 2px rgba(10, 42, 62, .14));
+}
+.signpost-boards::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: 150px; height: 12px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 42, 62, .16), transparent);
+}
+.board {
+  --dir: 1;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+  justify-self: start;
+  width: calc(50% + 16px);
+  margin-left: calc(50% - 16px);
+  padding: 8px 28px 9px 34px;
+  background: linear-gradient(180deg, #fffdf8, #f6eddc);
+  color: var(--sea-deep);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+  rotate: -1.6deg;
+}
+.board:nth-child(even) { rotate: 1.4deg; }
+.board b { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; }
+.board span { font-size: .84rem; font-weight: 700; white-space: nowrap; color: var(--red-dark); }
+.board-l {
+  justify-self: end;
+  margin-left: 0;
+  margin-right: calc(50% - 16px);
+  padding: 8px 34px 9px 28px;
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%);
+}
+.board-hr { background: linear-gradient(180deg, var(--sea-2), var(--sea)); color: #fff; }
+.board-hr span { color: var(--sun); }
+/* Nagel am Pfosten */
+.board::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 13px;
+  width: 6px; height: 6px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: rgba(10, 42, 62, .35);
+}
+.board-l::before { left: auto; right: 13px; }
+.signpost figcaption { margin-top: 2px; font-size: .84rem; color: var(--ink-muted); text-align: center; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero.is-night .hero-stars { animation: twinkle 6s ease-in-out infinite alternate; }

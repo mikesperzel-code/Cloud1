@@ -206,6 +206,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
         <ul>
           <li><a href="#speisekarte">Speisekarte</a></li>
+          <li><a href="#abholen">Abholen</a></li>
           <li><a href="#lexikon">Lexikon</a></li>
           <li><a href="#oeffnungszeiten">Öffnungszeiten</a></li>
           <li><a href="#anfahrt">Anfahrt</a></li>
@@ -379,8 +380,8 @@
         </li>
         <li class="fact">
           <svg class="fact-icon" aria-hidden="true"><use href="#i-bag"/></svg>
-          <span class="fact-title">Zum Mitnehmen</span>
-          <span class="fact-text">Gerichte auch zur Abholung</span>
+          <span class="fact-title">Abholservice</span>
+          <span class="fact-text">Telefonisch bestellen, selbst abholen</span>
         </li>
         <li class="fact">
           <svg class="fact-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
@@ -429,6 +430,57 @@
       </div>
     </section>
 
+    <!-- ============ ABHOLSERVICE ============
+         Nur Selbstabholung, keine Lieferung. Bestellt wird telefonisch (kein Online-Shop). -->
+    <section class="section has-deco pickup" id="abholen" aria-labelledby="pickup-title">
+      <div class="deco" aria-hidden="true">
+        <img class="deco-img deco-l is-floating" style="--top:40px;--w:170px" src="assets/img/deco-anchor.svg" alt="" loading="lazy" decoding="async">
+        <img class="deco-img deco-r is-hanging" style="--top:0px;--w:170px" src="assets/img/deco-lemon.svg" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="wrap">
+        <div class="pickup-ticket reveal">
+          <div class="pickup-main">
+            <header class="pickup-head">
+              <p class="eyebrow eyebrow-red"><span lang="hr">Za van</span> · Abholservice</p>
+              <h2 id="pickup-title" class="section-title" data-i18n>Bestellen &amp; selbst <em>abholen</em></h2>
+              <p class="pickup-lead">Viele Gerichte gibt es auch zum Mitnehmen: Sie bestellen am Telefon und holen Ihr Essen bei uns im Restaurant ab. Eine Lieferung gibt es nicht.</p>
+            </header>
+            <ol class="pickup-steps reveal stagger" role="list">
+              <li class="pickup-step">
+                <img class="pickup-art" src="assets/img/abhol-aussuchen.svg" width="200" height="200" alt="" loading="lazy" decoding="async">
+                <h3 class="pickup-step-title"><span class="pickup-n" aria-hidden="true">1</span>Aussuchen</h3>
+                <p data-i18n>In der <a href="#speisekarte">Speisekarte</a> mit „+“ auswählen – oder einfach die Nummer von der Karte nennen.</p>
+              </li>
+              <li class="pickup-step">
+                <img class="pickup-art" src="assets/img/abhol-anrufen.svg" width="200" height="200" alt="" loading="lazy" decoding="async">
+                <h3 class="pickup-step-title"><span class="pickup-n" aria-hidden="true">2</span>Anrufen</h3>
+                <p data-i18n>Unter <a href="tel:+4961062789882">06106&nbsp;2789882</a> bestellen – wir sagen Ihnen, wann alles fertig ist.</p>
+              </li>
+              <li class="pickup-step">
+                <img class="pickup-art" src="assets/img/abhol-abholen.svg" width="200" height="200" alt="" loading="lazy" decoding="async">
+                <h3 class="pickup-step-title"><span class="pickup-n" aria-hidden="true">3</span>Abholen</h3>
+                <p data-i18n>Bei uns in der Hintergasse&nbsp;15 abholen – warme Küche bis <span data-kitchen-time>21:30</span>&nbsp;Uhr.</p>
+              </li>
+            </ol>
+          </div>
+          <div class="pickup-stub">
+            <p class="pickup-stamp" aria-hidden="true"><span>nur</span> Abholung</p>
+            <p class="pickup-stub-kicker">Abholung bestellen</p>
+            <p class="pickup-phone">06106 2789882</p>
+            <p class="status pickup-status" data-open-status>
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Telefonisch bestellen</span>
+            </p>
+            <a class="btn btn-red pickup-call" href="tel:+4961062789882">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+              Anrufen &amp; bestellen
+            </a>
+            <p class="pickup-stub-note">Keine Online-Bestellung – wir freuen uns auf Ihren Anruf.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="pleter" aria-hidden="true"></div>
 
     <!-- ============ SPEISEKARTE ============
@@ -450,7 +502,7 @@
             <h2 id="speisekarte-title" class="menu-title">Speisekarte</h2>
             <span class="ornament" aria-hidden="true"><i></i></span>
             <p class="menu-lead">Unsere Karte mit den Preisen vom Aushang am Restaurant (Stand: September 2026). Angebot und Preise können sich ändern – im Zweifel fragen Sie einfach telefonisch nach.</p>
-            <p class="menu-tip" data-cart-tip hidden><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg> Tipp: Mit „+“ stellen Sie sich einen Bestellzettel zum Abholen zusammen – bestellt wird dann telefonisch. Die Nummern sind dieselben wie auf der Karte im Restaurant.</p>
+            <p class="menu-tip" data-cart-tip hidden><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg> Abholservice: Mit „+“ stellen Sie sich Ihre Abholung zusammen – bestellt wird telefonisch, abgeholt bei uns im Restaurant. Die Nummern sind dieselben wie auf der Karte im Restaurant.</p>
           </header>
 
           <!-- Suche: wird per JavaScript eingeblendet -->
@@ -651,7 +703,7 @@
                   <p class="menu-item-desc">6 würzige Hackfleischröllchen mit Djuvec-Reis, Pommes frites und Salat mit Dressing</p>
                 </li>
                 <li class="menu-item" id="gericht-56">
-                  <div class="menu-item-head"><span class="menu-nr">56</span><span class="menu-item-name">Ćevapčići</span><span class="dots" aria-hidden="true"></span><span class="price price-ask">Preis auf Anfrage</span></div>
+                  <div class="menu-item-head"><span class="menu-nr">56</span><span class="menu-item-name">Ćevapčići</span><span class="dots" aria-hidden="true"></span><span class="price">15,90 €</span></div>
                   <p class="menu-item-desc">5 würzige Hackfleischröllchen, mit Crème fraîche überbacken, dazu Kroketten und Salat mit Dressing</p>
                 </li>
                 <li class="menu-item" id="gericht-57">
@@ -1040,7 +1092,7 @@
             <svg class="info-mark" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg>
             <ul role="list">
               <li>Speisen vor Ort mit Bedienung am Tisch</li>
-              <li>Zum Mitnehmen</li>
+              <li>Abholservice – keine Lieferung</li>
               <li>Sitzplätze im Freien</li>
               <li>Bar vor Ort</li>
             </ul>
@@ -1197,6 +1249,7 @@
           </li>
         </ul>
 
+        <div class="location-side">
         <!-- Lageplan: aus OpenStreetMap-Daten gezeichnet und lokal gespeichert – es wird kein fremder Kartendienst geladen. -->
         <figure class="map reveal">
           <div class="map-frame">
@@ -1219,6 +1272,18 @@
           </div>
           <figcaption data-i18n>Gepunktet: Fußwege von S-Bahn und Bus. Kartendaten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL)</figcaption>
         </figure>
+
+        <!-- Wegweiser: Fußwege laut Lageplan, Entfernungen nach Kroatien in Luftlinie (berechnet aus den Koordinaten) -->
+        <figure class="signpost reveal">
+          <ul class="signpost-boards" role="list">
+            <li class="board board-hr"><b>Dubrovnik</b> <span>ca. 1.080 km</span></li>
+            <li class="board board-hr"><b>Split</b> <span>ca. 920 km</span></li>
+            <li class="board"><b>Bus</b> <span>300 m</span></li>
+            <li class="board board-l"><b>S-Bahn</b> <span>600 m</span></li>
+          </ul>
+          <figcaption>Zu Fuß zu Bahn und Bus – und in Luftlinie bis an die Adria.</figcaption>
+        </figure>
+        </div>
       </div>
     </section>
 
@@ -1257,8 +1322,8 @@
             <p>Ja, das Dalmatia ist gut für Gruppen geeignet. Bitte reservieren Sie in diesem Fall vorher telefonisch.</p>
           </details>
           <details>
-            <summary><span class="faq-n" aria-hidden="true">03</span>Gibt es Essen zum Mitnehmen?</summary>
-            <p>Ja, Speisen gibt es auch zum Mitnehmen. Tipp: Stellen Sie sich mit „+“ in der Speisekarte einen Bestellzettel zusammen und rufen Sie uns dann an.</p>
+            <summary><span class="faq-n" aria-hidden="true">03</span>Kann ich Essen abholen? Liefern Sie auch?</summary>
+            <p>Abholen ja, liefern nein: Bestellen Sie telefonisch unter 06106 2789882 und holen Sie Ihr Essen bei uns im Restaurant ab. Tipp: Mit „+“ in der Speisekarte stellen Sie sich Ihre Abholung vorher zusammen.</p>
           </details>
           <details>
             <summary><span class="faq-n" aria-hidden="true">04</span>Gibt es vegetarische Gerichte?</summary>
