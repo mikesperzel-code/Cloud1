@@ -72,6 +72,9 @@ def main(argv: list[str]) -> int:
                    help="number of entries in the archive. Default 1.")
     p.add_argument("--chunk", type=parse_size, default="16M",
                    help="streaming chunk size held in memory. Default 16M.")
+    p.add_argument("--level", type=int, default=1, choices=range(0, 10), metavar="0-9",
+                   help="DEFLATE level. For all-zero payload, 1 is ~as small as 9 but "
+                        "far faster. Default 1.")
     p.add_argument("--dry-run", action="store_true",
                    help="report the expected ratio without writing a file")
     args = p.parse_args(argv)
@@ -94,7 +97,7 @@ def main(argv: list[str]) -> int:
     if not args.output:
         p.error("-o/--output is required unless --dry-run is given")
 
-    with zipfile.ZipFile(args.output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9,
+    with zipfile.ZipFile(args.output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=args.level,
                          allowZip64=True) as zf:
         for i in range(args.count):
             name = f"zeros-{i:04d}.bin" if args.count > 1 else "zeros.bin"
