@@ -455,6 +455,11 @@ const P = {
 // dieser Firmware NICHT und wird darum nicht mehr verwendet.
 const REGISTERS = [
   ["max_speed", P.BOARD_CTRL, 0x90, 2, "Max-Speed (0x90, per Scan bestätigt)", true,  1,   "km/h"],
+  // Diagnose-Kandidaten aus der Reverse-Engineering-Doku (NootNooot). Unbestätigt:
+  // rated_cap = Werks-/Regionsobergrenze (nur lesen) — clampt jedes Limit.
+  // speed_b04 = alternatives Speed-Register auf dem BLE-Board 0x04.
+  ["rated_cap", P.BOARD_CTRL, 0x48, 2, "Rated-Cap (nur lesen, Region ×0.1)", false, 0.1, "km/h"],
+  ["speed_b04", 0x04,         0x93, 2, "Speed-Limit alt (Board 0x04 / 0x93)", false, 1,   "km/h"],
   ["mode_cap_a",P.BOARD_CTRL, 0x73, 2, "Modus-Limit A (ungeklärt)",   true,  1,   ""],
   ["mode_cap_b",P.BOARD_CTRL, 0x74, 2, "Modus-Limit B (ungeklärt)",   true,  1,   ""],
   ["accel_mode",P.BOARD_CTRL, 0x7A, 2, "Beschleunigungsprofil",       true,  1,   ""],

@@ -101,6 +101,25 @@ REGISTERS: dict[str, Reg] = {
     # NOTE: the capture-derived ctrl 0xF1 does NOT answer on DRV 1.8.2, so it is
     # not used. ctrl 0xBC (read, x0.1) belongs to the G3 (VCU+MCU) and is not a
     # G2 register — left out on purpose.
+    # Diagnostic candidates from NootNooot's segway-ninebot-ble RE docs
+    # (theoretical, never hardware-verified). rated_cap is said to be the
+    # read-only factory/region ceiling that clamps any limiter write; speed_b04
+    # is an alternative speed register on the BLE board 0x04.
+    "rated_cap": Reg(
+        BOARD_CTRL, 0x48, 2, "Rated cap (read-only, region)",
+        "Per NootNooot: effective speed = min(rated, limit). This factory/region "
+        "cap is NOT writable over BLE and clamps any limiter write — the likely "
+        "reason a limiter change reverts. Read it: if it equals your cap, BLE "
+        "cannot raise the speed without a region/flash change.",
+        confirmed=False, scale=0.1, unit="km/h",
+    ),
+    "speed_b04": Reg(
+        0x04, 0x93, 2, "Speed limit (alt: board 0x04, reg 0x93)",
+        "NootNooot's docs put the speed lock at reg 0x93 on BLE board 0x04 "
+        "(whole km/h), not 0x90 on 0x20. Unverified against hardware — our live "
+        "scan matched 0x90 on 0x20 to the app, so test this only as an alternative.",
+        confirmed=False, scale=1.0, unit="km/h",
+    ),
     "mode_cap_a": Reg(
         BOARD_CTRL, 0x73, 2, "Mode speed cap A (unconfirmed meaning)",
         "Read 20000 on a live unit. Likely a per-mode cap but the scaling is "
