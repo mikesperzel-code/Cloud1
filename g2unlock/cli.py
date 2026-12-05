@@ -143,7 +143,8 @@ async def _confirmed_write(c: G2Client, board: int, addr: int, data: bytes,
         if input("  Proceed with write? [y/N] ").strip().lower() != "y":
             print("  Aborted.")
             return
-    await c.write_register(board, addr, data)
+    ack = await c.write_register_ack(board, addr, data)
+    print(f"  write ack    : {'0x05 ' + ack.data.hex() if ack else 'none (no WRITE_RESP)'}")
     try:
         back = await c.read_register(board, addr, readback_size)
         print(f"  read-back    : {back.hex()}  ({P.parse_u16_le(back) if readback_size == 2 else int.from_bytes(back,'little')})")

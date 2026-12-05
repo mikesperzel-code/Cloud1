@@ -182,6 +182,11 @@ def build_write_nr(target: int, addr: int, data: bytes, gen2: bool = True) -> by
     return build_frame(target, CMD_WRITE_NR, addr, data, gen2=gen2)
 
 
+def build_write(target: int, addr: int, data: bytes, gen2: bool = True) -> bytes:
+    """Write WITH response (cmd 0x02) — the ESC replies with a WRITE_RESP."""
+    return build_frame(target, CMD_WRITE, addr, data, gen2=gen2)
+
+
 def build_pre_comm(ble_board: int = BOARD_BLE, gen2: bool = True) -> bytes:
     return build_frame(ble_board, CMD_PRE_COMM, 0x00, b"", gen2=gen2)
 

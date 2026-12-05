@@ -112,6 +112,10 @@ class MockESC:
         if cmd == P.CMD_WRITE_NR:
             self.registers[(target, index)] = bytes(data)
             return None  # write-no-response
+        if cmd == P.CMD_WRITE:  # write-with-response
+            self.registers[(target, index)] = bytes(data)
+            rc = self._mk(self.password, self.auth, sn=True)
+            return rc.encrypt(_dev_frame(target, P.CMD_WRITE_RESP, index, b"\x01"))
         raise AssertionError(f"mock: unexpected cmd 0x{cmd:02X}")
 
 
@@ -200,6 +204,20 @@ def test_handshake_falls_back_to_0x21(tmp_path, monkeypatch):
         await c.handshake()
         assert c.ble_board == 0x21
         assert await c.read_register(P.BOARD_CTRL, 0xF1, 2) == P.u16_le(25)
+
+    asyncio.run(run())
+
+
+def test_write_ack_applies_and_confirms(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    dev = MockESC("NB1234567890ABCD")
+    c = _client_with(dev)
+
+    async def run():
+        await c.handshake()
+        ack = await c.write_register_ack(P.BOARD_CTRL, 0x90, P.u16_le(25))
+        assert ack is not None and ack.cmd == P.CMD_WRITE_RESP
+        assert await c.read_register(P.BOARD_CTRL, 0x90, 2) == P.u16_le(25)
 
     asyncio.run(run())
 

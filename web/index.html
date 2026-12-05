@@ -212,7 +212,7 @@ const P = {
   NB_NOTIFY:      "6e400004-0000-0000-006e-696e65626f74",
   SYNC1: 0x5a, SYNC2: 0xa5, SRC_PHONE: 0x3e,
   BOARD_CTRL: 0x20, BOARD_BLE: 0x21, BOARD_BMS: 0x22,
-  CMD_READ: 0x01, CMD_WRITE_NR: 0x03, CMD_READ_RESP: 0x04,
+  CMD_READ: 0x01, CMD_WRITE: 0x02, CMD_WRITE_NR: 0x03, CMD_READ_RESP: 0x04, CMD_WRITE_RESP: 0x05,
   CMD_PRE_COMM: 0x5b, CMD_SET_PWD: 0x5c, CMD_AUTH: 0x5d,
 };
 
@@ -391,6 +391,23 @@ class Client {
   }
   async writeRegister(board, addr, data) { await this.send(buildFrame(board, P.CMD_WRITE_NR, addr, data)); await sleep(200); }
 
+  // Write WITH response (cmd 0x02): the ESC replies with a WRITE_RESP (0x05)
+  // frame ("Write OK" / rejected). This is what sw-unlock uses for the Max G2
+  // speed register — some firmware ignores the no-response 0x03 write but
+  // honours 0x02. Returns the response frame, or null if none arrived.
+  async writeRegisterAck(board, addr, data, timeout = 3000) {
+    this.drainQueue();
+    await this.send(buildFrame(board, P.CMD_WRITE, addr, data));
+    const deadline = Date.now() + timeout;
+    while (Date.now() < deadline) {
+      let r;
+      try { r = await this.recvFrame(Math.max(40, deadline - Date.now())); }
+      catch (e) { return null; }
+      if (r && r.cmd === P.CMD_WRITE_RESP) return r;   // {index, data}
+    }
+    return null;
+  }
+
   // Read one address with a short timeout; returns the data bytes or null if
   // the ESC does not answer. Validates that the reply echoes this address
   // (index == addr) so a late frame can't be mis-attributed during a scan.
@@ -528,16 +545,18 @@ $("btnSetSpeed").onclick = async () => {
   if (!(target > 0 && target <= 120)) { st.textContent = "Geschwindigkeit muss zwischen 1 und 120 km/h liegen."; return; }
   if (target > 45 && !confirm(`${target} km/h ist ungewöhnlich hoch und kann die sicheren Grenzen des Rollers überschreiten. Trotzdem fortfahren?`)) { st.textContent = "Abgebrochen."; return; }
   const data = u16le(target);
-  const frame = buildFrame(P.BOARD_CTRL, P.CMD_WRITE_NR, 0x90, data);
+  const frame = buildFrame(P.BOARD_CTRL, P.CMD_WRITE, 0x90, data);   // 0x02 = mit Antwort
   try {
     const current = await readSpeed(); $("curSpeed").textContent = current + " km/h";
     st.innerHTML = `Frame: <span class="mono">${NB.hex(frame)}</span> — aktuell ${current} km/h → ${target} km/h`;
     if ($("dryrun").checked) { log(`[Testlauf] würde senden: ${NB.hex(frame)}`); st.innerHTML += " <b>[Testlauf — nichts gesendet]</b>"; return; }
     if (!confirm(`Max-Speed von ${current} auf ${target} km/h setzen?\nDas kann die Straßenzulassung aufheben.`)) { st.textContent = "Abgebrochen."; return; }
-    await client.writeRegister(P.BOARD_CTRL, 0x90, data);
+    const ack = await client.writeRegisterAck(P.BOARD_CTRL, 0x90, data);
+    log(ack ? `Controller-Bestätigung (0x05): ${NB.hex(ack.data)}` : "Keine Schreib-Bestätigung erhalten.");
     await sleep(300);
     const back = await readSpeed(); $("curSpeed").textContent = back + " km/h";
-    st.innerHTML = `Geschrieben. Rücklesen: <b>${back} km/h</b>${back === target ? " ✓" : " (unverändert — ESC hat den Schreibvorgang evtl. abgelehnt)"}`;
+    st.innerHTML = `Geschrieben (${ack ? "bestätigt" : "ohne Bestätigung"}). Rücklesen: <b>${back} km/h</b>`
+      + (back === target ? " ✓" : " (unverändert — ESC hat den Schreibvorgang abgelehnt)");
   } catch (e) { st.textContent = "Fehler: " + e.message; }
 };
 
@@ -561,12 +580,13 @@ $("btnWriteReg").onclick = async () => {
     const [board, addr] = readExpertTarget();
     const data = parseHex($("rData").value);
     if (!data.length || data.length > 32) throw new Error("Daten müssen 1..32 Bytes sein");
-    const frame = buildFrame(board, P.CMD_WRITE_NR, addr, data);
+    const frame = buildFrame(board, P.CMD_WRITE, addr, data);   // 0x02 = mit Antwort
     if ($("dryrun").checked) { $("regStatus").textContent = `[Testlauf] ${NB.hex(frame)}`; log(`[Testlauf] würde senden: ${NB.hex(frame)}`); return; }
     if (!confirm(`In 0x${board.toString(16)}:0x${addr.toString(16)} schreiben: ${NB.hex(data)} ?`)) return;
-    await client.writeRegister(board, addr, data);
+    const ack = await client.writeRegisterAck(board, addr, data);
+    log(ack ? `Controller-Bestätigung (0x05): ${NB.hex(ack.data)}` : "Keine Schreib-Bestätigung erhalten.");
     const back = await client.readRegister(board, addr, data.length || 2);
-    $("regStatus").textContent = `geschrieben; Rücklesen: ${NB.hex(back)}`;
+    $("regStatus").textContent = `geschrieben (${ack ? "bestätigt" : "ohne Bestätigung"}); Rücklesen: ${NB.hex(back)}`;
   } catch (e) { $("regStatus").textContent = e.message; }
 };
 $("btnClearLog").onclick = () => { $("log").textContent = ""; };

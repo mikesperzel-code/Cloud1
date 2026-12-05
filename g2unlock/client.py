@@ -267,3 +267,24 @@ class G2Client:
         """Write-no-response. Caller should read back to confirm effect."""
         await self._send(P.build_write_nr(board, addr, data, self.gen2))
         await asyncio.sleep(0.2)
+
+    async def write_register_ack(self, board: int, addr: int, data: bytes,
+                                 timeout: float = 3.0) -> P.Frame | None:
+        """Write WITH response (cmd 0x02). Returns the WRITE_RESP frame or None.
+
+        Some firmware ignores the no-response 0x03 write on protected registers
+        (e.g. the Max G2 speed register) but honours the 0x02 write. Always read
+        back afterwards to confirm the value actually changed.
+        """
+        self._tx.drain_queue()
+        await self._send(P.build_write(board, addr, data, self.gen2))
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + timeout
+        while loop.time() < deadline:
+            try:
+                r = await self._recv(timeout=max(0.05, deadline - loop.time()))
+            except (TimeoutError, asyncio.TimeoutError):
+                return None
+            if r and r.cmd == P.CMD_WRITE_RESP:
+                return r
+        return None
