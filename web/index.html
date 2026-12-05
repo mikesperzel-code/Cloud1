@@ -285,9 +285,11 @@ class Client {
   async send(plaintext) {
     const data = this.crypto.encrypt(plaintext);
     log(`TX → ${NB.hex(data)}`, true);
+    const canNR = this.writeCh.properties && this.writeCh.properties.writeWithoutResponse
+      && typeof this.writeCh.writeValueWithoutResponse === "function";
     for (let off = 0; off < data.length; off += 20) {
       const chunk = data.subarray(off, off + 20);
-      if (this.writeCh.writeValueWithoutResponse) await this.writeCh.writeValueWithoutResponse(chunk);
+      if (canNR) await this.writeCh.writeValueWithoutResponse(chunk);
       else await this.writeCh.writeValue(chunk);
       if (off + 20 < data.length) await sleep(12);
     }
