@@ -143,7 +143,7 @@
     <h2>3 · Geschwindigkeit</h2>
     <div class="row">
       <div>
-        <label>Aktuelle Obergrenze (0x20:0xF1)</label>
+        <label>Aktuelle Obergrenze (0x20:0x90)</label>
         <div class="mono" id="curSpeed">—</div>
       </div>
       <div>
@@ -449,11 +449,12 @@ const P = {
   CMD_PRE_COMM: 0x5b, CMD_SET_PWD: 0x5c, CMD_AUTH: 0x5d,
 };
 
-// Nur Max G2 (einzelne DRV-Steuerung). Die Register 0x90/0xBC der
-// dxrkware/sw-unlock-Seite gehören zum G3 (VCU+MCU) und sind hier bewusst
-// NICHT enthalten, damit am G2 nie an die falsche Stelle geschrieben wird.
+// Nur Max G2 (einzelne DRV-Steuerung). Speed-Register = ctrl 0x90: per
+// Live-Scan auf DRV 1.8.2 bestätigt (las 20, deckte sich mit dem 20-km/h-Limit
+// der Segway-App). Das aus dem alten Mitschnitt stammende 0xF1 antwortet auf
+// dieser Firmware NICHT und wird darum nicht mehr verwendet.
 const REGISTERS = [
-  ["max_speed", P.BOARD_CTRL, 0xF1, 2, "Max-Speed (App-Einstellung)", true,  1,   "km/h"],
+  ["max_speed", P.BOARD_CTRL, 0x90, 2, "Max-Speed (0x90, per Scan bestätigt)", true,  1,   "km/h"],
   ["mode_cap_a",P.BOARD_CTRL, 0x73, 2, "Modus-Limit A (ungeklärt)",   true,  1,   ""],
   ["mode_cap_b",P.BOARD_CTRL, 0x74, 2, "Modus-Limit B (ungeklärt)",   true,  1,   ""],
   ["accel_mode",P.BOARD_CTRL, 0x7A, 2, "Beschleunigungsprofil",       true,  1,   ""],
@@ -751,7 +752,7 @@ $("btnScan").onclick = async () => {
   }
 };
 
-async function readSpeed() { const d = await client.readRegister(P.BOARD_CTRL, 0xF1, 2); return u16(d); }
+async function readSpeed() { const d = await client.readRegister(P.BOARD_CTRL, 0x90, 2); return u16(d); }
 $("btnGetSpeed").onclick = async () => { try { const v = await readSpeed(); $("curSpeed").textContent = v + " km/h"; } catch (e) { $("speedStatus").textContent = e.message; } };
 
 $("btnSetSpeed").onclick = async () => {
@@ -760,13 +761,13 @@ $("btnSetSpeed").onclick = async () => {
   if (!(target > 0 && target <= 120)) { st.textContent = "Geschwindigkeit muss zwischen 1 und 120 km/h liegen."; return; }
   if (target > 45 && !confirm(`${target} km/h ist ungewöhnlich hoch und kann die sicheren Grenzen des Rollers überschreiten. Trotzdem fortfahren?`)) { st.textContent = "Abgebrochen."; return; }
   const data = u16le(target);
-  const frame = buildFrame(P.BOARD_CTRL, P.CMD_WRITE_NR, 0xF1, data);
+  const frame = buildFrame(P.BOARD_CTRL, P.CMD_WRITE_NR, 0x90, data);
   try {
     const current = await readSpeed(); $("curSpeed").textContent = current + " km/h";
     st.innerHTML = `Frame: <span class="mono">${NB.hex(frame)}</span> — aktuell ${current} km/h → ${target} km/h`;
     if ($("dryrun").checked) { log(`[Testlauf] würde senden: ${NB.hex(frame)}`); st.innerHTML += " <b>[Testlauf — nichts gesendet]</b>"; return; }
     if (!confirm(`Max-Speed von ${current} auf ${target} km/h setzen?\nDas kann die Straßenzulassung aufheben.`)) { st.textContent = "Abgebrochen."; return; }
-    await client.writeRegister(P.BOARD_CTRL, 0xF1, data);
+    await client.writeRegister(P.BOARD_CTRL, 0x90, data);
     await sleep(300);
     const back = await readSpeed(); $("curSpeed").textContent = back + " km/h";
     st.innerHTML = `Geschrieben. Rücklesen: <b>${back} km/h</b>${back === target ? " ✓" : " (unverändert — ESC hat den Schreibvorgang evtl. abgelehnt)"}`;

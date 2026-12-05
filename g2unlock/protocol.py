@@ -91,17 +91,16 @@ class Reg:
 REGISTERS: dict[str, Reg] = {
     # --- speed / unlock, controller board 0x20 ---
     "max_speed": Reg(
-        BOARD_CTRL, 0xF1, 2, "Max speed (app setting)",
-        "Read 25 on a UK/EU Max G2. This is the headline speed cap the app "
-        "shows. Writing it is the primary 'unlock' lever, but acceptance by "
-        "the ESC is UNVERIFIED — always read back.",
+        BOARD_CTRL, 0x90, 2, "Max speed (app setting)",
+        "Confirmed by a live register scan on a Max G2 (DRV 1.8.2): read 20, "
+        "matching the 20 km/h cap shown in the Segway app. Whole km/h. This is "
+        "the primary 'unlock' lever — always read back to confirm the ESC "
+        "accepted the write.",
         confirmed=True, writable=True, scale=1.0, unit="km/h",
     ),
-    # NOTE: ctrl registers 0x90 (write) / 0xBC (read, x0.1) used by the
-    # dxrkware/sw-unlock site are for the *G3* (VCU + MCU architecture), NOT
-    # the Max G2. The G2 is a single DRV controller and uses 0xF1 above. Those
-    # G3 registers are deliberately NOT included here so this tool never writes
-    # them on a G2.
+    # NOTE: the capture-derived ctrl 0xF1 does NOT answer on DRV 1.8.2, so it is
+    # not used. ctrl 0xBC (read, x0.1) belongs to the G3 (VCU+MCU) and is not a
+    # G2 register — left out on purpose.
     "mode_cap_a": Reg(
         BOARD_CTRL, 0x73, 2, "Mode speed cap A (unconfirmed meaning)",
         "Read 20000 on a live unit. Likely a per-mode cap but the scaling is "
