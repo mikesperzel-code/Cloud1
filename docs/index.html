@@ -86,11 +86,18 @@
     </div>
     <div class="hint">Die Seriennummer ist der Verschlüsselungsschlüssel. Normalerweise ist
       das der angezeigte Gerätename — nur überschreiben, wenn die Kopplung scheitert.</div>
+    <div class="checkrow">
+      <input type="checkbox" id="repair">
+      <label for="repair" style="margin:0">Neu koppeln erzwingen (überschreibt das gespeicherte Passwort — Power-Knopf nötig)</label>
+    </div>
     <div style="margin-top:14px" class="row">
       <button class="primary" id="btnConnect">Verbinden &amp; koppeln</button>
       <button id="btnDisconnect" disabled>Trennen</button>
+      <button id="btnForget">Kopplung vergessen</button>
     </div>
     <div class="status" id="connStatus">Nicht verbunden. <span class="pill off">offline</span></div>
+    <div class="hint">Das Kopplungs-Passwort wird nur lokal in deinem Browser gespeichert
+      (localStorage), damit du dich später ohne erneuten Knopfdruck verbinden kannst.</div>
   </section>
 
   <section>
@@ -456,6 +463,7 @@ class Client {
     this.device = await navigator.bluetooth.requestDevice(opts);
     this.serial = serialOverride || this.device.name;
     if (!this.serial) throw new Error("Kein Gerätename/Serial — bitte manuell eintragen.");
+    this.storageKey = this.serial;
     log(`Gerät: ${this.device.name || "(?)"}  → Serial/Key: ${this.serial}`);
     this.device.addEventListener("gattserverdisconnected", () => onDisconnected());
     const gatt = await this.device.gatt.connect();
@@ -519,9 +527,15 @@ class Client {
   }
   async recvFrame(timeout) { const raw = await this.recv(timeout); const [pt, rc] = this.crypto.decrypt(raw); if (rc) log(`  (Integrität rc=${rc})`, true); return parseFrame(pt); }
 
-  async handshake(onPress) {
+  async handshake(onPress, repair = false) {
     const serial = NB.strBytes(this.serial);
     const c = this.crypto;
+
+    // Reuse a locally-saved pairing password if we have one.
+    let password = null;
+    const savedHex = loadPw(this.storageKey);
+    if (savedHex) { try { password = NB.fromHex(savedHex); log("Gespeicherte Kopplung geladen."); } catch (e) {} }
+
     c.resetSn(); await c.setKey(serial, NB.FW_DATA);
     this.drainQueue();
     await this.send(buildFrame(this.bleBoard, P.CMD_PRE_COMM, 0, new Uint8Array()));
@@ -530,11 +544,11 @@ class Client {
       throw new Error("PRE_COMM abgelehnt — falsche Serial, V3Auth-Gerät (nicht unterstützt) oder app-gebundenes Gerät.");
     const auth = r.data.slice(0, 16), sn = r.data.slice(16, 30);
     const hasStored = r.index !== 0;
-    log(`PRE_COMM ok (gespeicherte Kopplung: ${hasStored}).`);
+    log(`PRE_COMM ok (gespeicherte Kopplung am Roller: ${hasStored}).`);
     c.setAuthParam(auth); c.startSn();
 
-    let password = null;
-    if (!hasStored) {
+    const needPair = repair || !hasStored;
+    if (needPair) {
       await c.setKey(serial, auth);
       password = await NB.generatePassword(auth);
       onPress && onPress();
@@ -545,16 +559,19 @@ class Client {
         catch (e) {}
       }
       if (!paired) throw new Error("Kopplung abgelaufen — Power-Knopf nicht rechtzeitig bestätigt.");
-      log("SET_PWD akzeptiert (Knopfdruck bestätigt).");
+      savePw(this.storageKey, NB.hex(password));
+      log("SET_PWD akzeptiert (Knopfdruck bestätigt); Kopplung gespeichert.");
+    } else if (!password) {
+      throw new Error("Roller ist bereits gekoppelt, aber kein gespeichertes Passwort vorhanden (evtl. mit der Segway-App oder einem anderen Gerät gekoppelt). Häkchen „Neu koppeln erzwingen“ setzen und erneut verbinden (Power-Knopf).");
     }
-    for (const key1 of [password, serial]) {
-      if (!key1) continue;
+
+    for (const key1 of [password, serial].filter(Boolean)) {
       await c.setKey(key1, auth);
       await this.send(buildFrame(this.bleBoard, P.CMD_AUTH, 0, sn.subarray(0, 14)));
       try { const ra = await this.recvFrame(3000); if (ra && ra.cmd === P.CMD_AUTH && ra.index === 1) { await c.setKey(password || serial, auth); log(`AUTH ok — Sitzung aktiv (SN ${new TextDecoder().decode(sn)}).`); return; } }
       catch (e) {}
     }
-    throw new Error("AUTH mit allen Schlüsseln fehlgeschlagen.");
+    throw new Error("AUTH fehlgeschlagen. Falls der Roller anderswo gekoppelt wurde: „Neu koppeln erzwingen“ aktivieren.");
   }
 
   async readRegister(board, addr, len) {
@@ -573,6 +590,21 @@ class Client {
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 let client = null;
+
+// Pairing-password persistence (local only). Keyed by the scooter serial.
+const PW_PREFIX = "g2pw:";
+const savePw = (k, hex) => { try { localStorage.setItem(PW_PREFIX + k, hex); } catch (e) {} };
+const loadPw = (k) => { try { return localStorage.getItem(PW_PREFIX + k); } catch (e) { return null; } };
+const forgetPw = (k) => { try { localStorage.removeItem(PW_PREFIX + k); } catch (e) {} };
+
+// 0x-aware integer parse (mirrors Python int(x, 0)); NaN on bad input.
+const parseNum = (s) => { s = (s || "").trim(); return /^0x/i.test(s) ? parseInt(s, 16) : parseInt(s, 10); };
+// Strict hex -> bytes; throws on non-hex or odd length.
+function parseHex(s) {
+  s = (s || "").replace(/\s/g, "");
+  if (!/^[0-9a-fA-F]*$/.test(s) || s.length % 2) throw new Error("ungültige Hex-Daten");
+  return NB.fromHex(s);
+}
 
 function log(msg, verbose) {
   const el = $("log");
@@ -594,11 +626,18 @@ $("btnConnect").onclick = async () => {
     client = new Client();
     $("connStatus").textContent = "Verbinde…";
     await client.connect($("namefilter").value.trim() || null, $("serial").value.trim() || null);
-    await client.handshake(() => { $("connStatus").innerHTML = '<b style="color:var(--warn)">⚡ Jetzt den Power-Knopf am Roller drücken!</b>'; });
+    await client.handshake(() => { $("connStatus").innerHTML = '<b style="color:var(--warn)">⚡ Jetzt den Power-Knopf am Roller drücken!</b>'; }, $("repair").checked);
     setConnected(true);
   } catch (e) { log("Fehler: " + e.message); $("connStatus").innerHTML = `Fehlgeschlagen: ${e.message} <span class="pill off">offline</span>`; try { await client.disconnect(); } catch (x) {} }
 };
-$("btnDisconnect").onclick = async () => { await client.disconnect(); };
+$("btnDisconnect").onclick = async () => { try { await client.disconnect(); } catch (e) {} };
+$("btnForget").onclick = () => {
+  const key = (client && client.serial) || $("serial").value.trim();
+  if (!key) { alert("Keine Seriennummer bekannt — zuerst verbinden oder Serial eintragen."); return; }
+  forgetPw(key);
+  log(`Gespeicherte Kopplung für „${key}“ gelöscht.`);
+  alert(`Kopplung für „${key}“ gelöscht. Bei der nächsten Verbindung ggf. „Neu koppeln erzwingen“ nutzen.`);
+};
 
 $("btnDiagnose").onclick = async () => {
   const tb = $("diagTable").querySelector("tbody"); tb.innerHTML = ""; $("diagTable").style.display = "table";
@@ -620,10 +659,12 @@ async function readSpeed() { const d = await client.readRegister(P.BOARD_CTRL, 0
 $("btnGetSpeed").onclick = async () => { try { const v = await readSpeed(); $("curSpeed").textContent = v + " km/h"; } catch (e) { $("speedStatus").textContent = e.message; } };
 
 $("btnSetSpeed").onclick = async () => {
+  const st = $("speedStatus");
   const target = parseInt($("newSpeed").value, 10);
+  if (!(target > 0 && target <= 120)) { st.textContent = "Geschwindigkeit muss zwischen 1 und 120 km/h liegen."; return; }
+  if (target > 45 && !confirm(`${target} km/h ist ungewöhnlich hoch und kann die sicheren Grenzen des Rollers überschreiten. Trotzdem fortfahren?`)) { st.textContent = "Abgebrochen."; return; }
   const data = u16le(target);
   const frame = buildFrame(P.BOARD_CTRL, P.CMD_WRITE_NR, 0xF1, data);
-  const st = $("speedStatus");
   try {
     const current = await readSpeed(); $("curSpeed").textContent = current + " km/h";
     st.innerHTML = `Frame: <span class="mono">${NB.hex(frame)}</span> — aktuell ${current} km/h → ${target} km/h`;
@@ -636,20 +677,26 @@ $("btnSetSpeed").onclick = async () => {
   } catch (e) { st.textContent = "Fehler: " + e.message; }
 };
 
+function readExpertTarget() {
+  const board = parseNum($("rBoard").value), addr = parseNum($("rAddr").value);
+  if (Number.isNaN(board) || board < 0 || board > 255) throw new Error("ungültiges Board (0..255, z. B. 0x20)");
+  if (Number.isNaN(addr) || addr < 0 || addr > 255) throw new Error("ungültige Adresse (0..255, z. B. 0xF1)");
+  return [board, addr];
+}
 $("btnReadReg").onclick = async () => {
   try {
-    const board = parseInt($("rBoard").value, 16) || parseInt($("rBoard").value);
-    const addr = parseInt($("rAddr").value, 16) || parseInt($("rAddr").value);
-    const len = parseInt($("rLen").value, 10);
+    const [board, addr] = readExpertTarget();
+    let len = parseInt($("rLen").value, 10);
+    if (!(len >= 1 && len <= 32)) throw new Error("Länge muss 1..32 sein");
     const d = await client.readRegister(board, addr, len);
     $("regStatus").textContent = `0x${board.toString(16)}:0x${addr.toString(16)} = ${NB.hex(d)}  (u16le=${d.length >= 2 ? u16(d) : d[0]})`;
   } catch (e) { $("regStatus").textContent = e.message; }
 };
 $("btnWriteReg").onclick = async () => {
   try {
-    const board = parseInt($("rBoard").value, 16) || parseInt($("rBoard").value);
-    const addr = parseInt($("rAddr").value, 16) || parseInt($("rAddr").value);
-    const data = NB.fromHex($("rData").value.replace(/\s/g, ""));
+    const [board, addr] = readExpertTarget();
+    const data = parseHex($("rData").value);
+    if (!data.length || data.length > 32) throw new Error("Daten müssen 1..32 Bytes sein");
     const frame = buildFrame(board, P.CMD_WRITE_NR, addr, data);
     if ($("dryrun").checked) { $("regStatus").textContent = `[Testlauf] ${NB.hex(frame)}`; log(`[Testlauf] würde senden: ${NB.hex(frame)}`); return; }
     if (!confirm(`In 0x${board.toString(16)}:0x${addr.toString(16)} schreiben: ${NB.hex(data)} ?`)) return;

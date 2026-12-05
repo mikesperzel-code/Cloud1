@@ -58,13 +58,27 @@ g2unlock -a <MAC> read-reg  0x20 0x73
 g2unlock -a <MAC> write-reg 0x20 0xF1 1e00    # 0x001e = 30, little-endian
 ```
 
-### Pairing (the power-button press)
+### Pairing (the power-button press) and reconnecting
 
-The first time a given phone/host pairs, the scooter requires the Encryption2
+The first time a given host pairs, the scooter requires the Encryption2
 `SET_PWD` step to be confirmed by a **physical press of the power button** while
-the tool retries for ~60 s. After that the session is authenticated for as long
-as you stay connected. If you already extracted a stored pairing password, pass
-it with `--password <hex>` to skip the button press.
+the tool retries for ~60 s. That password is then **saved** (CLI: `0600` file in
+your config dir; web: `localStorage`) and reused automatically next time — no
+button press needed.
+
+- `--repair` forces a fresh pairing (rewrites the stored password; needs a
+  button press). Use it if the scooter was re-paired elsewhere, e.g. with the
+  Segway app. In the web UI this is the **„Neu koppeln erzwingen"** checkbox.
+- `g2unlock -a <MAC> forget` deletes the saved pairing for that address
+  (web UI: **„Kopplung vergessen"**).
+- `--password <hex>` supplies a known password directly.
+
+### Safety limits
+
+`set-speed` refuses values ≤ 0 or above 45 km/h unless you pass `--force`
+(the Max G2 motor tops out around there — a bigger number is almost always a
+typo). Every write still prints the exact frame, asks for confirmation, and
+reads the value back. The web UI applies the same checks.
 
 ### If the handshake is rejected
 

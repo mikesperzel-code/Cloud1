@@ -6,7 +6,10 @@ then read/write registers over the authenticated session.
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
+import os
+import stat
 
 from bleak import BleakClient
 
@@ -19,6 +22,63 @@ log = logging.getLogger("g2unlock.client")
 
 class HandshakeError(RuntimeError):
     pass
+
+
+# --------------------------------------------------------------------------
+# Pairing-password persistence
+#
+# The scooter stores the random password registered at first pairing; without
+# it, later sessions cannot authenticate. We keep it in a 0600 file in the
+# user config dir, keyed by BLE address. This file is a secret.
+# --------------------------------------------------------------------------
+
+def _pairing_path() -> str:
+    base = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
+    d = os.path.join(base, "g2unlock")
+    os.makedirs(d, exist_ok=True)
+    return os.path.join(d, "pairings.json")
+
+
+def _load_pairings() -> dict:
+    try:
+        with open(_pairing_path(), "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_pairing(address: str, pwd_hex: str) -> None:
+    path = _pairing_path()
+    data = _load_pairings()
+    data[address.upper()] = pwd_hex
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    os.replace(tmp, path)
+    try:
+        os.chmod(path, stat.S_IRUSR | stat.S_IWUSR)  # 0600
+    except OSError:
+        pass
+
+
+def load_pairing(address: str) -> bytes | None:
+    hexpwd = _load_pairings().get(address.upper())
+    if not hexpwd:
+        return None
+    try:
+        return bytes.fromhex(hexpwd)
+    except ValueError:
+        return None
+
+
+def forget_pairing(address: str) -> bool:
+    data = _load_pairings()
+    if data.pop(address.upper(), None) is None:
+        return False
+    with open(_pairing_path(), "w", encoding="utf-8") as f:
+        json.dump(data, f)
+    return True
 
 
 class G2Client:
@@ -77,15 +137,24 @@ class G2Client:
     # -- handshake ---------------------------------------------------------
 
     async def handshake(self, pair_timeout: float = 60.0,
-                        on_press_prompt=None) -> None:
+                        on_press_prompt=None, repair: bool = False) -> None:
         """Run PRE_COMM -> (SET_PWD) -> AUTH.
 
-        If the scooter has no stored pairing yet, SET_PWD must be confirmed by
-        a physical power-button press; `on_press_prompt` (a callable) is invoked
-        once to tell the user to press it.
+        A password registered at first pairing is saved and reused. If the
+        scooter reports a stored pairing we don't hold, the caller must
+        re-pair (``repair=True``), which rewrites the password and needs a
+        physical power-button press. ``on_press_prompt`` is called once when a
+        button press is required.
         """
         serial = self.serial.encode()
         c = self._crypto
+
+        # Reuse a saved password for this device unless one was supplied.
+        if not self.password:
+            saved = load_pairing(self.address)
+            if saved:
+                self.password = saved
+                log.info("Loaded saved pairing for %s", self.address)
 
         # Phase 1: PRE_COMM (non-SN, keyed with serial + firmware secret).
         c.reset_sn()
@@ -103,21 +172,24 @@ class G2Client:
         self.auth = resp.data[:16]
         sn = resp.data[16:30]
         has_stored_pwd = resp.index != 0
-        log.info("PRE_COMM ok (stored pairing: %s)", has_stored_pwd)
+        log.info("PRE_COMM ok (stored pairing on scooter: %s)", has_stored_pwd)
 
         # Switch to SN mode for everything from here on.
         c.set_auth_param(self.auth)
         c.start_sn()
 
-        # Phase 2: SET_PWD — only if the scooter is not already paired.
-        if not has_stored_pwd:
+        # Phase 2: SET_PWD — register a password when the scooter has none, or
+        # when the caller forces a re-pair.
+        need_pair = repair or not has_stored_pwd
+        if need_pair:
             c.set_key(serial, self.auth)
             self.password = generate_password(self.auth)
             if on_press_prompt:
                 on_press_prompt()
             paired = False
-            deadline = asyncio.get_event_loop().time() + pair_timeout
-            while asyncio.get_event_loop().time() < deadline:
+            loop = asyncio.get_running_loop()
+            deadline = loop.time() + pair_timeout
+            while loop.time() < deadline:
                 await self._send(P.build_set_pwd(self.password, self.ble_board, self.gen2))
                 try:
                     r = await self._recv(timeout=1.5)
@@ -130,15 +202,19 @@ class G2Client:
                 raise HandshakeError(
                     "Pairing timed out — the power button was not confirmed in time."
                 )
-            log.info("SET_PWD accepted (button press confirmed)")
-        else:
-            # Already paired: reuse an externally supplied password if we have one.
-            self.password = self.password or serial
+            save_pairing(self.address, self.password.hex())
+            log.info("SET_PWD accepted (button press confirmed); pairing saved")
+        elif not self.password:
+            raise HandshakeError(
+                "This scooter is already paired, but no saved password was found "
+                "for it (it may have been paired with the Segway app or another "
+                "device). Re-pair with repair=True (needs a power-button press), "
+                "or supply the stored password."
+            )
 
-        # Phase 3: AUTH (PAIR). Try (password, auth) then (serial, auth).
-        for key1 in (self.password, serial):
-            if not key1:
-                continue
+        # Phase 3: AUTH (PAIR).
+        candidates = [k for k in (self.password, serial) if k]
+        for key1 in candidates:
             c.set_key(key1, self.auth)
             await self._send(P.build_auth(sn, self.ble_board, self.gen2))
             try:
@@ -150,7 +226,10 @@ class G2Client:
                 log.info("AUTH ok — session established (SN %s)",
                          sn.decode("ascii", "replace"))
                 return
-        raise HandshakeError("AUTH failed with every candidate key.")
+        raise HandshakeError(
+            "AUTH failed with every candidate key. If the scooter was paired "
+            "elsewhere, re-pair with repair=True (power-button press)."
+        )
 
     def set_stored_password(self, password: bytes) -> None:
         """Provide a previously-registered 16-byte password (skips button press)."""
@@ -168,8 +247,7 @@ class G2Client:
 
     async def read_reg(self, reg: P.Reg) -> int:
         data = await self.read_register(reg.board, reg.addr, reg.size)
-        signed = reg.name.lower().startswith("current")
-        return P.parse_u16_le(data, signed=signed) if reg.size == 2 else int.from_bytes(data, "little")
+        return P.parse_u16_le(data, signed=reg.signed) if reg.size == 2 else int.from_bytes(data, "little")
 
     async def write_register(self, board: int, addr: int, data: bytes) -> None:
         """Write-no-response. Caller should read back to confirm effect."""

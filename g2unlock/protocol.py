@@ -76,6 +76,7 @@ class Reg:
     writable: bool = False
     scale: float = 1.0   # value * scale = engineering units
     unit: str = ""
+    signed: bool = False  # interpret a 2-byte value as signed
 
 
 # Registers relevant to "unlocking" / speed on the Max G2.
@@ -113,7 +114,7 @@ REGISTERS: dict[str, Reg] = {
     "cur_speed": Reg(
         BOARD_CTRL, 0x26, 2, "Current speed",
         "Signed, 0.1 km/h units.",
-        confirmed=True, scale=0.1, unit="km/h",
+        confirmed=True, scale=0.1, unit="km/h", signed=True,
     ),
     "ble_fw": Reg(
         BOARD_CTRL, 0x68, 2, "BLE firmware version",

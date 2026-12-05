@@ -22,11 +22,15 @@ import logging
 import sys
 
 from . import protocol as P
-from .client import G2Client, HandshakeError
+from .client import G2Client, HandshakeError, forget_pairing
 from .crypto import FW_DATA, ZERO16, NbCrypto
 from .transport import scan as ble_scan
 
 log = logging.getLogger("g2unlock")
+
+# Above this, set-speed refuses without --force. The Max G2 motor tops out
+# around here anyway; a larger value is almost always a typo.
+SAFE_MAX_KMH = 45
 
 
 def _press_prompt() -> None:
@@ -43,8 +47,39 @@ async def _connect(args) -> G2Client:
     await c.__aenter__()
     if args.password:
         c.set_stored_password(bytes.fromhex(args.password))
-    await c.handshake(on_press_prompt=_press_prompt)
+    await c.handshake(on_press_prompt=_press_prompt, repair=args.repair)
     return c
+
+
+def _hexint(s: str) -> int:
+    try:
+        return int(s, 0)
+    except (ValueError, TypeError):
+        raise argparse.ArgumentTypeError(f"not a number: {s!r} (use decimal or 0x hex)")
+
+
+def _hexbytes(s: str) -> bytes:
+    try:
+        b = bytes.fromhex(s.replace(" ", ""))
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not hex: {s!r} (even number of hex digits)")
+    if not b or len(b) > 32:
+        raise argparse.ArgumentTypeError("data must be 1..32 bytes")
+    return b
+
+
+def _validate_args(args) -> str | None:
+    """Pre-flight checks that need no device, so we reject before scanning."""
+    if args.command == "set-speed":
+        if args.speed <= 0 or args.speed > 120:
+            return "Refusing: speed must be between 1 and 120 km/h."
+        if args.speed > SAFE_MAX_KMH and not args.force:
+            return (f"Refusing: {args.speed} km/h is unusually high and may exceed the "
+                    f"scooter's safe limits (max without override: {SAFE_MAX_KMH}). "
+                    "Re-run with --force if you really mean it.")
+    if args.command == "read-reg" and not (1 <= args.length <= 64):
+        return "Refusing: length must be 1..64."
+    return None
 
 
 # -- commands ---------------------------------------------------------------
@@ -132,7 +167,7 @@ async def cmd_set_speed(args) -> int:
 
 
 async def cmd_read_reg(args) -> int:
-    board, addr = int(args.board, 0), int(args.addr, 0)
+    board, addr = args.board, args.addr
     c = await _connect(args)
     try:
         data = await c.read_register(board, addr, args.length)
@@ -144,8 +179,7 @@ async def cmd_read_reg(args) -> int:
 
 
 async def cmd_write_reg(args) -> int:
-    board, addr = int(args.board, 0), int(args.addr, 0)
-    data = bytes.fromhex(args.data)
+    board, addr, data = args.board, args.addr, args.data
     c = await _connect(args)
     try:
         print(f"\nGeneric register write to 0x{board:02X}:0x{addr:02X}")
@@ -190,6 +224,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--ble-board", default=hex(P.BOARD_BLE),
                    help="BLE board id for the handshake (default 0x21 for Max G2)")
     p.add_argument("--password", help="Stored 16-byte pairing password (hex) to skip button press")
+    p.add_argument("--repair", action="store_true",
+                   help="Force re-pairing (rewrites the stored password; needs a power-button press)")
+    p.add_argument("--force", action="store_true", help="Confirm an unusually high speed")
     p.add_argument("-y", "--yes", action="store_true", help="Skip write confirmation prompts")
     p.add_argument("--dry-run", action="store_true", help="Show writes but do not send")
     p.add_argument("--timeout", type=float, default=10.0, help="Scan timeout seconds")
@@ -199,10 +236,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("diagnose")
     sub.add_parser("get-speed")
     sp = sub.add_parser("set-speed"); sp.add_argument("speed", type=int)
-    rr = sub.add_parser("read-reg"); rr.add_argument("board"); rr.add_argument("addr")
+    rr = sub.add_parser("read-reg"); rr.add_argument("board", type=_hexint); rr.add_argument("addr", type=_hexint)
     rr.add_argument("-l", "--length", type=int, default=2)
-    wr = sub.add_parser("write-reg"); wr.add_argument("board"); wr.add_argument("addr")
-    wr.add_argument("data", help="hex, little-endian as the register expects")
+    wr = sub.add_parser("write-reg"); wr.add_argument("board", type=_hexint); wr.add_argument("addr", type=_hexint)
+    wr.add_argument("data", type=_hexbytes, help="hex, little-endian as the register expects")
+    sub.add_parser("forget", help="Delete the saved pairing for -a ADDRESS")
     sub.add_parser("selftest")
     return p
 
@@ -223,6 +261,19 @@ def main(argv=None) -> int:
 
     if args.command == "selftest":
         return cmd_selftest(args)
+
+    if args.command == "forget":
+        if not args.address:
+            print("forget needs -a ADDRESS.")
+            return 1
+        print("Removed saved pairing." if forget_pairing(args.address)
+              else "No saved pairing for that address.")
+        return 0
+
+    err = _validate_args(args)
+    if err:
+        print(err)
+        return 1
 
     # Commands other than scan need an address; auto-scan if missing.
     if args.command != "scan" and not args.address:
