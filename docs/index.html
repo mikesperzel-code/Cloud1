@@ -170,7 +170,7 @@
 </main>
 
 <script>
-/* ==== nbcrypto.js (inlined) ==== */
+/* --- inlined nbcrypto.js --- */
 /*
  * nbcrypto.js — Ninebot "Encryption2" (gen2) crypto for the Max G2, in the
  * browser (and Node, for testing). Byte-for-byte port of g2unlock/crypto.py.
@@ -423,6 +423,9 @@ const P = {
   CMD_PRE_COMM: 0x5b, CMD_SET_PWD: 0x5c, CMD_AUTH: 0x5d,
 };
 
+// Nur Max G2 (einzelne DRV-Steuerung). Die Register 0x90/0xBC der
+// dxrkware/sw-unlock-Seite gehören zum G3 (VCU+MCU) und sind hier bewusst
+// NICHT enthalten, damit am G2 nie an die falsche Stelle geschrieben wird.
 const REGISTERS = [
   ["max_speed", P.BOARD_CTRL, 0xF1, 2, "Max-Speed (App-Einstellung)", true,  1,   "km/h"],
   ["mode_cap_a",P.BOARD_CTRL, 0x73, 2, "Modus-Limit A (ungeklärt)",   true,  1,   ""],
@@ -453,7 +456,8 @@ function parseFrame(pt) {
 class Client {
   constructor() { this.device = null; this.writeCh = null; this.notifyCh = null;
     this._buf = new Uint8Array(0); this._frames = []; this._waiters = [];
-    this.crypto = new NB.NbCrypto(NB.FW_DATA); this.serial = null; this.bleBoard = P.BOARD_BLE; }
+    this.crypto = new NB.NbCrypto(NB.FW_DATA); this.serial = null;
+    this.authTargets = [0x04, 0x21]; this.bleBoard = this.authTargets[0]; }
 
   async connect(nameFilter, serialOverride) {
     const optionalServices = [P.NORDIC_SERVICE, P.NB_SERVICE];
@@ -538,15 +542,23 @@ class Client {
     const savedHex = loadPw(this.storageKey);
     if (savedHex) { try { password = NB.fromHex(savedHex); log("Gespeicherte Kopplung geladen."); } catch (e) {} }
 
-    c.resetSn(); await c.setKey(serial, NB.FW_DATA);
-    this.drainQueue();
-    await this.send(buildFrame(this.bleBoard, P.CMD_PRE_COMM, 0, new Uint8Array()));
-    let r = await this.recvFrame(5000);
-    if (!r || r.cmd !== P.CMD_PRE_COMM || r.data.length < 30)
-      throw new Error("PRE_COMM abgelehnt — falsche Serial, V3Auth-Gerät (nicht unterstützt) oder app-gebundenes Gerät.");
+    // Phase 1: PRE_COMM — try each candidate handshake target (0x04 then 0x21).
+    let r = null;
+    for (const target of this.authTargets) {
+      c.resetSn(); await c.setKey(serial, NB.FW_DATA);
+      this.drainQueue();
+      await this.send(buildFrame(target, P.CMD_PRE_COMM, 0, new Uint8Array()));
+      try {
+        const rr = await this.recvFrame(4000);
+        if (rr && rr.cmd === P.CMD_PRE_COMM && rr.data.length >= 30) { this.bleBoard = target; r = rr; break; }
+      } catch (e) {}
+    }
+    if (!r)
+      throw new Error("PRE_COMM auf Ziel(en) " + this.authTargets.map(t => "0x" + t.toString(16)).join(", ")
+        + " abgelehnt — falsche Serial, V3Auth- oder app-gebundenes Gerät.");
     const auth = r.data.slice(0, 16), sn = r.data.slice(16, 30);
     const hasStored = r.index !== 0;
-    log(`PRE_COMM ok (gespeicherte Kopplung am Roller: ${hasStored}).`);
+    log(`PRE_COMM ok auf Board 0x${this.bleBoard.toString(16)} (gespeicherte Kopplung am Roller: ${hasStored}).`);
     c.setAuthParam(auth); c.startSn();
 
     const needPair = repair || !hasStored;

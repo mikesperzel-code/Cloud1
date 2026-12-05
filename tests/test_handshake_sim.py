@@ -37,12 +37,14 @@ def _parse_app(pt: bytes):
 class MockESC:
     """Minimal Max G2 ESC: PRE_COMM -> SET_PWD -> AUTH -> register I/O."""
 
-    def __init__(self, serial: str, *, stored_password: bytes | None = None):
+    def __init__(self, serial: str, *, stored_password: bytes | None = None,
+                 auth_board: int = 0x04):
         self.serial = serial.encode()
         self.auth = bytes(range(0x10, 0x20))  # fixed per-session blob
         self.sn = b"SN0123456789AB"
         self.password = stored_password          # None => not yet paired
         self.has_stored = stored_password is not None
+        self.auth_board = auth_board             # board PRE_COMM is answered on
         self.registers = {
             (P.BOARD_CTRL, 0xF1): P.u16_le(25),  # max speed
             (P.BOARD_CTRL, 0x73): P.u16_le(20000),
@@ -70,6 +72,8 @@ class MockESC:
             assert rc == 0, "mock: PRE_COMM integrity failed"
             f = _parse_app(pt)
             assert f and f["cmd"] == P.CMD_PRE_COMM
+            if f["target"] != self.auth_board:
+                return None  # wrong handshake board -> no reply (client falls back)
             resp = _dev_frame(P.BOARD_BLE, P.CMD_PRE_COMM,
                               1 if self.has_stored else 0, self.auth + self.sn)
             return self._mk(self.serial, FW_DATA, sn=False).encrypt(resp)
@@ -177,6 +181,27 @@ def test_already_paired_without_saved_password_fails_clearly(tmp_path, monkeypat
     c = _client_with(dev)
     with pytest.raises(HandshakeError, match="already paired"):
         asyncio.run(c.handshake())
+
+
+def test_handshake_prefers_0x04(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    dev = MockESC("NB1234567890ABCD", auth_board=0x04)
+    c = _client_with(dev)
+    asyncio.run(c.handshake())
+    assert c.ble_board == 0x04
+
+
+def test_handshake_falls_back_to_0x21(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    dev = MockESC("NB1234567890ABCD", auth_board=0x21)  # only answers on legacy board
+    c = _client_with(dev)
+
+    async def run():
+        await c.handshake()
+        assert c.ble_board == 0x21
+        assert await c.read_register(P.BOARD_CTRL, 0xF1, 2) == P.u16_le(25)
+
+    asyncio.run(run())
 
 
 def test_repair_rewrites_password(tmp_path, monkeypatch):

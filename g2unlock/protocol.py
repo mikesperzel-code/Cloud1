@@ -59,8 +59,15 @@ CMD_AUTH = 0x5D        # handshake phase 3 (PAIR)
 # -- Max G2 board ids (hw id 131; confirmed by live capture) ----------------
 
 BOARD_CTRL = 0x20   # ESC / motor controller — speed & mode settings live here
-BOARD_BLE = 0x21    # BLE chip — handshake target, power state
+BOARD_BLE = 0x21    # BLE chip — power state, BLE firmware register reads
 BOARD_BMS = 0x22    # battery management
+
+# Encryption2 handshake target (auth layer, model-independent). The modern
+# PRE_COMM/SET_PWD/AUTH flow is answered at 0x04; 0x21 is the legacy/classic
+# plaintext target. The Smosia reference (verified against libnbcrypto) uses
+# 0x04. We try 0x04 first and fall back to 0x21 — the fallback is harmless:
+# whichever board actually answers on this G2 is kept.
+AUTH_TARGET_CANDIDATES = (0x04, 0x21)
 
 
 @dataclass(frozen=True)
@@ -90,6 +97,11 @@ REGISTERS: dict[str, Reg] = {
         "the ESC is UNVERIFIED — always read back.",
         confirmed=True, writable=True, scale=1.0, unit="km/h",
     ),
+    # NOTE: ctrl registers 0x90 (write) / 0xBC (read, x0.1) used by the
+    # dxrkware/sw-unlock site are for the *G3* (VCU + MCU architecture), NOT
+    # the Max G2. The G2 is a single DRV controller and uses 0xF1 above. Those
+    # G3 registers are deliberately NOT included here so this tool never writes
+    # them on a G2.
     "mode_cap_a": Reg(
         BOARD_CTRL, 0x73, 2, "Mode speed cap A (unconfirmed meaning)",
         "Read 20000 on a live unit. Likely a per-mode cap but the scaling is "

@@ -85,11 +85,14 @@ class G2Client:
     """Authenticated session against a Max G2 over BLE."""
 
     def __init__(self, address: str, serial: str | None = None,
-                 gen2: bool = True, ble_board: int = P.BOARD_BLE):
+                 gen2: bool = True, auth_targets=None):
         self.address = address
         self.serial = serial
         self.gen2 = gen2
-        self.ble_board = ble_board
+        # Handshake target(s) to try, in order. Default tries the Encryption2
+        # board (0x04) then the legacy one (0x21).
+        self.auth_targets = list(auth_targets) if auth_targets else list(P.AUTH_TARGET_CANDIDATES)
+        self.ble_board = self.auth_targets[0]  # set to the one that answers
         self._client: BleakClient | None = None
         self._tx: Transport | None = None
         self._crypto = NbCrypto(ecb_input=FW_DATA if gen2 else ZERO16)
@@ -157,22 +160,33 @@ class G2Client:
                 log.info("Loaded saved pairing for %s", self.address)
 
         # Phase 1: PRE_COMM (non-SN, keyed with serial + firmware secret).
-        c.reset_sn()
-        c.set_key(serial, FW_DATA)
-        self._tx.drain_queue()
-        await self._send(P.build_pre_comm(self.ble_board, self.gen2))
-        resp = await self._recv(timeout=5.0)
-        if resp is None or resp.cmd != P.CMD_PRE_COMM or len(resp.data) < 30:
+        # Try each candidate handshake target; keep the one that answers.
+        resp = None
+        for target in self.auth_targets:
+            c.reset_sn()
+            c.set_key(serial, FW_DATA)
+            self._tx.drain_queue()
+            await self._send(P.build_pre_comm(target, self.gen2))
+            try:
+                r = await self._recv(timeout=4.0)
+            except (TimeoutError, asyncio.TimeoutError):
+                r = None
+            if r and r.cmd == P.CMD_PRE_COMM and len(r.data) >= 30:
+                self.ble_board = target
+                resp = r
+                break
+        if resp is None:
             raise HandshakeError(
-                "PRE_COMM rejected. Likely causes: wrong serial, a V3Auth unit "
-                "(unsupported by this tool), or an app-bound unit that needs a "
-                "per-device key. Raw response: "
-                + (resp.data.hex() if resp else "none")
+                "PRE_COMM rejected on target(s) "
+                + ", ".join(f"0x{t:02X}" for t in self.auth_targets)
+                + ". Likely causes: wrong serial, a V3Auth unit (unsupported), "
+                "or an app-bound unit that needs a per-device key."
             )
         self.auth = resp.data[:16]
         sn = resp.data[16:30]
         has_stored_pwd = resp.index != 0
-        log.info("PRE_COMM ok (stored pairing on scooter: %s)", has_stored_pwd)
+        log.info("PRE_COMM ok on board 0x%02X (stored pairing on scooter: %s)",
+                 self.ble_board, has_stored_pwd)
 
         # Switch to SN mode for everything from here on.
         c.set_auth_param(self.auth)

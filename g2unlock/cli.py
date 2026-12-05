@@ -38,11 +38,12 @@ def _press_prompt() -> None:
 
 
 async def _connect(args) -> G2Client:
+    targets = [int(args.ble_board, 0)] if args.ble_board else None
     c = G2Client(
         address=args.address,
         serial=args.serial,
         gen2=(args.gen == "gen2"),
-        ble_board=int(args.ble_board, 0),
+        auth_targets=targets,
     )
     await c.__aenter__()
     if args.password:
@@ -221,8 +222,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-a", "--address", help="BLE MAC/UUID (skips scan)")
     p.add_argument("-s", "--serial", help="Scooter serial = advertised name (encryption key)")
     p.add_argument("--gen", choices=["gen2", "gen3"], default="gen2")
-    p.add_argument("--ble-board", default=hex(P.BOARD_BLE),
-                   help="BLE board id for the handshake (default 0x21 for Max G2)")
+    p.add_argument("--ble-board", default=None,
+                   help="Force the handshake target board (default: try 0x04 then 0x21)")
     p.add_argument("--password", help="Stored 16-byte pairing password (hex) to skip button press")
     p.add_argument("--repair", action="store_true",
                    help="Force re-pairing (rewrites the stored password; needs a power-button press)")

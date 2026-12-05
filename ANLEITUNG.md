@@ -5,14 +5,20 @@ sagt dir, ob der nächste überhaupt Sinn hat. Es kann nichts kaputtgehen, was e
 Aus-/Einschalten nicht behebt: ein abgelehnter Schreibvorgang **ändert einfach
 nichts**, und das Tool liest jeden Wert zurück, damit du es sofort siehst.
 
-## Geht das bei DRV 1.8.3?
+## Geht das bei DRV 1.8.2?
+
+Dieses Tool ist nur für den **Max G2** (eine einzige DRV-Steuerung). Der G3 ist
+innen anders aufgebaut (VCU + MCU) — dafür ist es **nicht** gedacht.
 
 - **Verbinden + Kopplung:** sollte gehen — läuft in der BLE-Firmware, nicht in der DRV.
-- **Register lesen (Diagnose):** sollte gehen.
-- **Geschwindigkeit schreiben:** **unbestätigt.** Meine Referenzdaten sind von
-  **DRV 1.8.2**. 1.8.3 kann identisch sein oder den Schreibweg gesperrt haben.
-  **Der Test unten beantwortet das sicher** — bei einem gesperrten Schreibvorgang
-  bleibt der zurückgelesene Wert einfach unverändert.
+- **Register lesen (Diagnose):** sollte gehen, und die Register-Zuordnung passt
+  genau zu **DRV 1.8.2** (meine Referenz stammt von dieser Version).
+- **Geschwindigkeit schreiben:** **unbestätigt — und das ist die eigentliche
+  Frage.** Auch wenn die Register stimmen, sperren die G2-Firmwares in diesem
+  Bereich den BLE-Schreibweg oft (der Wert wird abgelehnt oder springt zurück,
+  sobald die Segway-App sich verbindet). **Der Test unten beantwortet das sicher**
+  — bei einem gesperrten Schreibvorgang bleibt der zurückgelesene Wert einfach
+  unverändert.
 
 ## Vorbereitung
 
@@ -64,7 +70,7 @@ Klappt es nicht:
 sie überein, ist das das richtige Register. Wenn `max_speed` „ERR" zeigt oder
 unsinnig ist, **nicht schreiben** — schick mir die Tabelle, dann passe ich das an.
 
-→ **Diesen Diagnose-Dump bitte an mich schicken.** Damit bestätige ich 1.8.3 für dich.
+→ **Diesen Diagnose-Dump bitte an mich schicken.** Damit bestätige ich die Register für deine 1.8.2.
 
 ## Schritt 4 — Testlauf des Schreibens (sendet nichts)
 
@@ -79,7 +85,7 @@ unsinnig ist, **nicht schreiben** — schick mir die Tabelle, dann passe ich das
 1. Haken **„Testlauf"** entfernen.
 2. **„Schreiben"**, Nachfrage bestätigen.
 3. Das Tool schreibt und **liest sofort zurück**:
-   - `Rücklesen: 27 km/h ✓` → **hat funktioniert**, dein 1.8.3 akzeptiert den Schreibvorgang.
+   - `Rücklesen: 27 km/h ✓` → **hat funktioniert**, deine 1.8.2 akzeptiert den Schreibvorgang.
    - `… (unverändert …)` → **Firmware lehnt den BLE-Schreibvorgang ab.** Kein Schaden;
      dann geht es über diesen Weg bei deiner Firmware nicht.
 4. Erst wenn das Rücklesen passt: am ausgeschalteten/eingeschalteten Roller prüfen,
@@ -104,5 +110,5 @@ schreiben + rücklesen.
 3. Was `max_speed` zeigt vs. was die **App** anzeigt.
 4. Beim Schreibtest: `✓` oder „unverändert".
 
-Damit kann ich die Register-Zuordnung für genau deinen Roller (DRV 1.8.3) bestätigen
+Damit kann ich die Register-Zuordnung für genau deinen Roller (DRV 1.8.2) bestätigen
 oder anpassen.
