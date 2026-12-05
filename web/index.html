@@ -114,6 +114,32 @@
   </section>
 
   <section>
+    <h2>2b · Register-Scan <span class="hint">(findet das echte Speed-Register)</span></h2>
+    <div class="hint" style="margin-bottom:10px">Liest alle Adressen auf dem Board durch und zeigt nur die,
+      die wirklich antworten. <b>So geht's:</b> einmal scannen → in der Segway-App das Tempolimit/die
+      Region ändern → nochmal scannen → das Register, dessen Wert sich geändert hat, ist das richtige.
+      Nur Lesen, völlig ungefährlich.</div>
+    <div class="row">
+      <div><label for="sBoard">Board</label><input type="text" id="sBoard" value="0x20"></div>
+      <div><label for="sFrom">von</label><input type="text" id="sFrom" value="0x00"></div>
+      <div><label for="sTo">bis</label><input type="text" id="sTo" value="0xFF"></div>
+      <div><label for="sLen">Länge</label><input type="number" id="sLen" value="2" min="1" max="4"></div>
+      <div><label for="sTimeout">Timeout ms</label><input type="number" id="sTimeout" value="450" min="150" max="2000"></div>
+    </div>
+    <div style="margin-top:12px" class="row">
+      <button id="btnScan" disabled>Scannen</button>
+      <button id="btnScanStop" disabled>Stop</button>
+    </div>
+    <div class="status" id="scanStatus"></div>
+    <div style="overflow:auto;margin-top:12px">
+      <table id="scanTable" style="display:none">
+        <thead><tr><th>Adresse</th><th>roh (u16)</th><th>×0.1</th><th>×0.001</th><th>hex (LE)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
     <h2>3 · Geschwindigkeit</h2>
     <div class="row">
       <div>
@@ -363,6 +389,24 @@ class Client {
     return r.data;
   }
   async writeRegister(board, addr, data) { await this.send(buildFrame(board, P.CMD_WRITE_NR, addr, data)); await sleep(200); }
+
+  // Read one address with a short timeout; returns the data bytes or null if
+  // the ESC does not answer. Validates that the reply echoes this address
+  // (index == addr) so a late frame can't be mis-attributed during a scan.
+  async scanOne(board, addr, len, timeout) {
+    this.drainQueue();
+    await this.send(buildFrame(board, P.CMD_READ, addr, Uint8Array.of(len)));
+    const deadline = Date.now() + timeout;
+    while (Date.now() < deadline) {
+      let r;
+      try { r = await this.recvFrame(Math.max(40, deadline - Date.now())); }
+      catch (e) { break; }                         // window expired => not present
+      if (r && r.cmd === P.CMD_READ_RESP && r.index === addr) return r.data;
+      // a stale/other frame (e.g. a late reply to the previous address):
+      // keep waiting within this address's window instead of mis-attributing it
+    }
+    return null;
+  }
 }
 
 // --------------------------------------------------------------------------
@@ -396,7 +440,7 @@ function setConnected(on) {
   $("connStatus").innerHTML = on
     ? `Verbunden mit <b>${client.device.name || "?"}</b>. <span class="pill on">online</span>`
     : `Nicht verbunden. <span class="pill off">offline</span>`;
-  for (const id of ["btnDiagnose", "btnGetSpeed", "btnSetSpeed", "btnReadReg", "btnWriteReg"]) $(id).disabled = !on;
+  for (const id of ["btnDiagnose", "btnScan", "btnGetSpeed", "btnSetSpeed", "btnReadReg", "btnWriteReg"]) $(id).disabled = !on;
   $("btnDisconnect").disabled = !on;
   $("btnConnect").disabled = on;
 }
@@ -433,6 +477,44 @@ $("btnDiagnose").onclick = async () => {
       tr.innerHTML = `<td>${slug}</td><td class="mono">0x${board.toString(16)}:0x${addr.toString(16)}</td><td class="mono" style="color:var(--danger)">ERR</td><td>${name} (${e.message})</td>`;
     }
     tb.appendChild(tr);
+  }
+};
+
+let scanAbort = false;
+$("btnScanStop").onclick = () => { scanAbort = true; };
+$("btnScan").onclick = async () => {
+  const board = parseInt($("sBoard").value, 16);
+  const from = parseInt($("sFrom").value, 16);
+  const to = parseInt($("sTo").value, 16);
+  const len = Math.max(1, Math.min(4, parseInt($("sLen").value, 10) || 2));
+  const timeout = Math.max(150, Math.min(2000, parseInt($("sTimeout").value, 10) || 450));
+  if (!(board >= 0 && from >= 0 && to >= from && to <= 0xFF)) { $("scanStatus").textContent = "Ungültiger Bereich."; return; }
+  const tbody = $("scanTable").querySelector("tbody"); tbody.innerHTML = "";
+  $("scanTable").style.display = "table";
+  scanAbort = false; $("btnScan").disabled = true; $("btnScanStop").disabled = false;
+  let found = 0;
+  try {
+    for (let addr = from; addr <= to && !scanAbort; addr++) {
+      $("scanStatus").textContent = `Scanne 0x${addr.toString(16).toUpperCase().padStart(2,"0")} … (${addr - from + 1}/${to - from + 1}, ${found} gefunden)`;
+      let d = null;
+      try { d = await client.scanOne(board, addr, len, timeout); } catch (e) { d = null; }
+      if (!d || d.length < 2) continue;
+      found++;
+      const raw = u16(d);
+      const tr = document.createElement("tr");
+      const mono = (s) => `<td class="mono">${s}</td>`;
+      tr.innerHTML = mono(`0x${board.toString(16).toUpperCase()}:0x${addr.toString(16).toUpperCase().padStart(2,"0")}`)
+        + mono(raw) + mono((raw * 0.1).toFixed(1)) + mono((raw * 0.001).toFixed(3))
+        + mono(Array.from(d).map(b => b.toString(16).padStart(2,"0")).join(""));
+      tbody.appendChild(tr);
+    }
+    $("scanStatus").textContent = scanAbort
+      ? `Abgebrochen. ${found} antwortende Register.`
+      : `Fertig. ${found} antwortende Register gefunden.`;
+  } catch (e) {
+    $("scanStatus").textContent = "Scan-Fehler: " + e.message + " (evtl. Verbindung getrennt).";
+  } finally {
+    $("btnScan").disabled = false; $("btnScanStop").disabled = true;
   }
 };
 
