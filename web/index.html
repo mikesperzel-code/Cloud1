@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max G2 Unlock — Web Bluetooth</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #2b333d; --fg: #e6edf3;
+    --muted: #8b949e; --accent: #2f81f7; --warn: #f0b429; --danger: #f85149;
+    --ok: #3fb950; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         background: var(--bg); color: var(--fg); }
+  header { padding: 22px 20px 14px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  h1 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 16px 60px; }
+  .banner { background: #2d2410; border: 1px solid var(--warn); color: #f2d98c;
+            padding: 12px 14px; border-radius: 10px; margin: 16px 0; font-size: 13.5px; }
+  .banner b { color: var(--warn); }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+            padding: 16px; margin: 14px 0; }
+  section h2 { margin: 0 0 12px; font-size: 15px; letter-spacing: .02em; }
+  label { display: block; font-size: 12.5px; color: var(--muted); margin: 10px 0 4px; }
+  input[type=text], input[type=number] { width: 100%; padding: 9px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: #0d1117; color: var(--fg); font-family: var(--mono); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 120px; }
+  button { cursor: pointer; border: 1px solid var(--line); background: #21262d; color: var(--fg);
+    padding: 9px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { background: #3d1518; border-color: var(--danger); color: #ffb3ae; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px;
+          border: 1px solid var(--line); color: var(--muted); }
+  .pill.on { color: var(--ok); border-color: var(--ok); }
+  .pill.off { color: var(--danger); border-color: var(--danger); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  td.mono, .mono { font-family: var(--mono); }
+  .cand { color: var(--warn); font-size: 11px; }
+  #log { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; background: #0d1117;
+    border: 1px solid var(--line); border-radius: 8px; padding: 10px; height: 200px; overflow: auto; }
+  .hint { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  .status { font-size: 13px; margin-top: 8px; }
+  .checkrow { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .checkrow input { width: auto; }
+  a { color: var(--accent); }
+  .unsupported { background: #3d1518; border-color: var(--danger); color: #ffb3ae; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Max&nbsp;G2 Unlock <small>· Web&nbsp;Bluetooth · Nordic UART · läuft komplett lokal</small></h1>
+</header>
+<main>
+
+  <div class="banner">
+    <b>Warnung.</b> Das Anheben der Höchstgeschwindigkeit hebt in den meisten Ländern die
+    Straßenzulassung auf, kann die Garantie erlöschen lassen und lässt den Roller schneller
+    fahren, als Bremsen, Reifen und Rahmen zertifiziert sind. Du bist allein verantwortlich
+    für Nutzung und Folgen. Nur für den eigenen Roller gedacht.
+  </div>
+
+  <div id="nosupport" class="banner unsupported" style="display:none">
+    <b>Web Bluetooth ist hier nicht verfügbar.</b> Nutze <b>Chrome</b> oder <b>Edge</b> auf
+    Desktop oder Android, und öffne die Seite über <b>https</b> oder <b>localhost</b>
+    (nicht als lokale <code>file://</code>-Datei). Safari/iOS werden nicht unterstützt.
+  </div>
+
+  <section>
+    <h2>1 · Verbindung</h2>
+    <div class="row">
+      <div>
+        <label for="namefilter">Namensfilter (optional)</label>
+        <input type="text" id="namefilter" placeholder="z. B. NB oder leer für alle">
+      </div>
+      <div>
+        <label for="serial">Seriennummer / Schlüssel (optional)</label>
+        <input type="text" id="serial" placeholder="wird aus dem Gerätenamen gelesen">
+      </div>
+    </div>
+    <div class="hint">Die Seriennummer ist der Verschlüsselungsschlüssel. Normalerweise ist
+      das der angezeigte Gerätename — nur überschreiben, wenn die Kopplung scheitert.</div>
+    <div style="margin-top:14px" class="row">
+      <button class="primary" id="btnConnect">Verbinden &amp; koppeln</button>
+      <button id="btnDisconnect" disabled>Trennen</button>
+    </div>
+    <div class="status" id="connStatus">Nicht verbunden. <span class="pill off">offline</span></div>
+  </section>
+
+  <section>
+    <h2>2 · Diagnose <span class="hint">(nur Lesen — immer zuerst ausführen)</span></h2>
+    <button id="btnDiagnose" disabled>Register auslesen</button>
+    <div style="overflow:auto;margin-top:12px">
+      <table id="diagTable" style="display:none">
+        <thead><tr><th>Register</th><th>Adresse</th><th>Wert</th><th>Bedeutung</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="hint">„CANDIDATE“ = für den G2 Max unbestätigt. Skalierung von 0x73/0x74 ist
+      ungeklärt — mit der Anzeige der Segway-App abgleichen, bevor du schreibst.</div>
+  </section>
+
+  <section>
+    <h2>3 · Geschwindigkeit</h2>
+    <div class="row">
+      <div>
+        <label>Aktuelle Obergrenze (0x20:0xF1)</label>
+        <div class="mono" id="curSpeed">—</div>
+      </div>
+      <div>
+        <label for="newSpeed">Neue Obergrenze (km/h)</label>
+        <input type="number" id="newSpeed" min="1" max="120" value="30">
+      </div>
+    </div>
+    <div class="checkrow">
+      <input type="checkbox" id="dryrun" checked>
+      <label for="dryrun" style="margin:0">Testlauf — Frame anzeigen, nichts senden</label>
+    </div>
+    <div style="margin-top:12px" class="row">
+      <button id="btnGetSpeed" disabled>Lesen</button>
+      <button class="danger" id="btnSetSpeed" disabled>Schreiben</button>
+    </div>
+    <div class="status" id="speedStatus"></div>
+  </section>
+
+  <section>
+    <h2>4 · Register (Experten)</h2>
+    <div class="row">
+      <div><label for="rBoard">Board</label><input type="text" id="rBoard" value="0x20"></div>
+      <div><label for="rAddr">Adresse</label><input type="text" id="rAddr" value="0xF1"></div>
+      <div><label for="rLen">Länge</label><input type="number" id="rLen" value="2" min="1" max="32"></div>
+    </div>
+    <div style="margin-top:10px" class="row">
+      <button id="btnReadReg" disabled>Lesen</button>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <div style="flex:2"><label for="rData">Daten (Hex, little-endian)</label>
+        <input type="text" id="rData" placeholder="z. B. 1e00 für 30"></div>
+      <div style="display:flex;align-items:flex-end">
+        <button class="danger" id="btnWriteReg" disabled>Schreiben</button></div>
+    </div>
+    <div class="status mono" id="regStatus"></div>
+  </section>
+
+  <section>
+    <h2>Protokoll</h2>
+    <div id="log"></div>
+    <div style="margin-top:8px"><button id="btnClearLog">Leeren</button></div>
+  </section>
+
+  <p class="hint">
+    Krypto (AES-128 + Encryption2-Handshake) läuft vollständig in deinem Browser; es werden
+    keine Daten gesendet. Protokoll rückentwickelt von der E-Scooter-Community
+    (Smosia/segway-ninebot-ble-cli, BobMcGlobus/ha-ninebot, scooterhacking.org). Nicht mit
+    Segway/Ninebot verbunden. Ohne Gewähr.
+  </p>
+</main>
+
+<script src="nbcrypto.js"></script>
+<script>
+"use strict";
+const NB = window.NB;
+
+// --------------------------------------------------------------------------
+// Protocol (mirror of g2unlock/protocol.py)
+// --------------------------------------------------------------------------
+const P = {
+  NORDIC_SERVICE: "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+  NORDIC_WRITE:   "6e400002-b5a3-f393-e0a9-e50e24dcca9e",
+  NORDIC_NOTIFY:  "6e400003-b5a3-f393-e0a9-e50e24dcca9e",
+  NB_SERVICE:     "6e400001-0000-0000-006e-696e65626f74",
+  NB_WRITE:       "6e400002-0000-0000-006e-696e65626f74",
+  NB_NOTIFY:      "6e400004-0000-0000-006e-696e65626f74",
+  SYNC1: 0x5a, SYNC2: 0xa5, SRC_PHONE: 0x3e,
+  BOARD_CTRL: 0x20, BOARD_BLE: 0x21, BOARD_BMS: 0x22,
+  CMD_READ: 0x01, CMD_WRITE_NR: 0x03, CMD_READ_RESP: 0x04,
+  CMD_PRE_COMM: 0x5b, CMD_SET_PWD: 0x5c, CMD_AUTH: 0x5d,
+};
+
+const REGISTERS = [
+  ["max_speed", P.BOARD_CTRL, 0xF1, 2, "Max-Speed (App-Einstellung)", true,  1,   "km/h"],
+  ["mode_cap_a",P.BOARD_CTRL, 0x73, 2, "Modus-Limit A (ungeklärt)",   true,  1,   ""],
+  ["mode_cap_b",P.BOARD_CTRL, 0x74, 2, "Modus-Limit B (ungeklärt)",   true,  1,   ""],
+  ["accel_mode",P.BOARD_CTRL, 0x7A, 2, "Beschleunigungsprofil",       true,  1,   ""],
+  ["ride_mode", P.BOARD_CTRL, 0x75, 2, "Fahrmodus (roh)",             true,  1,   ""],
+  ["cur_speed", P.BOARD_CTRL, 0x26, 2, "Aktuelle Geschwindigkeit",    true,  0.1, "km/h"],
+  ["ble_fw",    P.BOARD_CTRL, 0x68, 2, "BLE-Firmware",                true,  1,   ""],
+  ["power",     P.BOARD_BLE,  0x4D, 2, "Power-Status (1=an)",         true,  1,   ""],
+];
+
+const u16le = (v) => Uint8Array.of(v & 0xff, (v >> 8) & 0xff);
+const u16 = (d, signed) => { let v = d[0] | (d[1] << 8); if (signed && v >= 0x8000) v -= 0x10000; return v; };
+
+function buildFrame(target, cmd, index, data) {
+  data = data || new Uint8Array();
+  return NB.concat(Uint8Array.of(P.SYNC1, P.SYNC2, data.length, P.SRC_PHONE, target, cmd, index), NB.u8(data));
+}
+function parseFrame(pt) {
+  if (pt.length < 7 || pt[0] !== P.SYNC1 || pt[1] !== P.SYNC2 || pt[4] !== P.SRC_PHONE) return null;
+  const len = pt[2];
+  return { source: pt[3], cmd: pt[5], index: pt[6], data: pt.subarray(7, 7 + len) };
+}
+
+// --------------------------------------------------------------------------
+// BLE client (Web Bluetooth) + handshake (mirror of client.py)
+// --------------------------------------------------------------------------
+class Client {
+  constructor() { this.device = null; this.writeCh = null; this.notifyCh = null;
+    this._buf = new Uint8Array(0); this._frames = []; this._waiters = [];
+    this.crypto = new NB.NbCrypto(NB.FW_DATA); this.serial = null; this.bleBoard = P.BOARD_BLE; }
+
+  async connect(nameFilter, serialOverride) {
+    const optionalServices = [P.NORDIC_SERVICE, P.NB_SERVICE];
+    const opts = nameFilter
+      ? { filters: [{ namePrefix: nameFilter }], optionalServices }
+      : { acceptAllDevices: true, optionalServices };
+    this.device = await navigator.bluetooth.requestDevice(opts);
+    this.serial = serialOverride || this.device.name;
+    if (!this.serial) throw new Error("Kein Gerätename/Serial — bitte manuell eintragen.");
+    log(`Gerät: ${this.device.name || "(?)"}  → Serial/Key: ${this.serial}`);
+    this.device.addEventListener("gattserverdisconnected", () => onDisconnected());
+    const gatt = await this.device.gatt.connect();
+    let svc;
+    try { svc = await gatt.getPrimaryService(P.NORDIC_SERVICE);
+          this.writeCh = await svc.getCharacteristic(P.NORDIC_WRITE);
+          this.notifyCh = await svc.getCharacteristic(P.NORDIC_NOTIFY);
+          log("Nordic-UART-Dienst gefunden."); }
+    catch (e) {
+      svc = await gatt.getPrimaryService(P.NB_SERVICE);
+      this.writeCh = await svc.getCharacteristic(P.NB_WRITE);
+      this.notifyCh = await svc.getCharacteristic(P.NB_NOTIFY);
+      log("Ninebot-Custom-Dienst gefunden.");
+    }
+    await this.notifyCh.startNotifications();
+    this.notifyCh.addEventListener("characteristicvaluechanged", (ev) => this._onNotify(new Uint8Array(ev.target.value.buffer)));
+  }
+
+  async disconnect() { try { if (this.device && this.device.gatt.connected) this.device.gatt.disconnect(); } catch (e) {} }
+
+  _onNotify(data) {
+    log(`RX ← ${NB.hex(data)}`, true);
+    this._buf = NB.concat(this._buf, data);
+    this._drain();
+  }
+  _drain() {
+    let buf = this._buf;
+    while (buf.length >= 3) {
+      let idx = -1;
+      for (let i = 0; i < buf.length - 1; i++) if (buf[i] === P.SYNC1 && (buf[i + 1] === 0xa5 || buf[i + 1] === 0xb5)) { idx = i; break; }
+      if (idx < 0) { buf = (buf.length && buf[buf.length - 1] === P.SYNC1) ? buf.subarray(buf.length - 1) : new Uint8Array(0); break; }
+      if (idx > 0) buf = buf.subarray(idx);
+      if (buf.length < 3) break;
+      const total = buf[2] + 13;
+      if (buf.length < total) break;
+      const frame = buf.slice(0, total);
+      buf = buf.subarray(total);
+      const w = this._waiters.shift();
+      if (w) { clearTimeout(w.t); w.resolve(frame); } else this._frames.push(frame);
+    }
+    this._buf = buf.slice();
+  }
+  recv(timeout = 4000) {
+    if (this._frames.length) return Promise.resolve(this._frames.shift());
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(() => { const i = this._waiters.findIndex(x => x.t === t); if (i >= 0) this._waiters.splice(i, 1); reject(new Error("Timeout")); }, timeout);
+      this._waiters.push({ resolve, t });
+    });
+  }
+  drainQueue() { this._frames = []; }
+
+  async send(plaintext) {
+    const data = this.crypto.encrypt(plaintext);
+    log(`TX → ${NB.hex(data)}`, true);
+    for (let off = 0; off < data.length; off += 20) {
+      const chunk = data.subarray(off, off + 20);
+      if (this.writeCh.writeValueWithoutResponse) await this.writeCh.writeValueWithoutResponse(chunk);
+      else await this.writeCh.writeValue(chunk);
+      if (off + 20 < data.length) await sleep(12);
+    }
+  }
+  async recvFrame(timeout) { const raw = await this.recv(timeout); const [pt, rc] = this.crypto.decrypt(raw); if (rc) log(`  (Integrität rc=${rc})`, true); return parseFrame(pt); }
+
+  async handshake(onPress) {
+    const serial = NB.strBytes(this.serial);
+    const c = this.crypto;
+    c.resetSn(); await c.setKey(serial, NB.FW_DATA);
+    this.drainQueue();
+    await this.send(buildFrame(this.bleBoard, P.CMD_PRE_COMM, 0, new Uint8Array()));
+    let r = await this.recvFrame(5000);
+    if (!r || r.cmd !== P.CMD_PRE_COMM || r.data.length < 30)
+      throw new Error("PRE_COMM abgelehnt — falsche Serial, V3Auth-Gerät (nicht unterstützt) oder app-gebundenes Gerät.");
+    const auth = r.data.slice(0, 16), sn = r.data.slice(16, 30);
+    const hasStored = r.index !== 0;
+    log(`PRE_COMM ok (gespeicherte Kopplung: ${hasStored}).`);
+    c.setAuthParam(auth); c.startSn();
+
+    let password = null;
+    if (!hasStored) {
+      await c.setKey(serial, auth);
+      password = await NB.generatePassword(auth);
+      onPress && onPress();
+      const deadline = Date.now() + 60000; let paired = false;
+      while (Date.now() < deadline) {
+        await this.send(buildFrame(this.bleBoard, P.CMD_SET_PWD, 0, password.subarray(0, 16)));
+        try { const rp = await this.recvFrame(1500); if (rp && rp.cmd === P.CMD_SET_PWD && rp.index === 1) { paired = true; break; } }
+        catch (e) {}
+      }
+      if (!paired) throw new Error("Kopplung abgelaufen — Power-Knopf nicht rechtzeitig bestätigt.");
+      log("SET_PWD akzeptiert (Knopfdruck bestätigt).");
+    }
+    for (const key1 of [password, serial]) {
+      if (!key1) continue;
+      await c.setKey(key1, auth);
+      await this.send(buildFrame(this.bleBoard, P.CMD_AUTH, 0, sn.subarray(0, 14)));
+      try { const ra = await this.recvFrame(3000); if (ra && ra.cmd === P.CMD_AUTH && ra.index === 1) { await c.setKey(password || serial, auth); log(`AUTH ok — Sitzung aktiv (SN ${new TextDecoder().decode(sn)}).`); return; } }
+      catch (e) {}
+    }
+    throw new Error("AUTH mit allen Schlüsseln fehlgeschlagen.");
+  }
+
+  async readRegister(board, addr, len) {
+    this.drainQueue();
+    await this.send(buildFrame(board, P.CMD_READ, addr, Uint8Array.of(len)));
+    const r = await this.recvFrame(3000);
+    if (!r || r.cmd !== P.CMD_READ_RESP) throw new Error(`keine Antwort für 0x${board.toString(16)}:0x${addr.toString(16)}`);
+    return r.data;
+  }
+  async writeRegister(board, addr, data) { await this.send(buildFrame(board, P.CMD_WRITE_NR, addr, data)); await sleep(200); }
+}
+
+// --------------------------------------------------------------------------
+// UI glue
+// --------------------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+let client = null;
+
+function log(msg, verbose) {
+  const el = $("log");
+  el.textContent += (verbose ? "  " : "") + msg + "\n";
+  el.scrollTop = el.scrollHeight;
+}
+function setConnected(on) {
+  $("connStatus").innerHTML = on
+    ? `Verbunden mit <b>${client.device.name || "?"}</b>. <span class="pill on">online</span>`
+    : `Nicht verbunden. <span class="pill off">offline</span>`;
+  for (const id of ["btnDiagnose", "btnGetSpeed", "btnSetSpeed", "btnReadReg", "btnWriteReg"]) $(id).disabled = !on;
+  $("btnDisconnect").disabled = !on;
+  $("btnConnect").disabled = on;
+}
+function onDisconnected() { log("Verbindung getrennt."); setConnected(false); }
+
+$("btnConnect").onclick = async () => {
+  try {
+    client = new Client();
+    $("connStatus").textContent = "Verbinde…";
+    await client.connect($("namefilter").value.trim() || null, $("serial").value.trim() || null);
+    await client.handshake(() => { $("connStatus").innerHTML = '<b style="color:var(--warn)">⚡ Jetzt den Power-Knopf am Roller drücken!</b>'; });
+    setConnected(true);
+  } catch (e) { log("Fehler: " + e.message); $("connStatus").innerHTML = `Fehlgeschlagen: ${e.message} <span class="pill off">offline</span>`; try { await client.disconnect(); } catch (x) {} }
+};
+$("btnDisconnect").onclick = async () => { await client.disconnect(); };
+
+$("btnDiagnose").onclick = async () => {
+  const tb = $("diagTable").querySelector("tbody"); tb.innerHTML = ""; $("diagTable").style.display = "table";
+  for (const [slug, board, addr, size, name, confirmed, scale, unit] of REGISTERS) {
+    const tr = document.createElement("tr");
+    try {
+      const d = await client.readRegister(board, addr, size);
+      const v = u16(d, slug === "cur_speed");
+      const shown = (scale !== 1 || unit) ? `${(v * scale)}${unit}` : String(v);
+      tr.innerHTML = `<td>${slug}</td><td class="mono">0x${board.toString(16).toUpperCase()}:0x${addr.toString(16).toUpperCase()}</td><td class="mono">${shown}</td><td>${name}${confirmed ? "" : ' <span class="cand">CANDIDATE</span>'}</td>`;
+    } catch (e) {
+      tr.innerHTML = `<td>${slug}</td><td class="mono">0x${board.toString(16)}:0x${addr.toString(16)}</td><td class="mono" style="color:var(--danger)">ERR</td><td>${name} (${e.message})</td>`;
+    }
+    tb.appendChild(tr);
+  }
+};
+
+async function readSpeed() { const d = await client.readRegister(P.BOARD_CTRL, 0xF1, 2); return u16(d); }
+$("btnGetSpeed").onclick = async () => { try { const v = await readSpeed(); $("curSpeed").textContent = v + " km/h"; } catch (e) { $("speedStatus").textContent = e.message; } };
+
+$("btnSetSpeed").onclick = async () => {
+  const target = parseInt($("newSpeed").value, 10);
+  const data = u16le(target);
+  const frame = buildFrame(P.BOARD_CTRL, P.CMD_WRITE_NR, 0xF1, data);
+  const st = $("speedStatus");
+  try {
+    const current = await readSpeed(); $("curSpeed").textContent = current + " km/h";
+    st.innerHTML = `Frame: <span class="mono">${NB.hex(frame)}</span> — aktuell ${current} km/h → ${target} km/h`;
+    if ($("dryrun").checked) { log(`[Testlauf] würde senden: ${NB.hex(frame)}`); st.innerHTML += " <b>[Testlauf — nichts gesendet]</b>"; return; }
+    if (!confirm(`Max-Speed von ${current} auf ${target} km/h setzen?\nDas kann die Straßenzulassung aufheben.`)) { st.textContent = "Abgebrochen."; return; }
+    await client.writeRegister(P.BOARD_CTRL, 0xF1, data);
+    await sleep(300);
+    const back = await readSpeed(); $("curSpeed").textContent = back + " km/h";
+    st.innerHTML = `Geschrieben. Rücklesen: <b>${back} km/h</b>${back === target ? " ✓" : " (unverändert — ESC hat den Schreibvorgang evtl. abgelehnt)"}`;
+  } catch (e) { st.textContent = "Fehler: " + e.message; }
+};
+
+$("btnReadReg").onclick = async () => {
+  try {
+    const board = parseInt($("rBoard").value, 16) || parseInt($("rBoard").value);
+    const addr = parseInt($("rAddr").value, 16) || parseInt($("rAddr").value);
+    const len = parseInt($("rLen").value, 10);
+    const d = await client.readRegister(board, addr, len);
+    $("regStatus").textContent = `0x${board.toString(16)}:0x${addr.toString(16)} = ${NB.hex(d)}  (u16le=${d.length >= 2 ? u16(d) : d[0]})`;
+  } catch (e) { $("regStatus").textContent = e.message; }
+};
+$("btnWriteReg").onclick = async () => {
+  try {
+    const board = parseInt($("rBoard").value, 16) || parseInt($("rBoard").value);
+    const addr = parseInt($("rAddr").value, 16) || parseInt($("rAddr").value);
+    const data = NB.fromHex($("rData").value.replace(/\s/g, ""));
+    const frame = buildFrame(board, P.CMD_WRITE_NR, addr, data);
+    if ($("dryrun").checked) { $("regStatus").textContent = `[Testlauf] ${NB.hex(frame)}`; log(`[Testlauf] würde senden: ${NB.hex(frame)}`); return; }
+    if (!confirm(`In 0x${board.toString(16)}:0x${addr.toString(16)} schreiben: ${NB.hex(data)} ?`)) return;
+    await client.writeRegister(board, addr, data);
+    const back = await client.readRegister(board, addr, data.length || 2);
+    $("regStatus").textContent = `geschrieben; Rücklesen: ${NB.hex(back)}`;
+  } catch (e) { $("regStatus").textContent = e.message; }
+};
+$("btnClearLog").onclick = () => { $("log").textContent = ""; };
+
+// Secure-context / support check.
+if (!navigator.bluetooth) {
+  $("nosupport").style.display = "block";
+  $("btnConnect").disabled = true;
+}
+</script>
+</body>
+</html>

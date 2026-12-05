@@ -98,6 +98,17 @@ speed cap       : read/write u16 at ctrl board 0x20, register 0xF1
 
 See `g2unlock/crypto.py` and `g2unlock/protocol.py` for the byte-exact detail.
 
+## Browser version (Web Bluetooth)
+
+Prefer no install? `web/index.html` is the same tool as a web page — the
+verified crypto runs client-side via Web Bluetooth (Chrome/Edge, desktop or
+Android, over https or localhost). See [`web/README.md`](web/README.md).
+
+```bash
+cd web && python -m http.server 8777    # then open http://localhost:8777 in Chrome
+node web/test_parity.mjs                 # proves the JS crypto == the Python crypto
+```
+
 ## Layout
 
 ```
@@ -109,6 +120,10 @@ g2unlock/
   cli.py         command-line interface
 tests/
   test_crypto.py offline crypto + framing tests
+web/
+  index.html     browser app (Web Bluetooth) — UI + protocol + BLE
+  nbcrypto.js    JS crypto, byte-for-byte parity with crypto.py
+  test_parity.mjs  node parity test (JS vs Python vs Node's AES)
 ```
 
 ## Credits
