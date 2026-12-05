@@ -90,6 +90,10 @@
       <input type="checkbox" id="repair">
       <label for="repair" style="margin:0">Neu koppeln erzwingen (überschreibt das gespeicherte Passwort — Power-Knopf nötig)</label>
     </div>
+    <div class="checkrow">
+      <input type="checkbox" id="gen3mode">
+      <label for="gen3mode" style="margin:0">sw-unlock-Modus: gen3 (Sync 0xB5) — experimentell. Normal (gen2/0xA5) hat bei dir funktioniert; nur testen, falls gen2 nicht verbindet.</label>
+    </div>
     <div style="margin-top:14px" class="row">
       <button class="primary" id="btnConnect">Verbinden &amp; koppeln</button>
       <button id="btnDisconnect" disabled>Trennen</button>
@@ -443,7 +447,7 @@ const P = {
   NB_SERVICE:     "6e400001-0000-0000-006e-696e65626f74",
   NB_WRITE:       "6e400002-0000-0000-006e-696e65626f74",
   NB_NOTIFY:      "6e400004-0000-0000-006e-696e65626f74",
-  SYNC1: 0x5a, SYNC2: 0xa5, SRC_PHONE: 0x3e,
+  SYNC1: 0x5a, SYNC2: 0xa5, GEN3: false, SRC_PHONE: 0x3e,
   BOARD_CTRL: 0x20, BOARD_BLE: 0x21, BOARD_BMS: 0x22,
   CMD_READ: 0x01, CMD_WRITE: 0x02, CMD_WRITE_NR: 0x03, CMD_READ_RESP: 0x04, CMD_WRITE_RESP: 0x05,
   CMD_PRE_COMM: 0x5b, CMD_SET_PWD: 0x5c, CMD_AUTH: 0x5d,
@@ -477,7 +481,7 @@ function buildFrame(target, cmd, index, data) {
   return NB.concat(Uint8Array.of(P.SYNC1, P.SYNC2, data.length, P.SRC_PHONE, target, cmd, index), NB.u8(data));
 }
 function parseFrame(pt) {
-  if (pt.length < 7 || pt[0] !== P.SYNC1 || pt[1] !== P.SYNC2 || pt[4] !== P.SRC_PHONE) return null;
+  if (pt.length < 7 || pt[0] !== P.SYNC1 || (pt[1] !== 0xa5 && pt[1] !== 0xb5) || pt[4] !== P.SRC_PHONE) return null;
   const len = pt[2];
   return { source: pt[3], cmd: pt[5], index: pt[6], data: pt.subarray(7, 7 + len) };
 }
@@ -488,7 +492,7 @@ function parseFrame(pt) {
 class Client {
   constructor() { this.device = null; this.writeCh = null; this.notifyCh = null;
     this._buf = new Uint8Array(0); this._frames = []; this._waiters = [];
-    this.crypto = new NB.NbCrypto(NB.FW_DATA); this.serial = null;
+    this.crypto = new NB.NbCrypto(P.GEN3 ? NB.ZERO16 : NB.FW_DATA); this.serial = null;
     this.authTargets = [0x04, 0x21]; this.bleBoard = this.authTargets[0]; }
 
   async connect(nameFilter, serialOverride) {
@@ -704,6 +708,9 @@ function onDisconnected() { log("Verbindung getrennt."); setConnected(false); }
 
 $("btnConnect").onclick = async () => {
   try {
+    P.GEN3 = $("gen3mode").checked;
+    P.SYNC2 = P.GEN3 ? 0xb5 : 0xa5;           // sw-unlock kickmodern = gen3/0xB5
+    log(`Protokoll-Modus: ${P.GEN3 ? "gen3 (Sync 0xB5, sw-unlock)" : "gen2 (Sync 0xA5)"}`);
     client = new Client();
     $("connStatus").textContent = "Verbinde…";
     await client.connect($("namefilter").value.trim() || null, $("serial").value.trim() || null);
