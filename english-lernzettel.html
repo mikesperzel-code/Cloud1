@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Lernzettel – Unit 2 &amp; If-Clauses Type 3</title>
+<style>
+  :root {
+    --bg: #f6f4ff;
+    --ink: #1f1d2b;
+    --muted: #5b5870;
+    --card: #ffffff;
+    --line: #e6e2f5;
+    --reading: #0ea5a4;   --reading-soft: #e0f7f6;
+    --writing: #7c3aed;   --writing-soft: #f0e9ff;
+    --sollen:  #f97316;   --sollen-soft:  #fff1e6;
+    --ifc:     #e11d74;   --ifc-soft:     #ffe8f2;
+    --good: #16a34a; --bad: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 16px;
+  }
+  header {
+    background: linear-gradient(120deg, #0ea5a4 0%, #7c3aed 40%, #e11d74 75%, #f97316 100%);
+    color: #fff; padding: 2.6rem 1.2rem 3.4rem; text-align: center;
+  }
+  header h1 { margin: 0 0 .4rem; font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: .5px; }
+  header p { margin: 0; opacity: .95; font-size: 1.05rem; }
+  nav {
+    max-width: 1000px; margin: -1.8rem auto 0; padding: 0 1rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .7rem;
+    position: relative;
+  }
+  nav a {
+    display: block; padding: .85rem 1rem; border-radius: 14px; color: #fff; text-decoration: none;
+    font-weight: 700; box-shadow: 0 6px 18px rgba(40,20,90,.18); transition: transform .15s;
+  }
+  nav a:hover { transform: translateY(-3px); }
+  nav a small { display: block; font-weight: 500; opacity: .9; }
+  .n-reading { background: var(--reading); } .n-writing { background: var(--writing); }
+  .n-sollen { background: var(--sollen); } .n-ifc { background: var(--ifc); }
+  main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  section { margin-top: 2.4rem; }
+  .sec-head {
+    display: flex; align-items: center; gap: .8rem; padding: 1rem 1.2rem; border-radius: 16px; color: #fff;
+  }
+  .sec-head .num {
+    background: rgba(255,255,255,.25); width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; flex: none;
+  }
+  .sec-head h2 { margin: 0; font-size: 1.5rem; }
+  .sec-head p { margin: 0; opacity: .92; font-size: .95rem; }
+  #reading .sec-head { background: var(--reading); }
+  #writing .sec-head { background: var(--writing); }
+  #sollen .sec-head { background: var(--sollen); }
+  #ifc .sec-head { background: var(--ifc); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 1.1rem 1.3rem; margin-top: 1rem; box-shadow: 0 2px 8px rgba(40,20,90,.05);
+  }
+  .card h3 { margin: 0 0 .6rem; font-size: 1.15rem; }
+  #reading .card h3 { color: var(--reading); } #writing .card h3 { color: var(--writing); }
+  #sollen .card h3 { color: #c2570c; } #ifc .card h3 { color: var(--ifc); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .grid .card { margin-top: 0; }
+  .grid { margin-top: 1rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .85rem; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+
+  .en { font-style: italic; color: #2b2550; }
+  .tag {
+    display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 700; white-space: nowrap;
+  }
+  .t-r { background: var(--reading-soft); color: #0b7574; }
+  .t-w { background: var(--writing-soft); color: var(--writing); }
+  .t-s { background: var(--sollen-soft); color: #c2570c; }
+  .t-i { background: var(--ifc-soft); color: var(--ifc); }
+
+  .formula {
+    font-family: "Consolas", "Courier New", monospace; font-size: 1.05rem; font-weight: 700;
+    background: var(--ifc-soft); border: 2px dashed var(--ifc); border-radius: 12px;
+    padding: .9rem 1rem; text-align: center; color: #8d0f47; margin: .6rem 0;
+  }
+  .tip, .warn, .memo {
+    border-radius: 12px; padding: .75rem 1rem; margin-top: .8rem; font-size: .95rem;
+  }
+  .tip  { background: #e8f8ee; border-left: 5px solid var(--good); }
+  .warn { background: #fdecec; border-left: 5px solid var(--bad); }
+  .memo { background: #fff8db; border-left: 5px solid #eab308; }
+  .tip > b:first-child, .warn > b:first-child, .memo > b:first-child { display: block; margin-bottom: .2rem; }
+
+  ul, ol { margin: .3rem 0; padding-left: 1.3rem; }
+  li { margin: .2rem 0; }
+  .right { color: var(--good); font-weight: 700; }
+  .wrong { color: var(--bad); font-weight: 700; text-decoration: line-through; }
+  mark { background: #ffe08a; padding: 0 .2rem; border-radius: 4px; }
+  .hl-if { color: #0b6bcb; font-weight: 700; }
+  .hl-main { color: var(--ifc); font-weight: 700; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+  .chip {
+    background: var(--writing-soft); color: #4c1d95; border-radius: 8px; padding: .2rem .55rem; font-size: .9rem;
+  }
+
+  .exercise { background: linear-gradient(135deg, #fff 0%, #faf7ff 100%); }
+  .exercise ol li { margin: .45rem 0; }
+  details {
+    margin-top: .8rem; border-radius: 10px; background: #f3f0ff; padding: .5rem .9rem;
+  }
+  summary { cursor: pointer; font-weight: 700; color: var(--writing); }
+  details[open] summary { margin-bottom: .4rem; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 2.3rem; margin: .55rem 0; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    background: var(--reading); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .85rem;
+  }
+  #writing .steps li::before { background: var(--writing); }
+
+  footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: .9rem; }
+  .print-btn {
+    display: inline-block; margin-top: .9rem; background: #fff; color: #7c3aed; border: none;
+    padding: .5rem 1.1rem; border-radius: 999px; font-weight: 700; cursor: pointer;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    header { padding: 1rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    nav, .print-btn { display: none; }
+    .sec-head, .tag, .formula, .tip, .warn, .memo, .chip, mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    details { display: block; } details > * { display: block; }
+    .card { break-inside: avoid; box-shadow: none; }
+    section { break-before: page; } section:first-of-type { break-before: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇬🇧 English Lernzettel</h1>
+  <p>Unit 2: Reading · Writing · „sollen“ auf Englisch &nbsp;+&nbsp; If-Clauses Type 3</p>
+  <button class="print-btn" onclick="window.print()">🖨️ Drucken / als PDF speichern</button>
+</header>
+
+<nav>
+  <a class="n-reading" href="#reading">📖 1 · Reading<small>Lesestrategien &amp; Aufgabentypen</small></a>
+  <a class="n-writing" href="#writing">✍️ 2 · Writing<small>Textsorten, Aufbau, Linking words</small></a>
+  <a class="n-sollen" href="#sollen">🧭 3 · „sollen“<small>should, be supposed to, …</small></a>
+  <a class="n-ifc" href="#ifc">🔮 4 · If-Clauses III<small>Bedingungssätze Typ 3</small></a>
+</nav>
+
+<main>
+
+<!-- ===================== READING ===================== -->
+<section id="reading">
+  <div class="sec-head"><div class="num">1</div><div><h2>Reading – Texte verstehen</h2><p>Erst den Überblick, dann die Details.</p></div></div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🔍 Skimming</h3>
+      <p><b>Überfliegen</b> → Worum geht es grob?</p>
+      <ul>
+        <li>Überschrift, Untertitel, Bilder, Bildunterschriften</li>
+        <li>ersten &amp; letzten Absatz lesen</li>
+        <li>jeweils den 1. Satz jedes Absatzes (<i>topic sentence</i>)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎯 Scanning</h3>
+      <p><b>Gezielt suchen</b> → eine bestimmte Info finden.</p>
+      <ul>
+        <li>Namen, Zahlen, Daten, Orte, Schlüsselwörter</li>
+        <li>mit dem Finger / Blick „über den Text fahren“</li>
+        <li>nicht jedes Wort lesen!</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🔬 Detailed reading</h3>
+      <p><b>Genau lesen</b> → alles verstehen.</p>
+      <ul>
+        <li>Abschnitt für Abschnitt</li>
+        <li>Schlüsselwörter markieren</li>
+        <li>Notizen am Rand: Wer? Was? Wann? Wo? Warum?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🪜 So gehst du in der Arbeit vor</h3>
+    <ol class="steps">
+      <li><b>Zuerst die Aufgaben lesen</b> – dann weißt du, wonach du suchst.</li>
+      <li><b>Text skimmen</b> – Thema &amp; Aufbau erfassen (1–2 Minuten).</li>
+      <li><b>Schlüsselwörter</b> in den Fragen markieren.</li>
+      <li>Die passende Stelle im Text <b>scannen</b> und dann genau lesen.</li>
+      <li>Antwort mit einer <b>Textstelle belegen</b> (Zeile / Zitat), wenn verlangt.</li>
+      <li>Am Ende: Sind alle Fragen beantwortet? Rechtschreibung?</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>📝 Typische Aufgabentypen</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Aufgabe</th><th>Was du tun musst</th><th>Tipp</th></tr>
+      <tr><td><b>Multiple choice</b></td><td>richtige Antwort ankreuzen</td><td>Falsche Antworten ausschließen – oft stehen dieselben Wörter wie im Text, aber mit anderer Bedeutung.</td></tr>
+      <tr><td><b>True / False / Not given</b></td><td>Aussage prüfen</td><td><i>Not given</i> = steht gar nicht im Text. Bei <i>False</i> die richtige Info nennen bzw. belegen.</td></tr>
+      <tr><td><b>Matching headings</b></td><td>Überschriften den Absätzen zuordnen</td><td>Auf die Hauptaussage achten, nicht auf einzelne Wörter.</td></tr>
+      <tr><td><b>Short answers</b></td><td>kurz in Stichworten antworten</td><td>Wortlimit beachten („max. 5 words“). Keine ganzen Sätze nötig.</td></tr>
+      <tr><td><b>Gap filling</b></td><td>Lücken in Zusammenfassung füllen</td><td>Passt das Wort grammatisch (Nomen? Verb? Plural?)?</td></tr>
+      <tr><td><b>Find words in the text</b></td><td>Synonyme / Erklärungen finden</td><td>Gleiche Wortart suchen: Adjektiv → Adjektiv.</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🧩 Unbekannte Wörter erschließen</h3>
+      <ul>
+        <li><b>Kontext</b>: Was ergibt im Satz Sinn?</li>
+        <li><b>Deutsch / andere Sprachen</b>: <span class="en">environment</span>?, <span class="en">nation</span> → Nation</li>
+        <li><b>Wortfamilie</b>: <span class="en">unbelievable</span> = un + believe + able</li>
+        <li><b>Vorsilben</b>: un-, dis-, in-, im- = „nicht“; re- = „wieder“</li>
+        <li><b>Nachsilben</b>: -less = ohne, -ful = voll, -er = Person</li>
+      </ul>
+      <div class="warn"><b>⚠️ False friends</b><span class="en">become</span> = werden (nicht bekommen) · <span class="en">actually</span> = eigentlich · <span class="en">eventually</span> = schließlich · <span class="en">sensible</span> = vernünftig · <span class="en">chef</span> = Koch</div>
+    </div>
+    <div class="card">
+      <h3>🔗 Signalwörter im Text</h3>
+      <p><span class="tag t-r">Gegensatz</span> however, but, although, on the other hand</p>
+      <p><span class="tag t-r">Grund</span> because, since, as, due to</p>
+      <p><span class="tag t-r">Folge</span> so, therefore, as a result</p>
+      <p><span class="tag t-r">Beispiel</span> for example, such as, like</p>
+      <p><span class="tag t-r">Reihenfolge</span> first, then, after that, finally</p>
+      <div class="tip"><b>💡 Tipp</b>Nach <i>however / but</i> kommt oft die <b>wichtige</b> Info – genau da stecken viele Fragen!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WRITING ===================== -->
+<section id="writing">
+  <div class="sec-head"><div class="num">2</div><div><h2>Writing – gute Texte schreiben</h2><p>Planen → Schreiben → Überarbeiten</p></div></div>
+
+  <div class="card">
+    <h3>🏗️ Grundaufbau (fast jeder Text)</h3>
+    <div class="grid" style="margin-top:.4rem">
+      <div class="memo" style="margin:0"><b>1 · Introduction</b>Thema nennen, Interesse wecken (Frage, Fakt, kurze Situation). 2–3 Sätze.</div>
+      <div class="memo" style="margin:0"><b>2 · Main part</b>Pro Absatz <b>eine</b> Idee: topic sentence → Erklärung → Beispiel.</div>
+      <div class="memo" style="margin:0"><b>3 · Conclusion</b>Zusammenfassen, eigene Meinung / Ausblick. Keine neuen Argumente!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📚 Textsorten im Überblick</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Textsorte</th><th>Merkmale</th><th>Nützliche Wendungen</th></tr>
+      <tr><td><b>Informal e-mail / letter</b><br><span class="tag t-w">Freund*in</span></td>
+        <td>locker, Kurzformen (I'm, don't), persönlich</td>
+        <td class="en">Hi Sam, / Thanks for your mail! / Guess what … / Can't wait to hear from you. / Love, Best wishes,</td></tr>
+      <tr><td><b>Formal e-mail / letter</b><br><span class="tag t-w">Bewerbung, Beschwerde, Anfrage</span></td>
+        <td>höflich, <b>keine</b> Kurzformen, keine Umgangssprache, Grund für das Schreiben gleich am Anfang</td>
+        <td class="en">Dear Sir or Madam, / Dear Ms Brown, / I am writing to … / I would be grateful if … / I look forward to hearing from you. / Yours faithfully (Name unbekannt) / Yours sincerely (Name bekannt)</td></tr>
+      <tr><td><b>Comment / Opinion essay</b></td>
+        <td>eigene Meinung mit Argumenten + Beispielen; Gegenargument nennen und entkräften</td>
+        <td class="en">In my opinion … / I strongly believe that … / Some people argue that …, but … / All in all, …</td></tr>
+      <tr><td><b>Summary</b></td>
+        <td><b>Simple present</b>, eigene Worte, nur das Wichtigste, <b>keine</b> Zitate, <b>keine</b> eigene Meinung, ca. ⅓ der Länge</td>
+        <td class="en">The article "…" by … , published in … on …, is about … / The author points out that … / Finally, he/she states that …</td></tr>
+      <tr><td><b>Story / Narrative</b></td>
+        <td>Simple past, Spannung aufbauen, Gefühle, wörtliche Rede, Adjektive</td>
+        <td class="en">It was a cold, dark night when … / Suddenly … / All of a sudden … / In the end …</td></tr>
+      <tr><td><b>Article / Blog post</b></td>
+        <td>knackige Überschrift, Leser direkt ansprechen, lebendig</td>
+        <td class="en">Have you ever wondered …? / Here's what you need to know. / So, what are you waiting for?</td></tr>
+      <tr><td><b>Description of a picture / cartoon</b></td>
+        <td>Present progressive für das, was passiert; von allgemein → Detail → Deutung</td>
+        <td class="en">In the foreground / background … / On the left / right … / The cartoonist wants to show that …</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔗 Linking words – Texte verbinden</h3>
+    <div class="grid" style="margin-top:.3rem">
+      <div><span class="tag t-w">Aufzählen</span><div class="chips"><span class="chip">first(ly)</span><span class="chip">second(ly)</span><span class="chip">in addition</span><span class="chip">furthermore</span><span class="chip">moreover</span><span class="chip">also</span><span class="chip">another point is</span></div></div>
+      <div><span class="tag t-w">Gegensatz</span><div class="chips"><span class="chip">however</span><span class="chip">but</span><span class="chip">although</span><span class="chip">on the other hand</span><span class="chip">whereas</span><span class="chip">in contrast</span><span class="chip">nevertheless</span></div></div>
+      <div><span class="tag t-w">Grund</span><div class="chips"><span class="chip">because</span><span class="chip">since</span><span class="chip">as</span><span class="chip">because of</span><span class="chip">due to</span></div></div>
+      <div><span class="tag t-w">Folge</span><div class="chips"><span class="chip">so</span><span class="chip">therefore</span><span class="chip">as a result</span><span class="chip">that's why</span><span class="chip">consequently</span></div></div>
+      <div><span class="tag t-w">Beispiel</span><div class="chips"><span class="chip">for example</span><span class="chip">for instance</span><span class="chip">such as</span><span class="chip">e.g.</span></div></div>
+      <div><span class="tag t-w">Schluss</span><div class="chips"><span class="chip">to sum up</span><span class="chip">all in all</span><span class="chip">in conclusion</span><span class="chip">finally</span><span class="chip">to conclude</span></div></div>
+    </div>
+    <div class="warn"><b>⚠️ Achtung</b><i>because</i> + Satz (<span class="en">because it rained</span>), aber <i>because of</i> + Nomen (<span class="en">because of the rain</span>). <i>However</i> steht meist am Satzanfang mit Komma: <span class="en">However, …</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>💬 Meinung &amp; Argumente</h3>
+      <ul class="en">
+        <li>In my opinion, … / In my view, …</li>
+        <li>I (strongly) believe / think that …</li>
+        <li>As far as I'm concerned, …</li>
+        <li>On the one hand … on the other hand …</li>
+        <li>One advantage / disadvantage is that …</li>
+        <li>It is true that …, but …</li>
+        <li>I (dis)agree with the idea that …</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>✅ Checkliste vor der Abgabe</h3>
+      <ul>
+        <li>☐ Aufgabe genau erfüllt? (Textsorte, Adressat, Wortzahl)</li>
+        <li>☐ Introduction – Main part – Conclusion?</li>
+        <li>☐ Absätze &amp; linking words?</li>
+        <li>☐ Richtiger Stil (formal / informal)?</li>
+        <li>☐ Zeitformen: <b>he/she/it – s</b>! Past richtig?</li>
+        <li>☐ Großschreibung: <b>I</b>, Monday, English, July</li>
+        <li>☐ Wortschatz abwechslungsreich (nicht 5× <i>good</i> / <i>nice</i>)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌈 Besser als „good“, „bad“, „nice“, „very“</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>statt …</th><th>lieber …</th></tr>
+      <tr><td>good / nice</td><td class="en">great, excellent, amazing, fantastic, impressive, enjoyable, helpful</td></tr>
+      <tr><td>bad</td><td class="en">terrible, awful, disappointing, unpleasant, harmful</td></tr>
+      <tr><td>very big / very small</td><td class="en">huge, enormous / tiny</td></tr>
+      <tr><td>very happy / very sad</td><td class="en">delighted, thrilled / miserable, heartbroken</td></tr>
+      <tr><td>say</td><td class="en">explain, claim, point out, state, mention, add</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOLLEN ===================== -->
+<section id="sollen">
+  <div class="sec-head"><div class="num">3</div><div><h2>Verschiedene Arten von „sollen“</h2><p>Im Englischen gibt es kein einziges Wort für „sollen“ – es kommt auf die Bedeutung an!</p></div></div>
+
+  <div class="card">
+    <h3>🗺️ Die große Übersicht</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Englisch</th><th>Bedeutung</th><th>Beispiel</th></tr>
+      <tr><td><b>should</b><br><b>ought to</b></td>
+        <td><span class="tag t-s">Rat / Empfehlung</span><br>„solltest“ – was richtig / sinnvoll wäre</td>
+        <td class="en">You should drink more water.<br>You ought to apologise.<br><span style="color:var(--muted)">Du solltest …</span></td></tr>
+      <tr><td><b>be supposed to</b></td>
+        <td><span class="tag t-s">Erwartung / Regel / Plan</span><br>„soll“ – jemand erwartet es (oft passiert es aber nicht)</td>
+        <td class="en">I'm supposed to clean my room today.<br>The train was supposed to arrive at 8.<br>You're not supposed to use phones in class.</td></tr>
+      <tr><td><b>be to</b></td>
+        <td><span class="tag t-s">Anweisung / offizieller Plan</span><br>formell, oft in Nachrichten</td>
+        <td class="en">You are to stay in your room!<br>The Queen is to visit Berlin next week.</td></tr>
+      <tr><td><b>Shall I / we …?</b></td>
+        <td><span class="tag t-s">Angebot / Vorschlag</span><br>„Soll ich …? / Sollen wir …?“</td>
+        <td class="en">Shall I open the window?<br>Shall we go to the cinema?</td></tr>
+      <tr><td><b>want sb to do sth</b><br><b>tell sb to do sth</b></td>
+        <td><span class="tag t-s">Wunsch / Auftrag einer anderen Person</span></td>
+        <td class="en">Mum wants me to tidy up. <span style="color:var(--muted)">(Ich soll aufräumen.)</span><br>What do you want me to do? <span style="color:var(--muted)">(Was soll ich tun?)</span><br>He told me to wait. <span style="color:var(--muted)">(Ich sollte warten.)</span></td></tr>
+      <tr><td><b>be said to</b><br><b>be supposed to</b></td>
+        <td><span class="tag t-s">„angeblich“ / Gerücht</span></td>
+        <td class="en">He is said to be a millionaire.<br><span style="color:var(--muted)">(Er soll Millionär sein.)</span><br>This film is supposed to be great.</td></tr>
+      <tr><td><b>should have + 3. Form</b></td>
+        <td><span class="tag t-s">Kritik / Bedauern (Vergangenheit)</span><br>„hätte … sollen“</td>
+        <td class="en">You should have told me!<br>I shouldn't have eaten so much.</td></tr>
+      <tr><td><b>If … should …</b></td>
+        <td><span class="tag t-s">„falls“ – unwahrscheinlich</span></td>
+        <td class="en">If you should see Tom, say hello.<br><span style="color:var(--muted)">(Solltest du Tom sehen, …)</span></td></tr>
+      <tr><td><b>What's that supposed to mean?</b></td>
+        <td><span class="tag t-s">feste Wendung</span></td>
+        <td class="en">„Was soll das heißen?“<br>What's the point? / What's this for? = „Was soll das?“</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>⚖️ should vs. be supposed to</h3>
+      <p><b>should</b> = <i>Meinung</i> des Sprechers: Das wäre gut / richtig.</p>
+      <p class="en">You should do your homework. <span style="color:var(--muted)">(Ich rate dir das.)</span></p>
+      <p><b>be supposed to</b> = <i>Regel / Erwartung</i> von außen (Lehrer, Eltern, Plan).</p>
+      <p class="en">We're supposed to hand in the homework tomorrow. <span style="color:var(--muted)">(Das ist die Abmachung.)</span></p>
+      <div class="memo"><b>🧠 Merke</b><i>be supposed to</i> braucht immer eine Form von <b>be</b>: I <b>am</b> / you <b>are</b> / he <b>is</b> / we <b>were</b> supposed to …</div>
+    </div>
+    <div class="card">
+      <h3>🚦 Zum Vergleich: müssen / nicht dürfen</h3>
+      <ul>
+        <li><b>must</b> = müssen (eigener Zwang): <span class="en">I must study more.</span></li>
+        <li><b>have to</b> = müssen (von außen): <span class="en">I have to wear a uniform.</span></li>
+        <li><b>mustn't</b> = <u>nicht dürfen</u>! <span class="en">You mustn't smoke here.</span></li>
+        <li><b>don't have to / needn't</b> = nicht müssen: <span class="en">You don't have to come.</span></li>
+      </ul>
+      <div class="warn"><b>⚠️ Typischer Fehler</b><i>You mustn't come</i> = Du darfst nicht kommen ≠ <i>You don't have to come</i> = Du musst nicht kommen.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>✍️ Grammatik-Infos zu should / ought to</h3>
+    <ul>
+      <li>Kein <b>-s</b> bei he/she/it: <span class="en">She <span class="right">should</span> go.</span> – <span class="wrong">She shoulds go.</span></li>
+      <li>Danach Infinitiv <b>ohne to</b>: <span class="en">You should <span class="right">go</span>.</span> – <span class="wrong">You should to go.</span></li>
+      <li>Aber: <b>ought to</b> + Infinitiv: <span class="en">You ought to go.</span></li>
+      <li>Verneinung: <span class="en">shouldn't</span> · Frage: <span class="en">Should I call her?</span></li>
+    </ul>
+  </div>
+
+  <div class="card exercise">
+    <h3>🏋️ Übung: Übersetze „sollen“ richtig</h3>
+    <ol>
+      <li>Du solltest mehr schlafen.</li>
+      <li>Soll ich dir helfen?</li>
+      <li>Wir sollen um 8 Uhr in der Schule sein.</li>
+      <li>Das Konzert soll toll gewesen sein. (angeblich)</li>
+      <li>Du hättest mich anrufen sollen!</li>
+      <li>Meine Mutter will, dass ich den Müll rausbringe. → Ich soll …</li>
+      <li>Was soll das heißen?</li>
+    </ol>
+    <details>
+      <summary>Lösungen anzeigen</summary>
+      <ol class="en">
+        <li>You should sleep more. / You ought to sleep more.</li>
+        <li>Shall I help you?</li>
+        <li>We are supposed to be at school at 8 o'clock.</li>
+        <li>The concert is said to have been great. / The concert was supposed to be great.</li>
+        <li>You should have called me!</li>
+        <li>My mum wants me to take out the rubbish.</li>
+        <li>What's that supposed to mean?</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== IF-CLAUSES TYPE 3 ===================== -->
+<section id="ifc">
+  <div class="sec-head"><div class="num">4</div><div><h2>If-Clauses Type 3</h2><p>Unmögliche Bedingungen in der Vergangenheit – „Was wäre gewesen, wenn …?“</p></div></div>
+
+  <div class="card">
+    <h3>🔧 Bildung</h3>
+    <div class="formula">IF + <span class="hl-if">past perfect</span> (had + 3. Form) &nbsp;→&nbsp; <span class="hl-main">would have + 3. Form</span></div>
+    <p style="text-align:center" class="en" ><span class="hl-if">If I had studied</span>, <span class="hl-main">I would have passed</span> the test.</p>
+    <p style="text-align:center;color:var(--muted)">Wenn ich gelernt hätte, hätte ich den Test bestanden.<br>(Ich habe <b>nicht</b> gelernt → ich habe <b>nicht</b> bestanden. Das kann man nicht mehr ändern.)</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🎯 Wann benutzt man Type 3?</h3>
+      <ul>
+        <li>Die Bedingung bezieht sich auf die <b>Vergangenheit</b>.</li>
+        <li>Sie ist <b>nicht erfüllt</b> worden – es ist zu spät.</li>
+        <li>Um <b>Bedauern</b>, <b>Vorwürfe</b> oder <b>Spekulationen</b> auszudrücken.</li>
+      </ul>
+      <p class="en">If we had left earlier, we wouldn't have missed the bus.</p>
+      <p class="en">If you hadn't shouted, the baby wouldn't have woken up.</p>
+    </div>
+    <div class="card">
+      <h3>🔄 Satzstellung</h3>
+      <p><b>If-Satz zuerst</b> → Komma:</p>
+      <p class="en">If it had rained, we would have stayed at home.</p>
+      <p><b>Hauptsatz zuerst</b> → <u>kein</u> Komma:</p>
+      <p class="en">We would have stayed at home if it had rained.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧱 Verneinung, Kurzformen &amp; Varianten</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th></th><th>If-Satz</th><th>Hauptsatz</th></tr>
+      <tr><td>Langform</td><td class="en">If I had known …</td><td class="en">I would have helped.</td></tr>
+      <tr><td>Kurzform</td><td class="en">If I'd known …</td><td class="en">I'd have helped. / I would've helped.</td></tr>
+      <tr><td>Verneinung</td><td class="en">If I hadn't known …</td><td class="en">I wouldn't have helped.</td></tr>
+      <tr><td>Variante: Möglichkeit</td><td></td><td class="en">I <b>could have</b> helped. (hätte helfen können)</td></tr>
+      <tr><td>Variante: Vielleicht</td><td></td><td class="en">I <b>might have</b> helped. (hätte vielleicht geholfen)</td></tr>
+    </table>
+    </div>
+    <div class="memo"><b>🧠 Merke: Was bedeutet <i>'d</i>?</b>Im <b>If-Satz</b> ist <i>'d</i> = <b>had</b> &nbsp;·&nbsp; im <b>Hauptsatz</b> vor <i>have</i> ist <i>'d</i> = <b>would</b>.<br><span class="en">If I<b>'d</b> (= had) seen it, I<b>'d</b> (= would) have told you.</span></div>
+  </div>
+
+  <div class="card">
+    <h3>⛔ Die häufigsten Fehler</h3>
+    <ul>
+      <li><span class="wrong">If I would have known</span> … → <span class="right">If I had known</span> … &nbsp;(<b>Kein „would“ im if-Satz!</b>)</li>
+      <li><span class="wrong">I would have went</span> → <span class="right">I would have gone</span> &nbsp;(3. Form = past participle!)</li>
+      <li><span class="wrong">If I had know</span> → <span class="right">If I had known</span></li>
+      <li><span class="wrong">I would had done</span> → <span class="right">I would have done</span></li>
+    </ul>
+    <div class="tip"><b>💡 Eselsbrücke</b>„<b>If</b> und <b>would</b> mögen sich nicht – sie stehen nie im selben Satzteil.“</div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Alle drei Typen im Vergleich</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Typ</th><th>If-Satz</th><th>Hauptsatz</th><th>Bedeutung</th><th>Beispiel</th></tr>
+      <tr><td><span class="tag t-r">Type 1</span></td><td>simple present</td><td>will + Infinitiv</td><td>real / möglich (Zukunft)</td><td class="en">If it rains, I will stay home.</td></tr>
+      <tr><td><span class="tag t-w">Type 2</span></td><td>simple past</td><td>would + Infinitiv</td><td>unwahrscheinlich / unreal (Gegenwart)</td><td class="en">If it rained, I would stay home.</td></tr>
+      <tr><td><span class="tag t-i">Type 3</span></td><td>past perfect</td><td>would have + 3. Form</td><td>unmöglich (Vergangenheit)</td><td class="en">If it had rained, I would have stayed home.</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⭐ Bonus (für die 1+)</h3>
+    <ul>
+      <li><b>Inversion</b> (sehr formell, ohne <i>if</i>): <span class="en">Had I known, I would have come.</span> = If I had known …</li>
+      <li><b>Mixed conditional</b> (Vergangenheit → Gegenwart): <span class="en">If I had studied medicine, I would be a doctor now.</span></li>
+      <li><b>I wish / If only + past perfect</b> (Bedauern): <span class="en">I wish I had listened to you.</span> = Hätte ich doch nur auf dich gehört.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>📋 Wichtige unregelmäßige Verben (3. Form)</h3>
+    <div class="chips">
+      <span class="chip">be – was – <b>been</b></span><span class="chip">go – went – <b>gone</b></span><span class="chip">see – saw – <b>seen</b></span>
+      <span class="chip">do – did – <b>done</b></span><span class="chip">take – took – <b>taken</b></span><span class="chip">know – knew – <b>known</b></span>
+      <span class="chip">eat – ate – <b>eaten</b></span><span class="chip">write – wrote – <b>written</b></span><span class="chip">give – gave – <b>given</b></span>
+      <span class="chip">come – came – <b>come</b></span><span class="chip">buy – bought – <b>bought</b></span><span class="chip">tell – told – <b>told</b></span>
+      <span class="chip">get – got – <b>got / gotten (AE)</b></span><span class="chip">forget – forgot – <b>forgotten</b></span><span class="chip">leave – left – <b>left</b></span>
+      <span class="chip">win – won – <b>won</b></span><span class="chip">lose – lost – <b>lost</b></span><span class="chip">catch – caught – <b>caught</b></span>
+    </div>
+  </div>
+
+  <div class="card exercise">
+    <h3>🏋️ Übung 1: Setze die Verben richtig ein (Type 3)</h3>
+    <ol class="en">
+      <li>If I ______ (know) about the party, I ______ (come).</li>
+      <li>She ______ (not / be) late if she ______ (take) the earlier bus.</li>
+      <li>If they ______ (not / forget) the map, they ______ (not / get) lost.</li>
+      <li>If you ______ (tell) me the truth, I ______ (not / be) so angry.</li>
+      <li>We ______ (win) the match if Tom ______ (play).</li>
+    </ol>
+    <details>
+      <summary>Lösungen anzeigen</summary>
+      <ol class="en">
+        <li>If I <b>had known</b> about the party, I <b>would have come</b>.</li>
+        <li>She <b>wouldn't have been</b> late if she <b>had taken</b> the earlier bus.</li>
+        <li>If they <b>hadn't forgotten</b> the map, they <b>wouldn't have got</b> lost.</li>
+        <li>If you <b>had told</b> me the truth, I <b>wouldn't have been</b> so angry.</li>
+        <li>We <b>would have won</b> the match if Tom <b>had played</b>.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="card exercise">
+    <h3>🏋️ Übung 2: Bilde einen Type-3-Satz</h3>
+    <p style="color:var(--muted)">Beispiel: <span class="en">I didn't set my alarm. I overslept.</span> → <span class="en">If I had set my alarm, I wouldn't have overslept.</span></p>
+    <ol class="en">
+      <li>It rained. We didn't have a picnic.</li>
+      <li>He didn't study. He failed the exam.</li>
+      <li>I lost my phone. I couldn't call you.</li>
+      <li>She ate too much. She felt sick.</li>
+    </ol>
+    <details>
+      <summary>Lösungen anzeigen</summary>
+      <ol class="en">
+        <li>If it hadn't rained, we would have had a picnic.</li>
+        <li>If he had studied, he wouldn't have failed the exam. / … he would have passed the exam.</li>
+        <li>If I hadn't lost my phone, I could have called you.</li>
+        <li>If she hadn't eaten so much, she wouldn't have felt sick.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="card exercise">
+    <h3>🏋️ Übung 3: Welcher Typ? (1, 2 oder 3)</h3>
+    <ol class="en">
+      <li>If I were you, I would apologise.</li>
+      <li>If you heat ice, it melts. <span style="color:var(--muted);font-style:normal">(Achtung: Type 0!)</span></li>
+      <li>If she had asked me, I would have said yes.</li>
+      <li>If we hurry, we will catch the train.</li>
+    </ol>
+    <details>
+      <summary>Lösungen anzeigen</summary>
+      <ol>
+        <li>Type 2 (unreal Gegenwart – <i>If I were you</i> = Ratschlag)</li>
+        <li>Type 0 (allgemeine Wahrheit: present + present)</li>
+        <li>Type 3 (Vergangenheit, nicht passiert)</li>
+        <li>Type 1 (realistisch, Zukunft)</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Viel Erfolg bei der Arbeit! 🍀 &nbsp;·&nbsp; Good luck – you've got this! 💪
+</footer>
+
+</body>
+</html>
