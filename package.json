@@ -1,0 +1,11 @@
+{
+  "name": "schlafwelle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smarter Wecker als Web-App: weckt dich im Leichtschlaf innerhalb eines Weckfensters.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "python3 -m http.server 8080"
+  }
+}
