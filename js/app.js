@@ -1,7 +1,7 @@
 // Schlafwelle – Oberfläche und Ablauf einer Nacht.
 import { SleepAnalyzer, analyzeNight, personalCycleMin, predictCycleEnds, suggestBedtimes, isMoved } from './analyzer.js';
 import { simulateNight, STAGE_LABEL } from './simulator.js';
-import { SensorHub } from './sensors.js';
+import { SensorHub, sensorBlockReason } from './sensors.js';
 import { AlarmSound, TONES } from './alarm.js';
 import { hypnogramSvg, waveSvg, phaseStrip } from './charts.js';
 import {
@@ -174,6 +174,7 @@ import { fmtTime, fmtDay, fmtLongDay, fmtDur, nextOccurrence, clamp, esc } from 
         <p class="window-line">Weckfenster <b>${fmtTime(p.windowStart)} – ${fmtTime(p.alarm)}</b>. In dieser Zeit weckt dich Schlafwelle, sobald du leicht schläfst, spätestens aber um ${fmtTime(p.alarm)}.</p>
         <div class="fig wave" data-chart="wave"></div>
         <p class="hint">${hint}</p>
+        ${BLOCK_TEXT[sensorBlockReason()] ? `<p class="notice" role="note"><b>Achtung:</b> ${BLOCK_TEXT[sensorBlockReason()]} Die Demo-Nacht funktioniert trotzdem.</p>` : ''}
         <button class="btn primary big" data-action="start">Schlaf starten</button>
         <button class="btn ghost wide" data-action="demo">Demo-Nacht ansehen (${DEMO_SECONDS} Sek.)</button>
       </section>
@@ -352,6 +353,13 @@ import { fmtTime, fmtDay, fmtLongDay, fmtDur, nextOccurrence, clamp, esc } from 
         <li><b>Wecken.</b> Im Weckfenster klingelt es, sobald du dich bewegst und ein zweites Zeichen dazukommt: eine kräftige Bewegung, mehrere kurz hintereinander oder ein vorhergesagtes Zyklusende.</li>
         <li><b>Sicherheitsnetz.</b> Findet sich keine leichte Phase, klingelt es pünktlich zur Weckzeit. Verschlafen gibt es nicht.</li>
       </ol>
+      <h2>Aufs Handy bringen</h2>
+      <p>Bewegungssensor und Mikrofon gibt das Handy nur frei, wenn die App über eine <b>https-Adresse</b> geöffnet wird, nicht als Datei oder in einer Vorschau.</p>
+      <ol class="steps">
+        <li>Am Computer <b>app.netlify.com/drop</b> öffnen (kostenlos) und den App-Ordner hineinziehen. Liegt die App als einzelne Datei vor, diese vorher in <b>index.html</b> umbenennen und in einen eigenen Ordner legen.</li>
+        <li>Den angezeigten <b>https://…netlify.app</b>-Link auf dem Handy in Safari oder Chrome öffnen.</li>
+        <li>Über <b>Teilen → Zum Home-Bildschirm</b> installieren. Beim ersten „Schlaf starten“ den Zugriff auf Bewegung <b>erlauben</b>.</li>
+      </ol>
       <h2>Für eine gute Messung</h2>
       <ul class="tips">
         <li>Handy mit dem Display nach unten neben das Kissen auf die Matratze legen, nicht auf den Nachttisch.</li>
@@ -412,15 +420,29 @@ import { fmtTime, fmtDay, fmtLongDay, fmtDur, nextOccurrence, clamp, esc } from 
     }
   }
 
+  const BLOCK_TEXT = {
+    framed:
+      'Die Seite läuft in einer Vorschau (z. B. in der Datei-Ansicht einer App). Dort sind Bewegungssensor und Mikrofon gesperrt. Öffne sie direkt in Safari oder Chrome über eine https-Adresse.',
+    insecure:
+      'Die Seite ist nicht über https geöffnet. Handys geben Bewegungssensor und Mikrofon nur auf https-Seiten frei. Lade sie auf einen Webspace hoch (siehe „So geht’s“).',
+    file: 'Die Seite ist als Datei geöffnet. Handys sperren dann meistens Bewegungssensor und Mikrofon. Öffne sie über eine https-Adresse (siehe „So geht’s“).',
+  };
+
   function warnings() {
     const s = session;
     if (!s || s.demo) return [];
     const out = [];
     const hub = s.hub;
-    if (hub?.motionState === 'denied') out.push('Kein Zugriff auf den Bewegungssensor. Der Wecker klingelt zur festen Zeit.');
+    const block = BLOCK_TEXT[hub?.motionState] || BLOCK_TEXT[hub?.micState];
+    if (block) out.push(`${block} Bis dahin klingelt der Wecker zur festen Zeit.`);
+    if (hub?.motionState === 'denied')
+      out.push(
+        'Zugriff auf den Bewegungssensor wurde abgelehnt. Seite neu laden, „Schlaf starten“ tippen und „Erlauben“ wählen. Bis dahin klingelt der Wecker zur festen Zeit.',
+      );
     if (hub?.motionState === 'unsupported')
       out.push('Dieses Gerät liefert keine Bewegungsdaten (z. B. ein Computer). Der Wecker klingelt zur festen Zeit.');
-    if (hub?.micState === 'denied') out.push('Mikrofon nicht freigegeben, es wird nur die Bewegung genutzt.');
+    if (hub?.micState === 'denied' && !block)
+      out.push('Mikrofon nicht freigegeben, es wird nur die Bewegung genutzt. Das reicht für das Wecken aus.');
     if (wakeLockFailed) out.push('Der Bildschirm bleibt evtl. nicht an. Bitte die automatische Sperre ausschalten und das Ladekabel anschließen.');
     return out;
   }

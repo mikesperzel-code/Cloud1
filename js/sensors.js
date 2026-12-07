@@ -1,6 +1,26 @@
 // Schlafwelle – Sensoren: Beschleunigung (Bewegung) und optional Mikrofon (Pegel).
 // Es wird nichts aufgezeichnet: pro Sekunde bleiben nur zwei Zahlen übrig.
 
+/**
+ * Warum die Sensoren hier grundsätzlich gesperrt sind, oder null.
+ * - 'insecure': Seite nicht über https geöffnet (z. B. als Datei) – Browser sperren dann Sensor und Mikrofon.
+ * - 'framed': Seite läuft eingebettet, etwa in der Datei-Vorschau einer App.
+ * - 'file': als lokale Datei geöffnet – Handys sperren Sensor und Mikrofon dann meistens.
+ */
+export function sensorBlockReason() {
+  if (typeof window === 'undefined') return null;
+  let framed = false;
+  try {
+    framed = window.self !== window.top;
+  } catch {
+    framed = true;
+  }
+  if (framed) return 'framed';
+  if (!window.isSecureContext) return 'insecure';
+  if (location.protocol === 'file:') return 'file';
+  return null;
+}
+
 export class SensorHub {
   /**
    * @param {{useMic: boolean, audioCtx?: AudioContext, onSecond: (t:number, motion:number|null, sound:number|null) => void}} opts
@@ -20,6 +40,7 @@ export class SensorHub {
 
   /** Muss direkt aus einem Klick heraus aufgerufen werden (iOS-Berechtigung). */
   async start() {
+    const blocked = sensorBlockReason();
     // Erster Aufruf ohne vorheriges await, damit iOS den Klick als Auslöser erkennt.
     const permission =
       typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'
@@ -30,6 +51,8 @@ export class SensorHub {
     if (result === 'granted') {
       window.addEventListener('devicemotion', this._onMotion);
       this.motionState = 'ok';
+    } else if (blocked) {
+      this.motionState = blocked;
     } else {
       this.motionState = result === 'unsupported' ? 'unsupported' : 'denied';
     }
@@ -38,7 +61,7 @@ export class SensorHub {
 
     this._tick = setInterval(() => this._flush(), 1000);
     this._check = setTimeout(() => {
-      if (this.motionState === 'ok' && this.motionEvents === 0) this.motionState = 'unsupported';
+      if (this.motionState === 'ok' && this.motionEvents === 0) this.motionState = blocked || 'unsupported';
     }, 4000);
   }
 
@@ -64,7 +87,7 @@ export class SensorHub {
       }, 100);
       this.micState = 'ok';
     } catch {
-      this.micState = 'denied';
+      this.micState = sensorBlockReason() || 'denied';
       if (navigator.audioSession) navigator.audioSession.type = 'playback';
     }
   }

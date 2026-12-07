@@ -87,6 +87,8 @@ h3 { font-size: 15px; font-weight: 600; margin: 0; }
 .window-line b { color: var(--ink); }
 .hint { margin: 0 0 6px; color: var(--muted); font-size: 15px; }
 .hint b { color: var(--accent); }
+.notice { margin: 0 0 4px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255, 143, 98, .45); background: rgba(255, 143, 98, .08); font-size: 15px; }
+.notice b { color: var(--accent); }
 
 .fig { position: relative; }
 .fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -781,6 +783,26 @@ __mod["js/sensors.js"] = (() => {
 // Schlafwelle – Sensoren: Beschleunigung (Bewegung) und optional Mikrofon (Pegel).
 // Es wird nichts aufgezeichnet: pro Sekunde bleiben nur zwei Zahlen übrig.
 
+/**
+ * Warum die Sensoren hier grundsätzlich gesperrt sind, oder null.
+ * - 'insecure': Seite nicht über https geöffnet (z. B. als Datei) – Browser sperren dann Sensor und Mikrofon.
+ * - 'framed': Seite läuft eingebettet, etwa in der Datei-Vorschau einer App.
+ * - 'file': als lokale Datei geöffnet – Handys sperren Sensor und Mikrofon dann meistens.
+ */
+function sensorBlockReason() {
+  if (typeof window === 'undefined') return null;
+  let framed = false;
+  try {
+    framed = window.self !== window.top;
+  } catch {
+    framed = true;
+  }
+  if (framed) return 'framed';
+  if (!window.isSecureContext) return 'insecure';
+  if (location.protocol === 'file:') return 'file';
+  return null;
+}
+
 class SensorHub {
   /**
    * @param {{useMic: boolean, audioCtx?: AudioContext, onSecond: (t:number, motion:number|null, sound:number|null) => void}} opts
@@ -800,6 +822,7 @@ class SensorHub {
 
   /** Muss direkt aus einem Klick heraus aufgerufen werden (iOS-Berechtigung). */
   async start() {
+    const blocked = sensorBlockReason();
     // Erster Aufruf ohne vorheriges await, damit iOS den Klick als Auslöser erkennt.
     const permission =
       typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'
@@ -810,6 +833,8 @@ class SensorHub {
     if (result === 'granted') {
       window.addEventListener('devicemotion', this._onMotion);
       this.motionState = 'ok';
+    } else if (blocked) {
+      this.motionState = blocked;
     } else {
       this.motionState = result === 'unsupported' ? 'unsupported' : 'denied';
     }
@@ -818,7 +843,7 @@ class SensorHub {
 
     this._tick = setInterval(() => this._flush(), 1000);
     this._check = setTimeout(() => {
-      if (this.motionState === 'ok' && this.motionEvents === 0) this.motionState = 'unsupported';
+      if (this.motionState === 'ok' && this.motionEvents === 0) this.motionState = blocked || 'unsupported';
     }, 4000);
   }
 
@@ -844,7 +869,7 @@ class SensorHub {
       }, 100);
       this.micState = 'ok';
     } catch {
-      this.micState = 'denied';
+      this.micState = sensorBlockReason() || 'denied';
       if (navigator.audioSession) navigator.audioSession.type = 'playback';
     }
   }
@@ -894,7 +919,7 @@ class SensorHub {
   }
 }
 
-return { SensorHub };
+return { sensorBlockReason, SensorHub };
 })();
 
 // ---- js/alarm.js ----
@@ -1378,7 +1403,7 @@ __mod["js/app.js"] = (() => {
 // Schlafwelle – Oberfläche und Ablauf einer Nacht.
 const { SleepAnalyzer, analyzeNight, personalCycleMin, predictCycleEnds, suggestBedtimes, isMoved } = __mod["js/analyzer.js"];
 const { simulateNight, STAGE_LABEL } = __mod["js/simulator.js"];
-const { SensorHub } = __mod["js/sensors.js"];
+const { SensorHub, sensorBlockReason } = __mod["js/sensors.js"];
 const { AlarmSound, TONES } = __mod["js/alarm.js"];
 const { hypnogramSvg, waveSvg, phaseStrip } = __mod["js/charts.js"];
 const {
@@ -1551,6 +1576,7 @@ const { fmtTime, fmtDay, fmtLongDay, fmtDur, nextOccurrence, clamp, esc } = __mo
         <p class="window-line">Weckfenster <b>${fmtTime(p.windowStart)} – ${fmtTime(p.alarm)}</b>. In dieser Zeit weckt dich Schlafwelle, sobald du leicht schläfst, spätestens aber um ${fmtTime(p.alarm)}.</p>
         <div class="fig wave" data-chart="wave"></div>
         <p class="hint">${hint}</p>
+        ${BLOCK_TEXT[sensorBlockReason()] ? `<p class="notice" role="note"><b>Achtung:</b> ${BLOCK_TEXT[sensorBlockReason()]} Die Demo-Nacht funktioniert trotzdem.</p>` : ''}
         <button class="btn primary big" data-action="start">Schlaf starten</button>
         <button class="btn ghost wide" data-action="demo">Demo-Nacht ansehen (${DEMO_SECONDS} Sek.)</button>
       </section>
@@ -1729,6 +1755,13 @@ const { fmtTime, fmtDay, fmtLongDay, fmtDur, nextOccurrence, clamp, esc } = __mo
         <li><b>Wecken.</b> Im Weckfenster klingelt es, sobald du dich bewegst und ein zweites Zeichen dazukommt: eine kräftige Bewegung, mehrere kurz hintereinander oder ein vorhergesagtes Zyklusende.</li>
         <li><b>Sicherheitsnetz.</b> Findet sich keine leichte Phase, klingelt es pünktlich zur Weckzeit. Verschlafen gibt es nicht.</li>
       </ol>
+      <h2>Aufs Handy bringen</h2>
+      <p>Bewegungssensor und Mikrofon gibt das Handy nur frei, wenn die App über eine <b>https-Adresse</b> geöffnet wird, nicht als Datei oder in einer Vorschau.</p>
+      <ol class="steps">
+        <li>Am Computer <b>app.netlify.com/drop</b> öffnen (kostenlos) und den App-Ordner hineinziehen. Liegt die App als einzelne Datei vor, diese vorher in <b>index.html</b> umbenennen und in einen eigenen Ordner legen.</li>
+        <li>Den angezeigten <b>https://…netlify.app</b>-Link auf dem Handy in Safari oder Chrome öffnen.</li>
+        <li>Über <b>Teilen → Zum Home-Bildschirm</b> installieren. Beim ersten „Schlaf starten“ den Zugriff auf Bewegung <b>erlauben</b>.</li>
+      </ol>
       <h2>Für eine gute Messung</h2>
       <ul class="tips">
         <li>Handy mit dem Display nach unten neben das Kissen auf die Matratze legen, nicht auf den Nachttisch.</li>
@@ -1789,15 +1822,29 @@ const { fmtTime, fmtDay, fmtLongDay, fmtDur, nextOccurrence, clamp, esc } = __mo
     }
   }
 
+  const BLOCK_TEXT = {
+    framed:
+      'Die Seite läuft in einer Vorschau (z. B. in der Datei-Ansicht einer App). Dort sind Bewegungssensor und Mikrofon gesperrt. Öffne sie direkt in Safari oder Chrome über eine https-Adresse.',
+    insecure:
+      'Die Seite ist nicht über https geöffnet. Handys geben Bewegungssensor und Mikrofon nur auf https-Seiten frei. Lade sie auf einen Webspace hoch (siehe „So geht’s“).',
+    file: 'Die Seite ist als Datei geöffnet. Handys sperren dann meistens Bewegungssensor und Mikrofon. Öffne sie über eine https-Adresse (siehe „So geht’s“).',
+  };
+
   function warnings() {
     const s = session;
     if (!s || s.demo) return [];
     const out = [];
     const hub = s.hub;
-    if (hub?.motionState === 'denied') out.push('Kein Zugriff auf den Bewegungssensor. Der Wecker klingelt zur festen Zeit.');
+    const block = BLOCK_TEXT[hub?.motionState] || BLOCK_TEXT[hub?.micState];
+    if (block) out.push(`${block} Bis dahin klingelt der Wecker zur festen Zeit.`);
+    if (hub?.motionState === 'denied')
+      out.push(
+        'Zugriff auf den Bewegungssensor wurde abgelehnt. Seite neu laden, „Schlaf starten“ tippen und „Erlauben“ wählen. Bis dahin klingelt der Wecker zur festen Zeit.',
+      );
     if (hub?.motionState === 'unsupported')
       out.push('Dieses Gerät liefert keine Bewegungsdaten (z. B. ein Computer). Der Wecker klingelt zur festen Zeit.');
-    if (hub?.micState === 'denied') out.push('Mikrofon nicht freigegeben, es wird nur die Bewegung genutzt.');
+    if (hub?.micState === 'denied' && !block)
+      out.push('Mikrofon nicht freigegeben, es wird nur die Bewegung genutzt. Das reicht für das Wecken aus.');
     if (wakeLockFailed) out.push('Der Bildschirm bleibt evtl. nicht an. Bitte die automatische Sperre ausschalten und das Ladekabel anschließen.');
     return out;
   }
