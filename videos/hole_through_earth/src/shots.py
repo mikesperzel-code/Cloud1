@@ -139,6 +139,11 @@ def tunnel_scene(hot=False):
     else:
         wm = strata_mat('rock', [(0.22, 0.13, 0.07), (0.5, 0.33, 0.2), (0.15, 0.09, 0.05), (0.6, 0.45, 0.3), (0.3, 0.22, 0.18)], scale=0.9)
     t = tube('tun', 2.6, -25, 25, 160, 400)
+    if hot:
+        try:
+            wm.cycles.emission_sampling = 'NONE'
+        except Exception:
+            pass
     t.data.materials.append(wm)
     smooth(t, 0)
     cm = mat('cap', (1, 0.6, 0.2), 0.5, emit=(1.0, 0.55, 0.15) if hot else (0.02, 0.015, 0.01), estr=3.0 if hot else 0.0)
@@ -298,7 +303,8 @@ def shot_s8a():
         dur = (f1 - f0) / 30
         k = ease((t - 0.6) / (dur - 0.7))
         d = 0.05 * (340 ** k)  # exponential pull-back
-        tgt = vlerp((0.0, -0.3, ztop - depth / 2), (0, -0.6, 0.6), k ** 3)
+        dend = 0.05 * 340
+        tgt = vlerp((0.0, -0.3, ztop - depth / 2), (0, -0.6, 0.6), min(1.0, 0.024 * d * (1 - k ** 8) + k ** 8))
         cam.location = tgt + dirv * d
         look(cam, tgt)
     render_frames('s8a', f0, f1, setp)
