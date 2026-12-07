@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e22">
+  <meta name="description" content="Smarter Wecker: weckt dich im Weckfenster, sobald du leicht schläfst.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Schlafwelle">
+  <title>Schlafwelle</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZGF3biIgY3g9IjUwJSIgY3k9Ijc4JSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY4ZjYyIiBzdG9wLW9wYWNpdHk9Ii41NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjhmNjIiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiMxMDBlMjIiLz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNkYXduKSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjMwMCIgcj0iNzgiIGZpbGw9IiNmZjhmNjIiLz4KICA8cGF0aCBkPSJNNTYgMzE4YzU4IDAgNzQtMTEyIDEzNi0xMTJzODIgMTY4IDE0NCAxNjggNzAtMTEwIDEyMC0xMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2IzYThmZiIgc3Ryb2tlLXdpZHRoPSIzMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+  <style>
+/* VOICE: ruhig, nächtlich, zärtlich. Wenige Farben, viel Luft, nichts blendet.
+   IDEA: ein Wellenschreiber des Schlafs; das Weckfenster ist die Morgenröte am Horizont.
+   PICTURE: die erwartete Schlafkurve bis zum Wecker, Zyklusenden als Lichtpunkte im Morgenstreifen.
+   COLOUR and TYPE: Nachtviolett, Flieder = leicht, Indigo = tief, Morgenkoralle als einziger Akzent; Systemschrift, Ziffern tabellarisch.
+   LAYOUT: eine ruhige Spalte bis 560px, große Weckzeit oben, Kurve darunter, Startknopf in Daumenhöhe. */
+
+:root {
+  color-scheme: dark;
+  --bg: #100e22;
+  --card: #1a1734;
+  --card2: #221e42;
+  --line: #2f2a57;
+  --ink: #f1edff;
+  --muted: #a6a0cf;
+  --faint: #6e6999;
+  --accent: #ff8f62;
+  --accent-ink: #2b1006;
+  --ph-w: #ff8f62;
+  --ph-l: #b3a8ff;
+  --ph-d: #5a4be6;
+  --night: #b4583a;
+  --danger: #ff7a85;
+  --r: 18px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+b { font-weight: 650; }
+h1 { font-size: clamp(30px, 8vw, 40px); line-height: 1.08; font-weight: 650; letter-spacing: -0.02em; margin: 8px 0 12px; text-wrap: balance; }
+h2 { font-size: 20px; line-height: 1.25; margin: 32px 0 10px; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+.clock, .bigtime, dd, .tick, .wave-lbl, .crest-lbl { font-variant-numeric: tabular-nums; }
+
+.screen {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(14px + var(--safe-t)) max(18px, 5vw) calc(104px + var(--safe-b));
+}
+
+.top { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 8px; }
+.brand { font-weight: 650; font-size: 17px; letter-spacing: -0.01em; }
+.logo { width: 28px; height: 28px; }
+.logo-sun { fill: var(--accent); }
+.logo-wave { fill: none; stroke: var(--ph-l); stroke-width: 2.6; stroke-linecap: round; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--card2); color: var(--muted); }
+
+/* ---------- Startseite ---------- */
+.hero { display: grid; gap: 12px; }
+.lbl { color: var(--muted); font-size: 15px; }
+.timepick { position: relative; display: flex; align-items: baseline; gap: 14px; margin-top: -6px; }
+.bigtime { font-size: clamp(76px, 24vw, 116px); font-weight: 250; line-height: 1; letter-spacing: -0.03em; }
+.timepick input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0;
+  opacity: 0; border: 0; cursor: pointer; font-size: 16px; -webkit-appearance: none; appearance: none;
+}
+.timepick input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.edit-hint { font-size: 14px; color: var(--accent); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; white-space: nowrap; }
+.timepick:focus-within .bigtime { text-decoration: underline 2px var(--accent); text-underline-offset: 10px; }
+.window-line { margin: 0; color: var(--muted); }
+.window-line b { color: var(--ink); }
+.hint { margin: 0 0 6px; color: var(--muted); font-size: 15px; }
+.hint b { color: var(--accent); }
+
+.fig { position: relative; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fig.wave { height: clamp(170px, 44vw, 220px); margin: 4px 0; }
+.wave-line { fill: none; stroke: var(--ph-l); stroke-width: 2.5; stroke-linejoin: round; }
+.wave-base { stroke: var(--line); }
+.wave-alarm { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.crest { fill: var(--ph-l); }
+.crest.hit { fill: var(--accent); stroke: var(--bg); stroke-width: 3; }
+.crest-lbl { fill: var(--accent); font-size: 13px; font-weight: 600; }
+.wave-lbl { fill: var(--faint); font-size: 13px; }
+.wave-lbl.strong { fill: var(--accent); font-weight: 600; }
+
+/* ---------- Knöpfe ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  border: 1px solid transparent; font-weight: 600; font-size: 16px; text-align: center;
+  transition: transform .12s ease, background .2s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.big { width: 100%; min-height: 60px; font-size: 19px; }
+.btn.wide { width: 100%; }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn.small { min-height: 44px; padding: 0 16px; font-size: 15px; justify-self: start; }
+.btn.danger { color: var(--danger); }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; min-height: 44px; }
+
+/* ---------- Karten und Einstellungen ---------- */
+.card { display: block; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; margin-top: 18px; text-align: left; }
+.settings h2 { margin: 0 0 4px; font-size: 18px; }
+.row { display: grid; gap: 10px; padding: 16px 0 6px; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; }
+.help { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 15px; }
+.chip[aria-checked="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+.switch-row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+.switch-row .help { margin-top: 4px; }
+.switch { width: 56px; height: 34px; border-radius: 99px; border: 1px solid var(--line); background: var(--card2); padding: 3px; position: relative; }
+.switch span { display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--muted); transition: transform .2s ease; }
+.switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.switch[aria-checked="true"] span { transform: translateX(22px); background: var(--accent-ink); }
+
+.night-card { display: grid; gap: 10px; color: var(--ink); }
+.nc-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
+.nc-top b { color: var(--ink); font-size: 16px; white-space: nowrap; }
+.nc-bot { font-size: 14px; color: var(--muted); }
+.strip { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--card2); }
+.strip .ph-w { background: var(--ph-w); }
+.strip .ph-l { background: var(--ph-l); }
+.strip .ph-d { background: var(--ph-d); }
+
+/* ---------- Navigation ---------- */
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 6px max(10px, calc(50vw - 270px)) calc(6px + var(--safe-b));
+  background: rgba(16, 14, 34, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+}
+.tab { min-height: 48px; background: none; border: 0; color: var(--muted); font-size: 15px; font-weight: 600; border-radius: 12px; }
+.tab[aria-current="page"] { color: var(--ink); background: var(--card); }
+
+/* ---------- Nacht-Ansicht ---------- */
+[data-view="track"], [data-view="snooze"] { background: #000; }
+.screen.track { min-height: 100dvh; padding-bottom: calc(24px + var(--safe-b)); display: flex; flex-direction: column; gap: 10px; color: var(--night); }
+.track-top { display: flex; justify-content: center; min-height: 32px; }
+.pill { font-size: 13px; padding: 4px 12px; border-radius: 99px; border: 1px solid #3a1a12; color: var(--night); }
+.track .clock { text-align: center; font-size: clamp(88px, 27vw, 150px); font-weight: 200; line-height: 1; letter-spacing: -0.04em; margin-top: 4vh; }
+.track-sub { text-align: center; margin: 0; color: #8a4a35; }
+.track-sub b { color: var(--night); }
+.track-status { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 6px 0 0; font-size: 16px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #5a2a1c; }
+.dot.ph-w { background: var(--ph-w); }
+.dot.ph-l { background: var(--ph-l); }
+.dot.ph-d { background: var(--ph-d); }
+.fig.live { height: 96px; margin-top: 8px; opacity: .75; }
+.meter { height: 4px; border-radius: 2px; background: #1c0e0a; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--night); transition: width .3s ease; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 0; text-align: center; }
+.facts dt { font-size: 12px; color: #7a3f2d; }
+.facts dd { margin: 2px 0 0; font-size: 17px; }
+.warn { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.warn li { border: 1px solid #4a2016; border-radius: 12px; padding: 10px 12px; color: #d98a6c; }
+.track-actions { margin-top: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; padding-top: 16px; }
+.track .btn.ghost { border-color: #3a1a12; color: var(--night); }
+.btn.hold { position: relative; overflow: hidden; background: #1c0e0a; color: var(--night); border-color: #3a1a12; }
+.btn.hold .fill { position: absolute; inset: 0; width: 0; background: #4a2016; }
+.btn.hold.holding .fill { width: 100%; transition: width 1.2s linear; }
+.hold-lbl { position: relative; }
+.is-demo .clock { color: var(--ph-l); }
+.screen.track.is-demo { color: var(--ink); }
+.is-demo .pill { border-color: var(--line); color: var(--ph-l); }
+.is-demo .track-sub, .is-demo .facts dt { color: var(--faint); }
+.is-demo .track-sub b { color: var(--ink); }
+.is-demo .fig.live { opacity: 1; }
+.is-demo .meter { background: var(--card); }
+.is-demo .meter span { background: var(--ph-l); }
+.is-demo .btn.ghost { border-color: var(--line); color: var(--ink); }
+
+.dimmer { position: fixed; inset: 0; z-index: 20; background: #000; display: none; }
+.dimmed .dimmer { display: block; }
+.dim-clock { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font-size: 54px; font-weight: 200; color: #4a2318; animation: drift 240s ease-in-out infinite alternate; }
+.dim-hint { position: absolute; bottom: calc(24px + var(--safe-b)); width: 100%; text-align: center; color: #2a130d; font-size: 13px; }
+@keyframes drift { from { transform: translate(-60%, -70%); } to { transform: translate(-40%, -20%); } }
+
+/* ---------- Wecken ---------- */
+[data-view="alarm"] { background: #1b1030; }
+.screen.alarm { position: relative; min-height: 100dvh; overflow: hidden; padding-bottom: calc(28px + var(--safe-b)); display: flex; flex-direction: column; justify-content: flex-end; }
+.sun {
+  position: fixed; left: 50%; bottom: -60vmax; width: 120vmax; height: 120vmax; transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffd2a8 0%, #ff8f62 28%, rgba(224, 96, 106, .55) 55%, rgba(27, 16, 48, 0) 100%);
+  animation: rise 60s ease-out forwards;
+}
+@keyframes rise { from { bottom: -84vmax; } to { bottom: -58vmax; } }
+.alarm-body { position: relative; display: grid; gap: 14px; text-align: center; }
+.greet { margin: 0; font-size: 22px; font-weight: 600; }
+.alarm .clock { font-size: clamp(88px, 27vw, 150px); font-weight: 250; line-height: 1; letter-spacing: -0.04em; }
+.reason { margin: 0 auto 10px; max-width: 34ch; font-size: 17px; }
+.truth { margin: -4px 0 6px; font-size: 14px; color: var(--ink); opacity: .85; }
+.alarm .btn.primary { background: var(--ink); color: #1b1030; }
+.alarm .btn.ghost { border-color: rgba(255, 255, 255, .35); }
+.sound-note { margin: 0; font-size: 14px; }
+.sound-note .linkish { color: var(--ink); }
+
+/* ---------- Auswertung ---------- */
+.back { background: none; border: 0; color: var(--muted); font-size: 16px; min-height: 44px; padding: 0 8px 0 0; }
+.top .tag { margin-left: auto; }
+.kicker { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.lede { color: var(--muted); font-size: 17px; margin: 0 0 18px; }
+.fig.hyp { height: 250px; margin: 8px 0 4px; }
+.win { fill: var(--accent); fill-opacity: .1; }
+.win-lbl { fill: var(--accent); font-size: 12px; font-weight: 600; }
+.lane { stroke: var(--line); stroke-dasharray: 2 4; }
+.lane-lbl, .tick { fill: var(--faint); font-size: 12px; }
+.conn { stroke: var(--faint); stroke-width: 1; opacity: .6; }
+rect.ph-w { fill: var(--ph-w); }
+rect.ph-l { fill: var(--ph-l); }
+rect.ph-d { fill: var(--ph-d); }
+.act { fill: var(--muted); opacity: .55; }
+.wake-line { stroke: var(--accent); stroke-width: 2; }
+.wake-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.track .win { fill: var(--night); fill-opacity: .12; }
+.track .act { fill: var(--night); }
+.is-demo .act { fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 6px 0 18px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend .ph-w { background: var(--ph-w); }
+.legend .ph-l { background: var(--ph-l); }
+.legend .ph-d { background: var(--ph-d); }
+.legend .win-i { background: rgba(255, 143, 98, .25); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
+.stats > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.stats dt { font-size: 13px; color: var(--muted); }
+.stats dd { margin: 4px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.stats dd small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.stats.overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats.overview dd { font-size: 19px; }
+.note { font-size: 13px; color: var(--faint); margin: 0 0 18px; }
+
+/* ---------- Verlauf und Hilfe ---------- */
+.nights { list-style: none; margin: 0; padding: 0; }
+.nights .card { margin-top: 10px; }
+.empty { text-align: left; padding: 8vh 0 0; }
+.empty p { color: var(--muted); }
+.help h1 { margin-top: 4px; }
+.steps, .tips { padding-left: 20px; display: grid; gap: 10px; color: var(--muted); }
+.steps b, .tips b { color: var(--ink); }
+.help p { color: var(--muted); }
+.help .btn { margin-top: 24px; }
+.resume .btn { margin-top: 12px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(90px + var(--safe-b)); transform: translateX(-50%); z-index: 30;
+  background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 14px; font-weight: 600; font-size: 15px;
+  max-width: calc(100vw - 32px); box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+}
+
+@media (max-width: 380px) {
+  .stats.overview { grid-template-columns: minmax(0, 1fr); }
+  .facts dd { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun, .dim-clock { animation: none; }
+  .sun { bottom: -58vmax; }
+  .btn, .switch span, .meter span { transition: none; }
+}
+</style>
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <noscript><p style="padding:24px">Schlafwelle braucht JavaScript.</p></noscript>
+  </main>
+  <script>
+(() => {
+const __mod = {};
+// ---- js/analyzer.js ----
+__mod["js/analyzer.js"] = (() => {
+// Schlafwelle – Schlafphasen-Schätzung aus Bewegung (Aktigraphie) und optional Geräuschen.
+//
+// Grundidee: Ein Handy auf der Matratze spürt jede Körperbewegung. Bewegungen
+// treten vor allem im Leichtschlaf und an den Übergängen zwischen zwei
+// Schlafzyklen auf; im Tiefschlaf (und im REM-Schlaf) liegt man fast reglos.
+// Der Analyzer fasst die Sekundenwerte zu Minuten-Epochen zusammen, schätzt
+// daraus die Phase und entscheidet im Weckfenster, ob jetzt ein guter Moment
+// zum Wecken ist.
+//
+// Dieses Modul ist bewusst frei von Browser-APIs, damit es in Node getestet
+// werden kann.
+
+const EPOCH_MS = 60_000;
+const ONSET_STILL = 10; // ruhige Minuten am Stück, ab denen man als eingeschlafen gilt
+const DEEP_AFTER = 10; // live: so viele ruhige Minuten, dann "tief"
+const LONG_STILL = 15; // ruhige Strecke, die einem Tief-/REM-Block entspricht
+const DEEP_LEAD = 8; // so lange nach der letzten Bewegung gilt man noch als leicht schlafend
+const AWAKE_SECS = 12; // Bewegungssekunden pro Minute, die "wach" bedeuten
+const PRED_TOL_MS = 15 * 60_000; // Toleranz um ein vorhergesagtes Zyklusende
+const DEFAULT_CYCLE_MIN = 90;
+const MIN_CYCLE_GAP = 70; // Schlafzyklen sind selten kürzer; dichtere Bewegungen gehören zum selben Wechsel
+const DEFAULT_LATENCY_MIN = 15;
+
+const SENSITIVITY = {
+  low: { k: 4.0, minDelta: 0.03, strong: 6, soundDb: 15 },
+  medium: { k: 3.0, minDelta: 0.018, strong: 4, soundDb: 12 },
+  high: { k: 2.2, minDelta: 0.01, strong: 2, soundDb: 9 },
+};
+
+function percentile(values, p) {
+  if (!values.length) return NaN;
+  const s = Array.from(values).sort((a, b) => a - b);
+  const idx = (s.length - 1) * p;
+  const lo = Math.floor(idx);
+  const hi = Math.ceil(idx);
+  return s[lo] + (s[hi] - s[lo]) * (idx - lo);
+}
+
+const median = (values) => percentile(values, 0.5);
+
+/** Hat sich in dieser Minute jemand bewegt? Einzelne winzige Ausschläge zählen nicht. */
+function isMoved(e) {
+  return (e.m >= 1 && e.a >= 0.3) || e.sb >= 1;
+}
+
+function awakeAt(epochs, i, causal) {
+  if (epochs[i].m >= AWAKE_SECS) return true;
+  const from = Math.max(0, causal ? i - 2 : i - 1);
+  const to = Math.min(epochs.length - 1, causal ? i : i + 1);
+  let sum = 0;
+  for (let k = from; k <= to; k++) sum += epochs[k].m;
+  return sum >= 2 * AWAKE_SECS;
+}
+
+/** Ruhiges Fenster zum Einschlafen: beginnt ruhig, höchstens eine kleine Bewegung, nie wach. */
+function quietWindow(epochs, from, len, causal) {
+  if (from < 0 || from + len > epochs.length || isMoved(epochs[from])) return false;
+  let moves = 0;
+  for (let k = from; k < from + len; k++) {
+    if (awakeAt(epochs, k, causal)) return false;
+    if (isMoved(epochs[k])) moves++;
+  }
+  return moves <= 1;
+}
+
+/**
+ * Zyklusgrenzen aus Einschlafzeitpunkt und Bewegungen nach langer Ruhe. Liegen zwei
+ * solche Bewegungen dicht beieinander, gehören sie zum selben Zykluswechsel.
+ */
+function cycleBoundaries(markIdx, minGap = MIN_CYCLE_GAP) {
+  const kept = [];
+  for (const m of markIdx) if (!kept.length || m - kept[kept.length - 1] >= minGap) kept.push(m);
+  return kept;
+}
+
+/** Median der Zykluslängen, gemischt mit dem persönlichen Vorwissen. */
+function estimateCycleMin(markIdx, prior = DEFAULT_CYCLE_MIN) {
+  const b = cycleBoundaries(markIdx);
+  const intervals = [];
+  for (let k = 1; k < b.length; k++) {
+    const d = b[k] - b[k - 1];
+    if (d >= 60 && d <= 130) intervals.push(d);
+  }
+  if (!intervals.length) return prior;
+  const w = Math.min(intervals.length / 3, 1) * 0.7;
+  return Math.round(median(intervals) * w + prior * (1 - w));
+}
+
+class SleepAnalyzer {
+  constructor({ start, sensitivity = 'medium', priorCycleMin = DEFAULT_CYCLE_MIN } = {}) {
+    this.start = start;
+    this.sensKey = SENSITIVITY[sensitivity] ? sensitivity : 'medium';
+    this.sens = SENSITIVITY[this.sensKey];
+    this.priorCycleMin = priorCycleMin;
+    this.epochs = [];
+    this.livePhases = [];
+    this.floorHist = [];
+    this.soundFloorHist = [];
+    this.floor = null;
+    this.soundFloor = null;
+    this.stillStreak = 0;
+    this.onset = null; // Epochen-Index des Einschlafens
+    this.arousals = []; // Epochen-Indizes: Bewegung nach langer Ruhe = Zyklusende
+    this.moveSecs = []; // Zeitstempel der Bewegungssekunden (letzte 15 Min)
+    this.lastLevel = 0; // letzte Bewegung relativ zur Schwelle (für die Live-Anzeige)
+    this._newEpoch(start);
+  }
+
+  static restore(snap) {
+    const a = new SleepAnalyzer(snap);
+    a.floorHist = snap.floorHist || [];
+    a.soundFloorHist = snap.soundFloorHist || [];
+    a.floor = a.floorHist.length ? percentile(a.floorHist, 0.25) : null;
+    a.soundFloor = a.soundFloorHist.length ? percentile(a.soundFloorHist, 0.25) : null;
+    for (const e of snap.epochs || []) a._pushEpoch(e);
+    a._newEpoch(a.start + a.epochs.length * EPOCH_MS);
+    return a;
+  }
+
+  snapshot() {
+    return {
+      start: this.start,
+      sensitivity: this.sensKey,
+      priorCycleMin: this.priorCycleMin,
+      epochs: this.epochs,
+      floorHist: this.floorHist,
+      soundFloorHist: this.soundFloorHist,
+    };
+  }
+
+  _newEpoch(t) {
+    this.cur = { t, motion: [], sound: [], m: 0, a: 0, onsets: 0, loud: false };
+  }
+
+  get motionThreshold() {
+    let f = this.floor;
+    if (f == null && this.cur.motion.length >= 5) f = percentile(this.cur.motion, 0.25);
+    if (f == null) return null;
+    return Math.max(f * this.sens.k, f + this.sens.minDelta);
+  }
+
+  get soundThreshold() {
+    let f = this.soundFloor;
+    if (f == null && this.cur.sound.length >= 5) f = percentile(this.cur.sound, 0.25);
+    return f == null ? null : f + this.sens.soundDb;
+  }
+
+  /**
+   * Eine Sekunde Messdaten verarbeiten.
+   * @param {number} t Zeitstempel (ms)
+   * @param {number|null} motion RMS der hochpassgefilterten Beschleunigung (m/s²)
+   * @param {number|null} sound Pegel in dBFS
+   * @returns {object[]} in diesem Schritt abgeschlossene Epochen
+   */
+  addSecond(t, motion, sound = null) {
+    const closed = [];
+    while (t >= this.cur.t + EPOCH_MS) closed.push(this._closeEpoch());
+
+    const hasMotion = motion != null && Number.isFinite(motion);
+    if (hasMotion) {
+      const thr = this.motionThreshold;
+      this.cur.motion.push(motion);
+      this.lastLevel = thr ? motion / thr : 0;
+      if (thr != null && motion > thr) {
+        this.cur.m++;
+        this.cur.a += Math.min(motion / thr - 1, 10);
+        this.moveSecs.push(t);
+      }
+    }
+    if (sound != null && Number.isFinite(sound)) {
+      const thr = this.soundThreshold;
+      this.cur.sound.push(sound);
+      const loud = thr != null && sound > thr;
+      if (loud && !this.cur.loud) {
+        this.cur.onsets++;
+        const prev = this.epochs[this.epochs.length - 1];
+        // Ohne Bewegungssensor zählt ein Geräusch (Rascheln) als Bewegung – außer beim Schnarchen.
+        if (!hasMotion && !(prev && prev.sn)) this.moveSecs.push(t);
+      }
+      this.cur.loud = loud;
+    }
+
+    const cutoff = t - 15 * 60_000;
+    while (this.moveSecs.length && this.moveSecs[0] <= cutoff) this.moveSecs.shift();
+    return closed;
+  }
+
+  _closeEpoch() {
+    const c = this.cur;
+    if (c.motion.length >= 20) {
+      this.floorHist.push(median(c.motion));
+      if (this.floorHist.length > 90) this.floorHist.shift();
+      this.floor = percentile(this.floorHist, 0.25);
+    }
+    if (c.sound.length >= 20) {
+      this.soundFloorHist.push(median(c.sound));
+      if (this.soundFloorHist.length > 90) this.soundFloorHist.shift();
+      this.soundFloor = percentile(this.soundFloorHist, 0.25);
+    }
+    // Viele regelmäßige laute Momente pro Minute = Schnarchen, kein Hinweis auf Bewegung.
+    const sn = c.onsets >= 6 ? 1 : 0;
+    const e = {
+      t: c.t,
+      m: c.m,
+      a: Math.round(c.a * 100) / 100,
+      sb: sn ? 0 : Math.min(c.onsets, 5),
+      sn,
+      g: c.motion.length === 0 && c.sound.length === 0 ? 1 : 0,
+    };
+    this._pushEpoch(e);
+    this._newEpoch(c.t + EPOCH_MS);
+    return e;
+  }
+
+  _pushEpoch(e) {
+    const i = this.epochs.length;
+    this.epochs.push(e);
+    if (isMoved(e)) {
+      if (this.onset != null && this.stillStreak >= LONG_STILL) this.arousals.push(i);
+      this.stillStreak = 0;
+    } else {
+      this.stillStreak++;
+    }
+    if (this.onset == null && quietWindow(this.epochs, i - ONSET_STILL + 1, ONSET_STILL, true)) {
+      this.onset = i - ONSET_STILL + 1;
+    }
+    this.livePhases.push(this._livePhase(i));
+  }
+
+  _livePhase(i) {
+    if (awakeAt(this.epochs, i, true)) return 'w';
+    if (this.onset == null) return 'w';
+    if (this.stillStreak >= DEEP_AFTER && i - this.onset >= 15) return 'd';
+    return 'l';
+  }
+
+  get currentPhase() {
+    return this.livePhases[this.livePhases.length - 1] || 'w';
+  }
+
+  get onsetTime() {
+    return this.onset == null ? null : this.epochs[this.onset].t;
+  }
+
+  cycleMinutes() {
+    if (this.onset == null) return this.priorCycleMin;
+    return estimateCycleMin([this.onset, ...this.arousals], this.priorCycleMin);
+  }
+
+  /** Nächstes vorhergesagtes Zyklusende (ms) ab dem letzten erkannten Zyklusbeginn. */
+  nextCycleEnd(now) {
+    if (this.onset == null) return null;
+    const b = cycleBoundaries([this.onset, ...this.arousals]);
+    const anchorIdx = b[b.length - 1];
+    const anchor = this.epochs[anchorIdx].t;
+    const cyc = this.cycleMinutes() * 60_000;
+    const n = Math.max(1, Math.round((now - anchor) / cyc));
+    return anchor + n * cyc;
+  }
+
+  inPredictedLightWindow(now) {
+    const end = this.nextCycleEnd(now);
+    return end != null && Math.abs(now - end) <= PRED_TOL_MS;
+  }
+
+  /**
+   * Soll jetzt geweckt werden?
+   * - Weckzeit erreicht → immer (Sicherheitsnetz).
+   * - Im Fenster: nur bei Bewegung UND einem zweiten Hinweis auf Leichtschlaf
+   *   (kräftige Bewegung, mehrere Bewegungen in kurzer Zeit oder vorhergesagtes Zyklusende).
+   */
+  wakeDecision(now, { alarm, windowStart }) {
+    if (now >= alarm) return { wake: true, reason: 'deadline' };
+    if (now < windowStart) return { wake: false };
+    let recent = 0;
+    let earlier = false;
+    for (const t of this.moveSecs) {
+      if (t > now - 60_000) recent++;
+      else if (t > now - 10 * 60_000 && t <= now - 90_000) earlier = true;
+    }
+    if (!recent) return { wake: false };
+    if (recent >= AWAKE_SECS) return { wake: true, reason: 'awake' };
+    if (this.onset == null) return recent >= 2 ? { wake: true, reason: 'awake' } : { wake: false };
+    const strong = recent >= this.sens.strong;
+    if (strong || earlier || this.inPredictedLightWindow(now)) return { wake: true, reason: 'light' };
+    return { wake: false };
+  }
+}
+
+/**
+ * Nachträgliche Auswertung einer ganzen Nacht. Anders als die Live-Schätzung
+ * darf sie in die "Zukunft" schauen und erkennt so Einschlafen und Tiefschlaf-
+ * Blöcke genauer.
+ */
+function analyzeNight(epochs, { priorCycleMin = DEFAULT_CYCLE_MIN } = {}) {
+  const n = epochs.length;
+  const moved = epochs.map(isMoved);
+  const awake = epochs.map((_, i) => awakeAt(epochs, i, false));
+  const still = (i) => !moved[i] && !awake[i];
+
+  let onset = null;
+  for (let i = 0; i + ONSET_STILL <= n; i++) {
+    if (quietWindow(epochs, i, ONSET_STILL, false)) {
+      onset = i;
+      break;
+    }
+  }
+
+  const ph = new Array(n).fill('w');
+  const arousals = [];
+  let longRuns = 0;
+  if (onset != null) {
+    let i = onset;
+    let prevRunLen = 0;
+    while (i < n) {
+      if (!still(i)) {
+        ph[i] = awake[i] ? 'w' : 'l';
+        if (prevRunLen >= LONG_STILL) arousals.push(i);
+        prevRunLen = 0;
+        i++;
+        continue;
+      }
+      let j = i;
+      while (j < n && still(j)) j++;
+      const len = j - i;
+      for (let k = i; k < j; k++) ph[k] = 'l';
+      if (len >= LONG_STILL) {
+        longRuns++;
+        const tail = j < n ? 2 : 0; // vor der nächsten Bewegung wird der Schlaf wieder flacher
+        for (let k = i + DEEP_LEAD; k < j - tail; k++) ph[k] = 'd';
+      }
+      prevRunLen = len;
+      i = j;
+    }
+  }
+
+  const count = { w: 0, l: 0, d: 0 };
+  let awakenings = 0;
+  if (onset != null) {
+    for (let i = onset; i < n; i++) {
+      count[ph[i]]++;
+      if (ph[i] === 'w' && ph[i - 1] !== 'w') awakenings++;
+    }
+  }
+  let moveRuns = 0;
+  for (let i = 0; i < n; i++) if (moved[i] && !moved[i - 1]) moveRuns++;
+  const asleep = count.l + count.d;
+  const marks = onset == null ? [] : cycleBoundaries([onset, ...arousals]);
+  const cycleMin = onset == null ? null : estimateCycleMin(marks, priorCycleMin);
+  // Jede Grenze beginnt einen Zyklus; der letzte zählt nur, wenn er lang genug lief.
+  const cycles = marks.length ? marks.length - 1 + (n - marks[marks.length - 1] >= 45 ? 1 : 0) : 0;
+
+  return {
+    phases: ph.join(''),
+    onset,
+    latencyMin: onset,
+    totalMin: n,
+    asleepMin: asleep,
+    deepMin: count.d,
+    lightMin: count.l,
+    awakeMin: count.w,
+    awakenings,
+    moveRuns,
+    cycles,
+    deepBlocks: longRuns,
+    cycleMin,
+    observedCycles: Math.max(0, marks.length - 1),
+    snoreMin: epochs.reduce((s, e) => s + (e.sn || 0), 0),
+    efficiency: n ? asleep / n : 0,
+  };
+}
+
+/** Vorhergesagte Zyklusenden, wenn man um `sleepStart` ins Bett geht. */
+function predictCycleEnds({ sleepStart, until, cycleMin = DEFAULT_CYCLE_MIN, latencyMin = DEFAULT_LATENCY_MIN }) {
+  const onset = sleepStart + latencyMin * 60_000;
+  const out = [];
+  for (let t = onset + cycleMin * 60_000; t <= until; t += cycleMin * 60_000) out.push(t);
+  return { onset, ends: out };
+}
+
+/** Schlafenszeit, bei der ein Zyklusende genau in die Mitte des Weckfensters fällt. */
+function suggestBedtimes({ windowStart, alarm, cycleMin = DEFAULT_CYCLE_MIN, latencyMin = DEFAULT_LATENCY_MIN }) {
+  const mid = (windowStart + alarm) / 2;
+  return [6, 5, 4].map((cycles) => ({ cycles, t: mid - cycles * cycleMin * 60_000 - latencyMin * 60_000 }));
+}
+
+/** Persönliche Zykluslänge aus früheren Nächten (nur Nächte mit beobachteten Zyklen). */
+function personalCycleMin(nights) {
+  const vals = nights
+    .filter((n) => !n.demo && n.summary && n.summary.observedCycles >= 2 && n.summary.cycleMin)
+    .slice(0, 14)
+    .map((n) => n.summary.cycleMin);
+  if (vals.length < 2) return DEFAULT_CYCLE_MIN;
+  return Math.min(110, Math.max(75, Math.round(median(vals))));
+}
+
+return { EPOCH_MS, ONSET_STILL, DEEP_AFTER, LONG_STILL, DEEP_LEAD, AWAKE_SECS, PRED_TOL_MS, DEFAULT_CYCLE_MIN, MIN_CYCLE_GAP, DEFAULT_LATENCY_MIN, SENSITIVITY, percentile, median, isMoved, cycleBoundaries, estimateCycleMin, SleepAnalyzer, analyzeNight, predictCycleEnds, suggestBedtimes, personalCycleMin };
+})();
+
+// ---- js/simulator.js ----
+__mod["js/simulator.js"] = (() => {
+// Schlafwelle – künstliche Nacht für den Demo-Modus und die Tests.
+// Erzeugt einen Hypnogramm-Verlauf (Wach, N1, N2, N3, REM) in typischen
+// ~90-Minuten-Zyklen und daraus Bewegungsdaten, wie sie ein Handy auf der
+// Matratze messen würde. Die Bewegungs-Wahrscheinlichkeiten sind plausible
+// Annahmen, keine Messwerte.
+
+const STAGE_LABEL = { W: 'Wach', N1: 'Leicht (N1)', N2: 'Leicht (N2)', N3: 'Tief (N3)', R: 'REM' };
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Schlafstadium pro Minute. */
+function simulateHypnogram({ minutes, seed = 1, cycleMin = 90 }) {
+  const rnd = mulberry32(seed * 7919 + 13);
+  const out = [];
+  const push = (stage, count) => {
+    for (let k = 0; k < count && out.length < minutes; k++) out.push(stage);
+  };
+  push('W', 8 + Math.floor(rnd() * 15));
+  for (let c = 0; out.length < minutes; c++) {
+    const len = Math.round(cycleMin + (rnd() - 0.4) * 24);
+    const n1 = 2 + Math.floor(rnd() * 3);
+    const n3 = Math.round(len * Math.max(0, 0.38 - c * 0.1));
+    const rem = Math.round(len * Math.min(0.38, 0.1 + c * 0.07));
+    const n2b = 6 + Math.floor(rnd() * 6);
+    const wake = rnd() < 0.65 ? 1 + Math.floor(rnd() * 2) : 0;
+    const n2a = Math.max(5, len - n1 - n3 - rem - n2b - wake);
+    push('N1', n1);
+    push('N2', n2a);
+    push('N3', n3);
+    push('N2', n2b);
+    push('R', rem);
+    push('W', wake);
+  }
+  return out;
+}
+
+// [Wahrscheinlichkeit pro Sekunde, dass eine Bewegung beginnt, min. Stärke, max. Stärke]
+const MOVE = {
+  W: [0.05, 0.25, 1.2],
+  N1: [0.006, 0.06, 0.4],
+  N2: [0.0012, 0.05, 0.35],
+  N3: [0.0002, 0.04, 0.1],
+  R: [0.0006, 0.01, 0.04],
+};
+
+/** Bewegungswert (RMS, m/s²) pro Sekunde zur Stadien-Folge. */
+function simulateMotion(stages, seed = 1) {
+  const rnd = mulberry32(seed * 104729 + 7);
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+  const secs = new Float32Array(stages.length * 60);
+  let left = 0;
+  let amp = 0;
+  for (let s = 0; s < secs.length; s++) {
+    const st = stages[Math.floor(s / 60)];
+    const [p, lo, hi] = MOVE[st];
+    let v = 0.004 + Math.abs(gauss()) * 0.0015 + 0.002 * (0.5 + 0.5 * Math.sin(s / 0.7));
+    if (left <= 0 && rnd() < p) {
+      left = 1 + Math.floor(rnd() * 4);
+      amp = lo + (hi - lo) * rnd();
+    }
+    if (left > 0) {
+      v += amp * (0.6 + 0.4 * rnd());
+      left--;
+    }
+    secs[s] = v;
+  }
+  return secs;
+}
+
+function simulateNight({ minutes, seed = 1, cycleMin = 90 }) {
+  const stages = simulateHypnogram({ minutes, seed, cycleMin });
+  return { stages, motion: simulateMotion(stages, seed) };
+}
+
+return { STAGE_LABEL, mulberry32, simulateHypnogram, simulateMotion, simulateNight };
+})();
+
+// ---- js/sensors.js ----
+__mod["js/sensors.js"] = (() => {
+// Schlafwelle – Sensoren: Beschleunigung (Bewegung) und optional Mikrofon (Pegel).
+// Es wird nichts aufgezeichnet: pro Sekunde bleiben nur zwei Zahlen übrig.
+
+class SensorHub {
+  /**
+   * @param {{useMic: boolean, audioCtx?: AudioContext, onSecond: (t:number, motion:number|null, sound:number|null) => void}} opts
+   */
+  constructor({ useMic, audioCtx, onSecond }) {
+    this.useMic = useMic;
+    this.audioCtx = audioCtx;
+    this.onSecond = onSecond;
+    this.motionEvents = 0;
+    this.motionState = 'pending'; // pending | ok | denied | unsupported
+    this.micState = useMic ? 'pending' : 'off'; // off | pending | ok | denied
+    this._g = null;
+    this._acc = { sumSq: 0, n: 0 };
+    this._micMax = null;
+    this._onMotion = this._onMotion.bind(this);
+  }
+
+  /** Muss direkt aus einem Klick heraus aufgerufen werden (iOS-Berechtigung). */
+  async start() {
+    // Erster Aufruf ohne vorheriges await, damit iOS den Klick als Auslöser erkennt.
+    const permission =
+      typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'
+        ? DeviceMotionEvent.requestPermission().catch(() => 'denied')
+        : Promise.resolve(typeof DeviceMotionEvent !== 'undefined' ? 'granted' : 'unsupported');
+
+    const result = await permission;
+    if (result === 'granted') {
+      window.addEventListener('devicemotion', this._onMotion);
+      this.motionState = 'ok';
+    } else {
+      this.motionState = result === 'unsupported' ? 'unsupported' : 'denied';
+    }
+
+    if (this.useMic) await this._startMic();
+
+    this._tick = setInterval(() => this._flush(), 1000);
+    this._check = setTimeout(() => {
+      if (this.motionState === 'ok' && this.motionEvents === 0) this.motionState = 'unsupported';
+    }, 4000);
+  }
+
+  async _startMic() {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'play-and-record';
+      this.stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      });
+      const ctx = this.audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      this._ownCtx = !this.audioCtx ? ctx : null;
+      this._src = ctx.createMediaStreamSource(this.stream);
+      this._analyser = ctx.createAnalyser();
+      this._analyser.fftSize = 2048;
+      this._src.connect(this._analyser);
+      const buf = new Float32Array(this._analyser.fftSize);
+      this._micPoll = setInterval(() => {
+        this._analyser.getFloatTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+        const db = 20 * Math.log10(Math.sqrt(sum / buf.length) + 1e-9);
+        this._micMax = this._micMax == null ? db : Math.max(this._micMax, db);
+      }, 100);
+      this.micState = 'ok';
+    } catch {
+      this.micState = 'denied';
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    }
+  }
+
+  _onMotion(e) {
+    const a = e.accelerationIncludingGravity;
+    if (!a || a.x == null) return;
+    this.motionEvents++;
+    if (!this._g) {
+      this._g = { x: a.x, y: a.y, z: a.z };
+      return;
+    }
+    // Hochpass: langsam folgende Schwerkraft-Schätzung abziehen, übrig bleibt Bewegung.
+    const g = this._g;
+    g.x += 0.1 * (a.x - g.x);
+    g.y += 0.1 * (a.y - g.y);
+    g.z += 0.1 * (a.z - g.z);
+    const lx = a.x - g.x;
+    const ly = a.y - g.y;
+    const lz = a.z - g.z;
+    this._acc.sumSq += lx * lx + ly * ly + lz * lz;
+    this._acc.n++;
+  }
+
+  _flush() {
+    const motion = this._acc.n ? Math.sqrt(this._acc.sumSq / this._acc.n) : null;
+    this._acc = { sumSq: 0, n: 0 };
+    const sound = this._micMax;
+    this._micMax = null;
+    this.onSecond(Date.now(), motion, sound);
+  }
+
+  stopMic() {
+    clearInterval(this._micPoll);
+    if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
+    if (this._src) this._src.disconnect();
+    if (this._ownCtx) this._ownCtx.close();
+    this.stream = this._src = this._analyser = this._ownCtx = null;
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  }
+
+  stop() {
+    clearInterval(this._tick);
+    clearTimeout(this._check);
+    window.removeEventListener('devicemotion', this._onMotion);
+    this.stopMic();
+  }
+}
+
+return { SensorHub };
+})();
+
+// ---- js/alarm.js ----
+__mod["js/alarm.js"] = (() => {
+// Schlafwelle – Wecktöne, live erzeugt mit der Web Audio API (keine Audiodateien nötig).
+// Die Lautstärke steigt langsam an, damit das Aufwachen sanft bleibt.
+
+const TONES = {
+  glocken: 'Glocken',
+  voegel: 'Vögel',
+  klassisch: 'Klassisch',
+};
+
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+
+class AlarmSound {
+  constructor() {
+    this.ctx = null;
+    this.ringing = false;
+  }
+
+  /** Im Klick aufrufen: schaltet Audio frei (iOS) und hält den Audio-Kontext wach. */
+  unlock() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+    }
+    if (navigator.audioSession && navigator.audioSession.type !== 'play-and-record') {
+      navigator.audioSession.type = 'playback'; // iOS: auch im Lautlos-Modus hörbar
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    const blip = this.ctx.createBufferSource();
+    blip.buffer = this.ctx.createBuffer(1, 1, 22050);
+    blip.connect(this.ctx.destination);
+    blip.start(0);
+    return this.ctx;
+  }
+
+  /** Unhörbarer Dauerton, damit der Browser den Audio-Kontext nachts nicht schlafen legt. */
+  keepAlive(on) {
+    if (!this.ctx) return;
+    if (on && !this._silent) {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      g.gain.value = 0.00001;
+      osc.frequency.value = 40;
+      osc.connect(g).connect(this.ctx.destination);
+      osc.start();
+      this._silent = osc;
+    } else if (!on && this._silent) {
+      this._silent.stop();
+      this._silent = null;
+    }
+  }
+
+  start(tone = 'glocken', rampSec = 60, { maxGain = 0.9, startGain = 0.04 } = {}) {
+    this.stop();
+    if (!this.unlock()) return;
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    this.master = ctx.createGain();
+    this.master.gain.setValueAtTime(startGain, now);
+    this.master.gain.exponentialRampToValueAtTime(maxGain, now + Math.max(1, rampSec));
+    const comp = ctx.createDynamicsCompressor();
+    this.master.connect(comp).connect(ctx.destination);
+    this.ringing = true;
+    this.tone = tone;
+    const pattern = PATTERNS[tone] || PATTERNS.glocken;
+    let next = now + 0.05;
+    const schedule = () => {
+      while (next < ctx.currentTime + 1.5) next += pattern(ctx, this.master, next);
+    };
+    schedule();
+    this._loop = setInterval(schedule, 400);
+    if (navigator.vibrate) {
+      const buzz = () => navigator.vibrate([500, 250, 500]);
+      buzz();
+      this._vib = setInterval(buzz, 2500);
+    }
+  }
+
+  stop() {
+    clearInterval(this._loop);
+    clearInterval(this._vib);
+    if (navigator.vibrate) navigator.vibrate(0);
+    if (this.master && this.ctx) {
+      const m = this.master;
+      const t = this.ctx.currentTime;
+      m.gain.cancelScheduledValues(t);
+      m.gain.setValueAtTime(m.gain.value, t);
+      m.gain.linearRampToValueAtTime(0, t + 0.15);
+      setTimeout(() => m.disconnect(), 300);
+    }
+    this.master = null;
+    this.ringing = false;
+  }
+
+  preview(tone) {
+    this.start(tone, 0.5, { maxGain: 0.5, startGain: 0.5 });
+    clearTimeout(this._previewEnd);
+    this._previewEnd = setTimeout(() => this.stop(), 4200);
+  }
+}
+
+function bell(ctx, out, t, f, gain = 0.35) {
+  // Glocken-Teiltöne sind leicht unharmonisch; das macht den Klang weich und klar.
+  [
+    [1, 1, 2.6],
+    [2, 0.45, 1.6],
+    [2.76, 0.3, 1.1],
+    [5.4, 0.12, 0.6],
+  ].forEach(([mult, g, decay]) => {
+    const o = ctx.createOscillator();
+    const v = ctx.createGain();
+    o.frequency.value = f * mult;
+    v.gain.setValueAtTime(0, t);
+    v.gain.linearRampToValueAtTime(gain * g, t + 0.01);
+    v.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    o.connect(v).connect(out);
+    o.start(t);
+    o.stop(t + decay + 0.05);
+  });
+}
+
+function chirp(ctx, out, t, f0, f1, dur, gain = 0.18) {
+  const o = ctx.createOscillator();
+  const v = ctx.createGain();
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  v.gain.setValueAtTime(0, t);
+  v.gain.linearRampToValueAtTime(gain, t + dur * 0.2);
+  v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(v).connect(out);
+  o.start(t);
+  o.stop(t + dur + 0.02);
+}
+
+// Jedes Muster plant eine Phrase ab Zeitpunkt t und gibt ihre Länge in Sekunden zurück.
+const PATTERNS = {
+  glocken(ctx, out, t) {
+    const seq = [0, 2, 4, 3, 5, 4, 2, 3];
+    const start = Math.floor(Math.random() * 3);
+    for (let k = 0; k < 4; k++) bell(ctx, out, t + k * 0.42, PENTA[seq[(start + k) % seq.length]]);
+    return 3.2;
+  },
+  voegel(ctx, out, t) {
+    const n = 3 + Math.floor(Math.random() * 3);
+    const base = 2400 + Math.random() * 900;
+    for (let k = 0; k < n; k++) {
+      const s = t + k * 0.16;
+      chirp(ctx, out, s, base, base * 1.45, 0.07);
+      chirp(ctx, out, s + 0.075, base * 1.4, base * 1.1, 0.06, 0.12);
+    }
+    return 1.1 + Math.random() * 1.4;
+  },
+  klassisch(ctx, out, t) {
+    for (let k = 0; k < 4; k++) {
+      const o = ctx.createOscillator();
+      const v = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.value = 880;
+      v.gain.setValueAtTime(0, t + k * 0.2);
+      v.gain.linearRampToValueAtTime(0.4, t + k * 0.2 + 0.01);
+      v.gain.setValueAtTime(0.4, t + k * 0.2 + 0.1);
+      v.gain.linearRampToValueAtTime(0, t + k * 0.2 + 0.12);
+      o.connect(v).connect(out);
+      o.start(t + k * 0.2);
+      o.stop(t + k * 0.2 + 0.14);
+    }
+    return 1.5;
+  },
+};
+
+return { TONES, AlarmSound };
+})();
+
+// ---- js/util.js ----
+__mod["js/util.js"] = (() => {
+// Schlafwelle – kleine Helfer für Zeit und Text.
+
+const timeFmt = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' });
+const dayFmt = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+const longDayFmt = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+
+const fmtTime = (t) => timeFmt.format(new Date(t));
+const fmtDay = (t) => dayFmt.format(new Date(t));
+const fmtLongDay = (t) => longDayFmt.format(new Date(t));
+
+function fmtDur(min) {
+  min = Math.max(0, Math.round(min));
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  if (!h) return `${m} Min`;
+  return m ? `${h} h ${String(m).padStart(2, '0')} Min` : `${h} h`;
+}
+
+/** Nächstes Vorkommen einer Uhrzeit "HH:MM" nach `now` (lokale Zeit). */
+function nextOccurrence(hhmm, now = Date.now()) {
+  const [h, m] = hhmm.split(':').map(Number);
+  const d = new Date(now);
+  d.setHours(h, m, 0, 0);
+  if (d.getTime() <= now) d.setDate(d.getDate() + 1);
+  return d.getTime();
+}
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+/** Aufeinanderfolgende gleiche Phasen zu Abschnitten zusammenfassen. */
+function runs(phases) {
+  const out = [];
+  for (let i = 0; i < phases.length; i++) {
+    const p = phases[i];
+    if (out.length && out[out.length - 1].p === p) out[out.length - 1].n++;
+    else out.push({ p, i, n: 1 });
+  }
+  return out;
+}
+
+return { fmtTime, fmtDay, fmtLongDay, fmtDur, nextOccurrence, clamp, esc, runs };
+})();
+
+// ---- js/charts.js ----
+__mod["js/charts.js"] = (() => {
+// Schlafwelle – Grafiken als SVG, immer in echter Pixelgröße gezeichnet.
+const { fmtTime, runs } = __mod["js/util.js"];
+const { DEFAULT_LATENCY_MIN } = __mod["js/analyzer.js"];
+
+const H_MS = 3_600_000;
+
+function hourTicks(t0, t1, x, minGap) {
+  const out = [];
+  const d = new Date(t0);
+  d.setMinutes(0, 0, 0);
+  let t = d.getTime() + H_MS;
+  let lastX = -Infinity;
+  for (; t < t1; t += H_MS) {
+    const px = x(t);
+    if (px - lastX < minGap) continue;
+    out.push({ t, px });
+    lastX = px;
+  }
+  return out;
+}
+
+/**
+ * Hypnogramm: drei Bahnen (Wach / Leicht / Tief), darunter die Bewegungsstärke.
+ * @param {number} W Breite in px
+ * @param {number} H Höhe in px
+ */
+function hypnogramSvg(W, H, { phases, start, activity = [], end, windowStart, alarm, wakeAt, compact = false }) {
+  const gutter = compact ? 8 : W < 380 ? 54 : 70;
+  const right = 10;
+  const top = compact ? 6 : 20;
+  const axis = 22;
+  const actH = activity.length ? (compact ? 18 : 28) : 0;
+  const plotH = H - top - axis - actH - (actH ? 6 : 0);
+  const t0 = start;
+  const t1 = Math.max(end, alarm || 0, start + 30 * 60_000);
+  const x = (t) => gutter + ((t - t0) / (t1 - t0)) * (W - gutter - right);
+  const laneH = plotH / 3;
+  const laneY = { w: top + laneH * 0.5, l: top + laneH * 1.5, d: top + laneH * 2.5 };
+  const barH = Math.min(laneH * 0.62, 26);
+  const epochW = (60_000 / (t1 - t0)) * (W - gutter - right);
+  let s = '';
+
+  if (windowStart && alarm) {
+    const wx = x(windowStart);
+    s += `<rect class="win" x="${wx}" y="${top - (compact ? 0 : 14)}" width="${Math.max(2, x(alarm) - wx)}" height="${plotH + (compact ? 0 : 14) + actH + 6}" rx="6"/>`;
+    if (!compact && x(alarm) - wx > 70) s += `<text class="win-lbl" x="${wx + 8}" y="${top - 3}">Weckfenster</text>`;
+  }
+  if (!compact) {
+    for (const [p, label] of [['w', 'Wach'], ['l', 'Leicht'], ['d', 'Tief']]) {
+      s += `<text class="lane-lbl" x="0" y="${laneY[p] + 4}">${label}</text>`;
+      s += `<line class="lane" x1="${gutter}" x2="${W - right}" y1="${laneY[p]}" y2="${laneY[p]}"/>`;
+    }
+  }
+
+  const rs = runs(phases);
+  rs.forEach((r, k) => {
+    const rx = x(start + r.i * 60_000);
+    const rw = Math.max(1.5, r.n * epochW);
+    if (k > 0) {
+      const prev = rs[k - 1];
+      s += `<line class="conn" x1="${rx}" x2="${rx}" y1="${laneY[prev.p]}" y2="${laneY[r.p]}"/>`;
+    }
+    s += `<rect class="ph-${r.p}" x="${rx}" y="${laneY[r.p] - barH / 2}" width="${rw}" height="${barH}" rx="${Math.min(4, rw / 2)}"/>`;
+  });
+
+  if (actH) {
+    const base = top + plotH + 6 + actH;
+    const bw = Math.max(1, epochW - (epochW > 3 ? 1 : 0));
+    activity.forEach((a, i) => {
+      if (a <= 0) return;
+      const h = Math.max(1.5, (Math.min(a, 8) / 8) * actH);
+      s += `<rect class="act" x="${x(start + i * 60_000)}" y="${base - h}" width="${bw}" height="${h}"/>`;
+    });
+    if (!compact) s += `<text class="lane-lbl" x="0" y="${base - 4}">${gutter >= 66 ? 'Bewegung' : 'Beweg.'}</text>`;
+  }
+
+  if (!compact) {
+    const yAxis = H - 6;
+    for (const tk of hourTicks(t0, t1, x, W < 420 ? 46 : 40)) {
+      if (tk.px < gutter + 14 || tk.px > W - 24) continue;
+      s += `<text class="tick" x="${tk.px}" y="${yAxis}" text-anchor="middle">${fmtTime(tk.t).slice(0, 2)} Uhr</text>`;
+    }
+  }
+
+  if (wakeAt) {
+    const wx = x(wakeAt);
+    s += `<line class="wake-line" x1="${wx}" x2="${wx}" y1="${top - (compact ? 0 : 14)}" y2="${top + plotH + actH + 6}"/>`;
+    s += `<circle class="wake-dot" cx="${wx}" cy="${laneY.w}" r="${compact ? 3.5 : 5}"/>`;
+  }
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Schlafphasen-Verlauf">${s}</svg>`;
+}
+
+/**
+ * Startbild: die erwartete Schlafkurve bis zum Wecker. Täler = tiefer Schlaf,
+ * Wellenkämme = Zyklusenden mit leichtem Schlaf. Das Weckfenster ist die Morgenröte.
+ */
+function waveSvg(W, H, { bed, alarm, windowStart, cycleMin }) {
+  const t0 = bed;
+  const t1 = alarm + 25 * 60_000;
+  const padL = 46;
+  const padR = 6;
+  const top = 26;
+  const bottom = 30;
+  const x = (t) => padL + ((t - t0) / (t1 - t0)) * (W - padL - padR);
+  const onset = t0 + DEFAULT_LATENCY_MIN * 60_000;
+  const cyc = cycleMin * 60_000;
+  const depth = (t) => {
+    if (t < onset) return 0.12 * ((t - t0) / (onset - t0));
+    const n = Math.floor((t - onset) / cyc);
+    const ph = ((t - onset) % cyc) / cyc;
+    const amp = Math.max(0.3, 1 - n * 0.16);
+    // schnell hinab in den Tiefschlaf, langsamer wieder herauf
+    return 0.12 + amp * 0.88 * Math.pow(Math.sin(Math.PI * ph), 1.4) * (1 - 0.2 * ph);
+  };
+  const y = (d) => top + d * (H - top - bottom);
+  const steps = Math.max(80, Math.round(W / 3));
+  let line = '';
+  for (let k = 0; k <= steps; k++) {
+    const t = t0 + ((t1 - t0) * k) / steps;
+    line += `${k ? 'L' : 'M'}${x(t).toFixed(1)},${y(depth(t)).toFixed(1)}`;
+  }
+  const area = `${line}L${x(t1)},${H - bottom}L${x(t0)},${H - bottom}Z`;
+  const wx = x(windowStart);
+  const ax = x(alarm);
+  let s = `<defs>
+    <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4be6" stop-opacity=".05"/><stop offset="1" stop-color="#5a4be6" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="gDawn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8f62" stop-opacity=".55"/><stop offset=".7" stop-color="#ff8f62" stop-opacity=".1"/><stop offset="1" stop-color="#ff8f62" stop-opacity="0"/></linearGradient>
+  </defs>`;
+  s += `<rect x="${wx}" y="0" width="${Math.max(3, ax - wx)}" height="${H - bottom}" fill="url(#gDawn)" rx="4"/>`;
+  s += `<path d="${area}" fill="url(#gArea)"/><path class="wave-line" d="${line}"/>`;
+  s += `<line class="wave-base" x1="${padL}" x2="${W - padR}" y1="${H - bottom}" y2="${H - bottom}"/>`;
+  s += `<text class="wave-lbl" x="0" y="${y(0) + 4}">leicht</text><text class="wave-lbl" x="0" y="${y(1) + 4}">tief</text>`;
+  s += `<line class="wave-alarm" x1="${ax}" x2="${ax}" y1="6" y2="${H - bottom}"/>`;
+
+  for (let t = onset + cyc; t <= t1; t += cyc) {
+    const hit = t >= windowStart && t <= alarm;
+    const cx = x(t);
+    s += `<circle class="crest${hit ? ' hit' : ''}" cx="${cx}" cy="${y(depth(t))}" r="${hit ? 6 : 3.5}"/>`;
+    if (hit && cx > 40 && cx < W - 40) {
+      s += `<text class="crest-lbl" x="${cx}" y="${y(depth(t)) - 12}" text-anchor="middle">≈ ${fmtTime(t)}</text>`;
+    }
+  }
+  const yl = H - 10;
+  if (x(windowStart) - padL > 140) s += `<text class="wave-lbl" x="${padL}" y="${yl}">${fmtTime(t0)}</text>`;
+  s += `<text class="wave-lbl strong" x="${Math.min(ax, W - padR)}" y="${yl}" text-anchor="end">Wecker ${fmtTime(alarm)}</text>`;
+  if (ax - wx > 150) s += `<text class="wave-lbl" x="${wx + 6}" y="${yl}">${fmtTime(windowStart)}</text>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Erwartete Schlafzyklen bis zum Wecker">${s}</svg>`;
+}
+
+/** Schmaler Farbstreifen der Phasen für Listen. */
+function phaseStrip(phases) {
+  if (!phases) return '';
+  return runs(phases)
+    .map((r) => `<span class="ph-${r.p}" style="flex:${r.n}"></span>`)
+    .join('');
+}
+
+return { hypnogramSvg, waveSvg, phaseStrip };
+})();
+
+// ---- js/storage.js ----
+__mod["js/storage.js"] = (() => {
+// Schlafwelle – Speicherung im Browser (localStorage). Alles bleibt auf dem Gerät.
+
+const KEY_SETTINGS = 'schlafwelle.settings';
+const KEY_NIGHTS = 'schlafwelle.nights';
+const KEY_CURRENT = 'schlafwelle.current';
+const MAX_NIGHTS = 90;
+
+const DEFAULT_SETTINGS = {
+  alarm: '06:30',
+  windowMin: 30,
+  sensitivity: 'medium',
+  useMic: false,
+  tone: 'glocken',
+  rampSec: 60,
+  snoozeMin: 9,
+};
+
+function read(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function write(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const loadSettings = () => ({ ...DEFAULT_SETTINGS, ...read(KEY_SETTINGS, {}) });
+const saveSettings = (s) => write(KEY_SETTINGS, s);
+
+function loadNights() {
+  const list = read(KEY_NIGHTS, []);
+  return Array.isArray(list) ? list.sort((a, b) => b.start - a.start) : [];
+}
+
+function saveNight(night) {
+  const list = loadNights().filter((n) => n.id !== night.id);
+  list.unshift(night);
+  list.sort((a, b) => b.start - a.start);
+  // Bei vollem Speicher die ältesten Nächte opfern.
+  for (let keep = Math.min(list.length, MAX_NIGHTS); keep > 0; keep = Math.floor(keep * 0.8)) {
+    if (write(KEY_NIGHTS, list.slice(0, keep))) return true;
+  }
+  return false;
+}
+
+function deleteNight(id) {
+  write(KEY_NIGHTS, loadNights().filter((n) => n.id !== id));
+}
+
+const loadCurrent = () => read(KEY_CURRENT, null);
+const saveCurrent = (c) => write(KEY_CURRENT, c);
+function clearCurrent() {
+  try {
+    localStorage.removeItem(KEY_CURRENT);
+  } catch {
+    /* egal */
+  }
+}
+
+/** Epochen kompakt speichern: Spalten statt Objekte. */
+function packEpochs(epochs) {
+  return {
+    t0: epochs.length ? epochs[0].t : 0,
+    m: epochs.map((e) => e.m),
+    a: epochs.map((e) => Math.round(e.a * 10)),
+    sb: epochs.map((e) => e.sb),
+    sn: epochs.map((e) => e.sn),
+    g: epochs.map((e) => e.g),
+  };
+}
+
+function unpackEpochs(p) {
+  if (!p) return [];
+  return p.m.map((m, i) => ({ t: p.t0 + i * 60_000, m, a: p.a[i] / 10, sb: p.sb[i], sn: p.sn[i], g: p.g[i] }));
+}
+
+return { DEFAULT_SETTINGS, loadSettings, saveSettings, loadNights, saveNight, deleteNight, loadCurrent, saveCurrent, clearCurrent, packEpochs, unpackEpochs };
+})();
+
+// ---- js/app.js ----
+__mod["js/app.js"] = (() => {
+// Schlafwelle – Oberfläche und Ablauf einer Nacht.
+const { SleepAnalyzer, analyzeNight, personalCycleMin, predictCycleEnds, suggestBedtimes, isMoved } = __mod["js/analyzer.js"];
+const { simulateNight, STAGE_LABEL } = __mod["js/simulator.js"];
+const { SensorHub } = __mod["js/sensors.js"];
+const { AlarmSound, TONES } = __mod["js/alarm.js"];
+const { hypnogramSvg, waveSvg, phaseStrip } = __mod["js/charts.js"];
+const {
+  loadSettings,
+  saveSettings,
+  loadNights,
+  saveNight,
+  deleteNight,
+  loadCurrent,
+  saveCurrent,
+  clearCurrent,
+  packEpochs,
+  unpackEpochs,
+} = __mod["js/storage.js"];
+const { fmtTime, fmtDay, fmtLongDay, fmtDur, nextOccurrence, clamp, esc } = __mod["js/util.js"];
+
+{
+  const $app = document.getElementById('app');
+  const sound = new AlarmSound();
+  const DEMO_SECONDS = 40;
+  const MIN = 60_000;
+
+  let settings = loadSettings();
+  let view = 'home';
+  let session = null;
+  let reportId = null;
+  let resumeData = null;
+  let wakeLock = null;
+  let wakeLockFailed = false;
+  let observers = [];
+  let liveChart = null;
+  let idleTimer = null;
+
+  const PHASE_TEXT = { w: 'Wach', l: 'Leichter Schlaf', d: 'Tiefer Schlaf' };
+  const SENS_TEXT = { low: 'Niedrig', medium: 'Mittel', high: 'Hoch' };
+  const REASON = {
+    light: 'Sanft geweckt',
+    awake: 'Wach erkannt',
+    deadline: 'Geweckt zur Weckzeit',
+    manual: 'Von Hand beendet',
+    interrupted: 'Messung unterbrochen',
+  };
+
+  // ---------- Darstellung ----------
+
+  function render() {
+    observers.forEach((o) => o.disconnect());
+    observers = [];
+    liveChart = null;
+    const html = { home, track, alarm, snooze, report, history, help, resume }[view]();
+    $app.innerHTML = html;
+    $app.dataset.view = view;
+    document.querySelectorAll('[data-chart]').forEach(mountChart);
+    if (view === 'track') updateTrack(true);
+  }
+
+  function setView(v) {
+    view = v;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function mountChart(el) {
+    const draw = chartDrawer(el.dataset.chart);
+    if (!draw) return;
+    const paint = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w && h) el.innerHTML = draw(w, h);
+    };
+    const ro = new ResizeObserver(paint);
+    ro.observe(el);
+    observers.push(ro);
+    if (el.dataset.chart === 'live') liveChart = paint;
+  }
+
+  function chartDrawer(kind) {
+    if (kind === 'wave') {
+      const p = plan();
+      return (w, h) => waveSvg(w, h, p);
+    }
+    if (kind === 'live' && session) {
+      return (w, h) => {
+        const an = session.analyzer;
+        return hypnogramSvg(w, h, {
+          phases: an.livePhases.join(''),
+          activity: an.epochs.map((e) => e.a),
+          start: session.start,
+          end: session.now || session.start,
+          windowStart: session.windowStart,
+          alarm: session.alarm,
+          compact: true,
+        });
+      };
+    }
+    if (kind === 'report') {
+      const n = loadNights().find((x) => x.id === reportId);
+      if (!n) return null;
+      const ep = unpackEpochs(n.ep);
+      return (w, h) =>
+        hypnogramSvg(w, h, {
+          phases: n.summary.phases,
+          activity: ep.map((e) => e.a),
+          start: n.start,
+          end: n.end,
+          windowStart: n.windowStart,
+          alarm: n.alarm,
+          wakeAt: n.reason === 'manual' || n.reason === 'interrupted' ? null : n.wakeAt,
+        });
+    }
+    return null;
+  }
+
+  /** Was heute Nacht zu erwarten ist: Bettzeit, Fenster, Zyklusenden. */
+  function plan() {
+    const now = Date.now();
+    const alarm = nextOccurrence(settings.alarm, now);
+    const windowStart = alarm - settings.windowMin * MIN;
+    const cycleMin = personalCycleMin(loadNights());
+    const bed = alarm - now > 12 * 60 * MIN ? alarm - 8 * 60 * MIN : now;
+    return { now, bed, alarm, windowStart, cycleMin };
+  }
+
+  function nav(active) {
+    const item = (v, label) =>
+      `<button class="tab" data-action="nav" data-view="${v}"${active === v ? ' aria-current="page"' : ''}>${label}</button>`;
+    return `<nav class="tabs" aria-label="Bereiche">${item('home', 'Wecker')}${item('history', 'Verlauf')}${item('help', 'So geht’s')}</nav>`;
+  }
+
+  const LOGO = `<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="19" r="6" class="logo-sun"/><path d="M2 21c4 0 5-8 9.5-8S17 25 21.5 25 26 17 30 17" class="logo-wave"/></svg>`;
+
+  function chips(key, options, current) {
+    return `<div class="chips" role="radiogroup">${options
+      .map(
+        ([value, label]) =>
+          `<button class="chip" role="radio" aria-checked="${String(value) === String(current)}" data-action="set" data-key="${key}" data-value="${value}">${label}</button>`,
+      )
+      .join('')}</div>`;
+  }
+
+  function home() {
+    const p = plan();
+    const nights = loadNights();
+    const { ends } = predictCycleEnds({ sleepStart: p.bed, until: p.alarm, cycleMin: p.cycleMin });
+    const inWindow = ends.filter((t) => t >= p.windowStart && t <= p.alarm);
+    let hint;
+    if (inWindow.length) {
+      hint = `Wenn du ${p.bed === p.now ? 'jetzt' : `um ${fmtTime(p.bed)}`} ins Bett gehst, endet ein Schlafzyklus etwa um <b>${fmtTime(inWindow[0])}</b>, also mitten in deinem Fenster.`;
+    } else {
+      const beds = suggestBedtimes({ windowStart: p.windowStart, alarm: p.alarm, cycleMin: p.cycleMin }).filter(
+        (b) => b.t > p.now,
+      );
+      hint = beds.length
+        ? `Damit ein Zyklusende in dein Fenster fällt, geh am besten um ${beds
+            .slice(0, 2)
+            .map((b) => `<b>${fmtTime(b.t)}</b> (${b.cycles} Zyklen)`)
+            .join(' oder ')} ins Bett. Deine Bewegungen haben trotzdem immer Vorrang.`
+        : 'Kein Zyklusende im Fenster vorhergesagt. Der Wecker richtet sich dann ganz nach deinen Bewegungen.';
+    }
+    const last = nights[0];
+    return `<div class="screen home">
+      <header class="top">${LOGO}<span class="brand">Schlafwelle</span></header>
+      <section class="hero">
+        <label class="lbl" for="alarm">Wecker spätestens um</label>
+        <div class="timepick">
+          <span class="bigtime" id="alarm-show" aria-hidden="true">${esc(settings.alarm)}</span>
+          <input id="alarm" type="time" value="${esc(settings.alarm)}" required aria-label="Weckzeit ändern">
+          <span class="edit-hint" aria-hidden="true">ändern</span>
+        </div>
+        <p class="window-line">Weckfenster <b>${fmtTime(p.windowStart)} – ${fmtTime(p.alarm)}</b>. In dieser Zeit weckt dich Schlafwelle, sobald du leicht schläfst, spätestens aber um ${fmtTime(p.alarm)}.</p>
+        <div class="fig wave" data-chart="wave"></div>
+        <p class="hint">${hint}</p>
+        <button class="btn primary big" data-action="start">Schlaf starten</button>
+        <button class="btn ghost wide" data-action="demo">Demo-Nacht ansehen (${DEMO_SECONDS} Sek.)</button>
+      </section>
+      ${last ? nightCard(last, 'Letzte Nacht') : ''}
+      <section class="card settings" aria-label="Einstellungen">
+        <h2>Einstellungen</h2>
+        <div class="row"><h3>Weckfenster</h3>${chips('windowMin', [[10, '10 Min'], [20, '20 Min'], [30, '30 Min'], [45, '45 Min']], settings.windowMin)}
+          <p class="help">So lange vor der Weckzeit darf Schlafwelle dich schon wecken.</p></div>
+        <div class="row"><h3>Empfindlichkeit</h3>${chips('sensitivity', Object.entries(SENS_TEXT), settings.sensitivity)}
+          <p class="help">„Hoch“ bei fester Matratze oder wenn das Handy weiter weg liegt; „Niedrig“, wenn jemand neben dir schläft.</p></div>
+        <div class="row"><h3>Weckton</h3>${chips('tone', Object.entries(TONES), settings.tone)}
+          <button class="btn ghost small" data-action="preview">Probehören</button></div>
+        <div class="row"><h3>Lautstärke steigt über</h3>${chips('rampSec', [[30, '30 Sek.'], [60, '1 Min'], [120, '2 Min']], settings.rampSec)}</div>
+        <div class="row"><h3>Schlummern</h3>${chips('snoozeMin', [[0, 'Aus'], [5, '5 Min'], [9, '9 Min'], [15, '15 Min']], settings.snoozeMin)}</div>
+        <div class="row switch-row"><div><h3>Mikrofon mitnutzen</h3>
+          <p class="help">Erkennt Rascheln und Schnarchen. Es wird nur die Lautstärke ausgewertet, nichts aufgenommen.</p></div>
+          <button class="switch" role="switch" aria-checked="${settings.useMic}" data-action="toggleMic" aria-label="Mikrofon mitnutzen"><span></span></button></div>
+      </section>
+      ${nav('home')}
+    </div>`;
+  }
+
+  function nightCard(n, title) {
+    const s = n.summary;
+    return `<button class="card night-card" data-action="open" data-id="${esc(n.id)}">
+      <span class="nc-top"><span>${title ? `${title} · ` : ''}${fmtDay(n.end)}${n.demo ? ' · <span class="tag">Demo</span>' : ''}</span><b>${fmtDur(s.asleepMin)}</b></span>
+      <span class="strip">${phaseStrip(s.phases)}</span>
+      <span class="nc-bot">${REASON[n.reason]} ${n.reason === 'interrupted' ? '' : `um ${fmtTime(n.wakeAt)}`}${leadText(n)}</span>
+    </button>`;
+  }
+
+  function leadText(n) {
+    if (n.reason !== 'light' && n.reason !== 'awake') return '';
+    const lead = Math.round((n.alarm - n.wakeAt) / MIN);
+    return lead > 0 ? `, ${lead} Min vor dem Wecker` : '';
+  }
+
+  function track() {
+    const s = session;
+    return `<div class="screen track${s.demo ? ' is-demo' : ''}">
+      <div class="track-top"><span class="pill">${s.demo ? `Demo: eine Nacht in ${DEMO_SECONDS} Sek.` : 'Tracking läuft'}</span></div>
+      <div class="clock" id="t-clock">--:--</div>
+      <p class="track-sub">Wecker <b>${fmtTime(s.alarm)}</b> · Fenster ab <b>${fmtTime(s.windowStart)}</b></p>
+      <p class="track-status"><span class="dot" id="t-dot"></span><span id="t-phase">Einschlafen …</span></p>
+      <div class="fig live" data-chart="live"></div>
+      <div class="meter" aria-hidden="true"><span id="t-meter"></span></div>
+      <dl class="facts">
+        <div><dt>Eingeschlafen</dt><dd id="t-onset">–</dd></div>
+        <div><dt>Bewegungen</dt><dd id="t-moves">0</dd></div>
+        <div><dt>Nächstes Zyklusende</dt><dd id="t-next">–</dd></div>
+      </dl>
+      <ul class="warn" id="t-warn"></ul>
+      <div class="track-actions">
+        ${
+          s.demo
+            ? '<button class="btn ghost" data-action="cancelDemo">Demo abbrechen</button>'
+            : `<button class="btn ghost" data-action="dim">Abdunkeln</button>
+               <button class="btn hold" data-hold="end"><span class="fill"></span><span class="hold-lbl">Zum Beenden halten</span></button>`
+        }
+      </div>
+      <div class="dimmer" data-action="undim"><div class="dim-clock" id="t-dimclock"></div><p class="dim-hint">Tippen zum Aufhellen</p></div>
+    </div>`;
+  }
+
+  function alarm() {
+    const s = session;
+    const lead = Math.round((s.alarm - s.wakeAt) / MIN);
+    const why = {
+      light: `Du hast dich gerade bewegt und schläfst leicht. Ein guter Moment zum Aufstehen${lead > 0 ? `, ${lead} Min vor deiner spätesten Weckzeit` : ''}.`,
+      awake: 'Du warst schon wach, deshalb habe ich nicht länger gewartet.',
+      deadline: 'Im Fenster gab es keine leichte Phase. Damit du nicht verschläfst, klingelt es jetzt zur festgelegten Zeit.',
+    }[s.reason];
+    const truth =
+      s.demo && s.truthAtWake ? `<p class="truth">Demo: tatsächliche Phase in der Simulation: <b>${STAGE_LABEL[s.truthAtWake]}</b></p>` : '';
+    return `<div class="screen alarm">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="alarm-body">
+        <p class="greet">Guten Morgen</p>
+        <div class="clock">${fmtTime(s.wakeAt)}</div>
+        <p class="reason">${why}</p>
+        ${truth}
+        <button class="btn primary big" data-action="stopAlarm">Aufstehen</button>
+        ${settings.snoozeMin && !s.demo ? `<button class="btn ghost wide" data-action="snooze">Schlummern (${settings.snoozeMin} Min)</button>` : ''}
+        <p class="sound-note" id="sound-note" hidden>Kein Ton? <button class="linkish" data-action="retrySound">Ton abspielen</button></p>
+      </div>
+    </div>`;
+  }
+
+  function snooze() {
+    return `<div class="screen track snoozing">
+      <div class="track-top"><span class="pill">Schlummern</span></div>
+      <div class="clock" id="s-clock">${fmtTime(Date.now())}</div>
+      <p class="track-sub">Ich wecke dich wieder um <b>${fmtTime(session.snoozeUntil)}</b>.</p>
+      <div class="track-actions"><button class="btn primary big" data-action="stopAlarm">Jetzt aufstehen</button></div>
+    </div>`;
+  }
+
+  function report() {
+    const n = loadNights().find((x) => x.id === reportId);
+    if (!n) return history();
+    const s = n.summary;
+    const pct = (v) => (s.asleepMin ? Math.round((v / s.asleepMin) * 100) : 0);
+    const lede = {
+      light: `Du hast dich im Weckfenster bewegt, ein Zeichen für leichten Schlaf${leadText(n)}.`,
+      awake: `Du warst im Weckfenster schon wach${leadText(n)}.`,
+      deadline: 'Im Weckfenster lagst du durchgehend ruhig, also wurde zur festgelegten Zeit geweckt.',
+      manual: 'Du hast das Tracking von Hand beendet.',
+      interrupted: 'Die Messung wurde unterbrochen, weil die Seite geschlossen oder neu geladen wurde.',
+    }[n.reason];
+    const stat = (label, value, sub = '') => `<div><dt>${label}</dt><dd>${value}${sub ? `<small>${sub}</small>` : ''}</dd></div>`;
+    const truth = n.demo && n.truthAtWake ? ` Tatsächliche Phase in der Simulation: ${STAGE_LABEL[n.truthAtWake]}.` : '';
+    return `<div class="screen report">
+      <header class="top"><button class="back" data-action="nav" data-view="history">‹ Verlauf</button>${n.demo ? '<span class="tag">Demo</span>' : ''}</header>
+      <p class="kicker">Nacht zum ${fmtLongDay(n.end)}</p>
+      <h1>${REASON[n.reason]}${n.reason === 'interrupted' ? '' : ` um ${fmtTime(n.wakeAt)}`}</h1>
+      <p class="lede">${lede}${truth}</p>
+      <div class="fig hyp" data-chart="report"></div>
+      <p class="legend"><span><i class="ph-w"></i>Wach</span><span><i class="ph-l"></i>Leicht</span><span><i class="ph-d"></i>Tief</span><span><i class="win-i"></i>Weckfenster</span></p>
+      <dl class="stats">
+        ${stat('Geschlafen', fmtDur(s.asleepMin), `von ${fmtDur(s.totalMin)} im Bett`)}
+        ${stat('Eingeschlafen nach', s.onset == null ? '–' : fmtDur(s.latencyMin))}
+        ${stat('Tief', fmtDur(s.deepMin), `${pct(s.deepMin)} %`)}
+        ${stat('Leicht', fmtDur(s.lightMin), `${pct(s.lightMin)} %`)}
+        ${stat('Wach', fmtDur(s.awakeMin), `${s.awakenings}× aufgewacht`)}
+        ${stat('Schlafzyklen', s.cycles || '–', s.cycleMin && s.observedCycles >= 2 ? `Ø ${s.cycleMin} Min` : '')}
+        ${stat('Bewegungsphasen', s.moveRuns)}
+        ${n.settings?.useMic ? stat('Schnarchen (geschätzt)', fmtDur(s.snoreMin)) : stat('Schlafeffizienz', `${Math.round(s.efficiency * 100)} %`)}
+      </dl>
+      <p class="note">„Tief“ heißt: lange Ruhe ohne Bewegung (Tief- oder REM-Schlaf). Die Phasen sind aus deinen Bewegungen geschätzt; ein Schlaflabor misst Hirnströme und ist genauer.</p>
+      <button class="btn ghost danger wide" data-action="delete" data-id="${esc(n.id)}">Nacht löschen</button>
+      ${nav('history')}
+    </div>`;
+  }
+
+  function history() {
+    const nights = loadNights();
+    if (!nights.length) {
+      return `<div class="screen history">
+        <header class="top">${LOGO}<span class="brand">Verlauf</span></header>
+        <div class="empty"><h1>Noch keine Nacht aufgezeichnet</h1>
+        <p>Leg heute Abend das Handy neben dein Kissen und tippe auf „Schlaf starten“. Oder sieh dir in 40 Sekunden eine simulierte Nacht an.</p>
+        <button class="btn primary" data-action="demo">Demo-Nacht ansehen</button></div>
+        ${nav('history')}
+      </div>`;
+    }
+    const real = nights.filter((n) => !n.demo && n.reason !== 'interrupted');
+    const week = real.slice(0, 7);
+    const avg = week.length ? week.reduce((a, n) => a + n.summary.asleepMin, 0) / week.length : 0;
+    const smart = real.filter((n) => n.reason === 'light' || n.reason === 'awake').length;
+    const cyc = personalCycleMin(nights);
+    return `<div class="screen history">
+      <header class="top">${LOGO}<span class="brand">Verlauf</span></header>
+      ${
+        real.length
+          ? `<dl class="stats overview">
+        <div><dt>Ø Schlaf, letzte ${week.length} ${week.length === 1 ? 'Nacht' : 'Nächte'}</dt><dd>${fmtDur(avg)}</dd></div>
+        <div><dt>Sanft geweckt</dt><dd>${smart} von ${real.length}</dd></div>
+        <div><dt>Dein Schlafzyklus</dt><dd>≈ ${cyc} Min</dd></div>
+      </dl>`
+          : ''
+      }
+      <ul class="nights">${nights.map((n) => `<li>${nightCard(n, '')}</li>`).join('')}</ul>
+      ${nav('history')}
+    </div>`;
+  }
+
+  function help() {
+    return `<div class="screen help">
+      <header class="top">${LOGO}<span class="brand">So geht’s</span></header>
+      <h1>Aufwachen, wenn der Schlaf ohnehin leicht ist</h1>
+      <p class="lede">Schlaf verläuft in Zyklen von etwa 90 Minuten: vom leichten in den tiefen Schlaf, dann über den REM-Schlaf zurück an die Oberfläche. Wer aus dem Tiefschlaf gerissen wird, fühlt sich wie gerädert. Am Ende eines Zyklus fällt das Aufstehen viel leichter.</p>
+      <h2>Was die App macht</h2>
+      <ol class="steps">
+        <li><b>Messen.</b> Das Handy liegt auf der Matratze und spürt jede Bewegung. Im Tiefschlaf liegst du fast reglos, im leichten Schlaf und beim Zykluswechsel drehst du dich.</li>
+        <li><b>Schätzen.</b> Jede Minute wird eingeordnet: wach, leicht oder tief. Aus den Bewegungspausen lernt die App außerdem deine persönliche Zykluslänge.</li>
+        <li><b>Wecken.</b> Im Weckfenster klingelt es, sobald du dich bewegst und ein zweites Zeichen dazukommt: eine kräftige Bewegung, mehrere kurz hintereinander oder ein vorhergesagtes Zyklusende.</li>
+        <li><b>Sicherheitsnetz.</b> Findet sich keine leichte Phase, klingelt es pünktlich zur Weckzeit. Verschlafen gibt es nicht.</li>
+      </ol>
+      <h2>Für eine gute Messung</h2>
+      <ul class="tips">
+        <li>Handy mit dem Display nach unten neben das Kissen auf die Matratze legen, nicht auf den Nachttisch.</li>
+        <li>Ladekabel anschließen und die Seite offen lassen. Der Bildschirm bleibt an, wird aber dunkel.</li>
+        <li>Am besten über „Zum Home-Bildschirm“ installieren. iPhone: Bitte den Lautlos-Schalter prüfen und die Lautstärke hochdrehen.</li>
+        <li>Teilst du das Bett, wähle die Empfindlichkeit „Niedrig“, damit die Bewegungen deines Partners weniger zählen.</li>
+        <li>Stell für die ersten Nächte zusätzlich deinen normalen Wecker auf die späteste Zeit. Ein Browser kann vom System beendet werden.</li>
+      </ul>
+      <h2>Grenzen</h2>
+      <p>Die Phasen werden aus Bewegungen geschätzt, nicht aus Hirnströmen wie im Schlaflabor. Tief- und REM-Schlaf sehen für das Handy gleich aus (beide ruhig). Die App ist kein Medizinprodukt.</p>
+      <h2>Datenschutz</h2>
+      <p>Alles bleibt auf deinem Gerät. Pro Sekunde werden nur zwei Zahlen ausgewertet (Bewegungsstärke und Lautstärke). Es gibt keine Tonaufnahmen, kein Konto und keinen Server.</p>
+      <button class="btn ghost wide danger" data-action="wipe">Alle Nächte löschen</button>
+      ${nav('help')}
+    </div>`;
+  }
+
+  function resume() {
+    const c = resumeData;
+    return `<div class="screen resume">
+      <header class="top">${LOGO}<span class="brand">Schlafwelle</span></header>
+      <h1>Das Tracking wurde unterbrochen</h1>
+      <p class="lede">Seit ${fmtTime(c.start)} wurde gemessen, dann wurde die Seite neu geladen. Dein Wecker steht auf ${fmtTime(c.alarm)}.</p>
+      <button class="btn primary big" data-action="resume">Tracking fortsetzen</button>
+      <button class="btn ghost wide" data-action="discardResume">Nacht beenden und speichern</button>
+    </div>`;
+  }
+
+  // ---------- Live-Anzeige während der Nacht ----------
+
+  function updateTrack(full) {
+    const s = session;
+    if (!s || view !== 'track') return;
+    const an = s.analyzer;
+    const now = s.now || (s.demo ? s.start : Date.now());
+    const set = (id, text) => {
+      const el = document.getElementById(id);
+      if (el && el.textContent !== text) el.textContent = text;
+    };
+    set('t-clock', fmtTime(now));
+    set('t-dimclock', fmtTime(now));
+    let phaseText = an.onset == null ? 'Einschlafen …' : `${PHASE_TEXT[an.currentPhase]} (geschätzt)`;
+    if (now >= s.windowStart) phaseText += ' · im Weckfenster';
+    set('t-phase', phaseText);
+    const dot = document.getElementById('t-dot');
+    if (dot) dot.className = `dot ph-${an.onset == null ? 'w' : an.currentPhase}`;
+    const meter = document.getElementById('t-meter');
+    if (meter) meter.style.width = `${clamp(an.lastLevel / 3, 0, 1) * 100}%`;
+    set('t-onset', an.onsetTime ? fmtTime(an.onsetTime) : '–');
+    set('t-moves', String(an.epochs.filter(isMoved).length));
+    const next = an.nextCycleEnd(now);
+    set('t-next', next ? `≈ ${fmtTime(next)}` : '–');
+    if (full && liveChart) liveChart();
+    const warn = document.getElementById('t-warn');
+    if (warn) {
+      const html = warnings().map((w) => `<li>${w}</li>`).join('');
+      if (warn.innerHTML !== html) warn.innerHTML = html;
+    }
+  }
+
+  function warnings() {
+    const s = session;
+    if (!s || s.demo) return [];
+    const out = [];
+    const hub = s.hub;
+    if (hub?.motionState === 'denied') out.push('Kein Zugriff auf den Bewegungssensor. Der Wecker klingelt zur festen Zeit.');
+    if (hub?.motionState === 'unsupported')
+      out.push('Dieses Gerät liefert keine Bewegungsdaten (z. B. ein Computer). Der Wecker klingelt zur festen Zeit.');
+    if (hub?.micState === 'denied') out.push('Mikrofon nicht freigegeben, es wird nur die Bewegung genutzt.');
+    if (wakeLockFailed) out.push('Der Bildschirm bleibt evtl. nicht an. Bitte die automatische Sperre ausschalten und das Ladekabel anschließen.');
+    return out;
+  }
+
+  function armIdleDim() {
+    clearTimeout(idleTimer);
+    if (view === 'track' && session && !session.demo) idleTimer = setTimeout(() => dim(true), 20_000);
+  }
+
+  function dim(on) {
+    const el = document.querySelector('.screen.track');
+    if (el) el.classList.toggle('dimmed', on);
+    if (!on) armIdleDim();
+  }
+
+  // ---------- Ablauf einer Nacht ----------
+
+  function newSession({ demo, start, alarm, id }) {
+    const nights = loadNights();
+    return {
+      id: id || `n${Date.now().toString(36)}`,
+      demo,
+      start,
+      alarm,
+      windowStart: alarm - settings.windowMin * MIN,
+      settings: { windowMin: settings.windowMin, sensitivity: settings.sensitivity, useMic: settings.useMic },
+      analyzer: new SleepAnalyzer({ start, sensitivity: settings.sensitivity, priorCycleMin: personalCycleMin(nights) }),
+      state: 'tracking',
+      snoozes: 0,
+      now: null,
+    };
+  }
+
+  /** Eine Sekunde Messdaten; gibt true zurück, wenn eine Minute abgeschlossen wurde. */
+  function onSecond(s, t, motion, snd) {
+    if (s.state !== 'tracking') return false;
+    const closed = s.analyzer.addSecond(t, motion, snd);
+    s.now = t;
+    if (closed.length && !s.demo) persist(s);
+    const d = s.analyzer.wakeDecision(t, s);
+    if (d.wake) fire(s, t, d.reason);
+    return closed.length > 0;
+  }
+
+  function persist(s) {
+    saveCurrent({
+      id: s.id,
+      start: s.start,
+      alarm: s.alarm,
+      windowStart: s.windowStart,
+      settings: s.settings,
+      snapshot: s.analyzer.snapshot(),
+      savedAt: Date.now(),
+    });
+  }
+
+  function startLive(restore) {
+    const ctx = sound.unlock(); // im Klick: Audio freischalten
+    sound.keepAlive(true);
+    let s;
+    if (restore) {
+      s = newSession({ demo: false, start: restore.start, alarm: restore.alarm, id: restore.id });
+      s.windowStart = restore.windowStart;
+      s.settings = restore.settings;
+      s.analyzer = SleepAnalyzer.restore(restore.snapshot);
+    } else {
+      const now = Date.now();
+      s = newSession({ demo: false, start: now, alarm: nextOccurrence(settings.alarm, now) });
+    }
+    s.hub = new SensorHub({
+      useMic: s.settings.useMic,
+      audioCtx: ctx,
+      onSecond: (t, m, snd) => {
+        const minute = onSecond(s, t, m, snd);
+        if (s.state === 'tracking') updateTrack(minute);
+      },
+    });
+    const started = s.hub.start(); // fragt auf dem iPhone sofort nach dem Bewegungssensor
+    requestWakeLock();
+    session = s;
+    persist(s);
+    setView('track');
+    armIdleDim();
+    started.then(() => updateTrack(false));
+  }
+
+  function startDemo() {
+    sound.unlock();
+    const alarm = nextOccurrence(settings.alarm);
+    const s = newSession({ demo: true, start: alarm - 7.5 * 60 * MIN, alarm });
+    const minutes = Math.ceil((s.alarm - s.start) / MIN) + 2;
+    const sim = simulateNight({ minutes, seed: Math.floor(Math.random() * 1e6) + 1, cycleMin: s.analyzer.priorCycleMin });
+    s.truth = sim.stages;
+    const total = minutes * 60;
+    const perTick = Math.ceil(total / (DEMO_SECONDS * 20));
+    let sec = 0;
+    session = s;
+    setView('track');
+    s.demoTimer = setInterval(() => {
+      let minute = false;
+      for (let k = 0; k < perTick && s.state === 'tracking' && sec < total; k++, sec++) {
+        minute = onSecond(s, s.start + sec * 1000, sim.motion[sec], null) || minute;
+      }
+      if (s.state === 'tracking') updateTrack(minute);
+      else clearInterval(s.demoTimer);
+    }, 50);
+  }
+
+  function fire(s, t, reason) {
+    s.state = 'ringing';
+    s.wakeAt = t;
+    s.reason = reason;
+    clearInterval(s.demoTimer);
+    if (s.hub) s.hub.stop(); // Mikrofon aus, bevor der Ton kommt (iOS spielt sonst leise)
+    if (s.demo) s.truthAtWake = s.truth[Math.floor((t - s.start) / MIN)];
+    storeNight(s);
+    sound.keepAlive(false);
+    sound.start(settings.tone, settings.rampSec);
+    setView('alarm');
+    setTimeout(() => {
+      const note = document.getElementById('sound-note');
+      if (note && sound.ctx && sound.ctx.state !== 'running') note.hidden = false;
+    }, 1500);
+  }
+
+  function storeNight(s, extra = {}) {
+    const epochs = s.analyzer.epochs;
+    const end = s.wakeAt || s.now || Date.now();
+    const night = {
+      id: s.id,
+      demo: s.demo,
+      start: s.start,
+      end,
+      alarm: s.alarm,
+      windowStart: s.windowStart,
+      wakeAt: end,
+      reason: s.reason,
+      snoozes: s.snoozes,
+      settings: s.settings,
+      truthAtWake: s.truthAtWake,
+      ep: packEpochs(epochs),
+      summary: analyzeNight(epochs, { priorCycleMin: s.analyzer.priorCycleMin }),
+      ...extra,
+    };
+    saveNight(night);
+    if (!s.demo) clearCurrent();
+    return night;
+  }
+
+  function stopAlarm() {
+    const s = session;
+    sound.stop();
+    clearInterval(s?.snoozeTimer);
+    releaseWakeLock();
+    if (s) {
+      const n = loadNights().find((x) => x.id === s.id);
+      if (n && s.snoozes) saveNight({ ...n, snoozes: s.snoozes });
+      s.state = 'done';
+      reportId = s.id;
+    }
+    session = null;
+    setView('report');
+  }
+
+  function snoozeAlarm() {
+    const s = session;
+    sound.stop();
+    sound.keepAlive(true);
+    s.state = 'snoozing';
+    s.snoozes++;
+    s.snoozeUntil = Date.now() + settings.snoozeMin * MIN;
+    setView('snooze');
+    s.snoozeTimer = setInterval(() => {
+      const el = document.getElementById('s-clock');
+      if (el) el.textContent = fmtTime(Date.now());
+      if (Date.now() >= s.snoozeUntil) {
+        clearInterval(s.snoozeTimer);
+        s.state = 'ringing';
+        sound.keepAlive(false);
+        sound.start(settings.tone, 20);
+        setView('alarm');
+      }
+    }, 1000);
+  }
+
+  function endManually() {
+    const s = session;
+    if (!s) return;
+    s.hub?.stop();
+    clearInterval(s.demoTimer);
+    sound.keepAlive(false);
+    releaseWakeLock();
+    s.state = 'done';
+    s.reason = 'manual';
+    s.wakeAt = s.now || Date.now();
+    session = null;
+    if (s.analyzer.epochs.length >= 10) {
+      reportId = storeNight(s).id;
+      setView('report');
+    } else {
+      clearCurrent();
+      setView('home');
+      toast('Unter 10 Minuten gemessen, nichts gespeichert.');
+    }
+  }
+
+  function cancelDemo() {
+    const s = session;
+    if (s) {
+      clearInterval(s.demoTimer);
+      s.state = 'done';
+    }
+    session = null;
+    setView('home');
+  }
+
+  // ---------- Bildschirm wach halten ----------
+
+  async function requestWakeLock() {
+    if (!('wakeLock' in navigator)) {
+      wakeLockFailed = true;
+      return;
+    }
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLockFailed = false;
+      wakeLock.addEventListener('release', () => {
+        wakeLock = null;
+      });
+    } catch {
+      wakeLockFailed = true;
+    }
+  }
+
+  function releaseWakeLock() {
+    if (wakeLock) wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && session && !session.demo && session.state !== 'done') {
+      requestWakeLock();
+      if (sound.ctx && sound.ctx.state === 'suspended') sound.ctx.resume();
+    }
+  });
+
+  // ---------- Eingaben ----------
+
+  let confirmTimer = null;
+
+  const actions = {
+    nav: (el) => setView(el.dataset.view),
+    start: () => startLive(),
+    demo: () => startDemo(),
+    cancelDemo,
+    stopAlarm,
+    snooze: snoozeAlarm,
+    retrySound: () => {
+      sound.unlock();
+      if (session) sound.start(settings.tone, 5);
+      document.getElementById('sound-note').hidden = true;
+    },
+    preview: () => sound.preview(settings.tone),
+    dim: () => dim(true),
+    undim: () => dim(false),
+    open: (el) => {
+      reportId = el.dataset.id;
+      setView('report');
+    },
+    set: (el) => {
+      const { key, value } = el.dataset;
+      settings[key] = typeof settings[key] === 'number' ? Number(value) : value;
+      saveSettings(settings);
+      if (key === 'tone') sound.preview(value);
+      rerenderKeepScroll();
+    },
+    toggleMic: () => {
+      settings.useMic = !settings.useMic;
+      saveSettings(settings);
+      rerenderKeepScroll();
+    },
+    delete: (el) => {
+      if (!el.dataset.armed) {
+        el.dataset.armed = '1';
+        el.textContent = 'Wirklich löschen? Nochmal tippen';
+        clearTimeout(confirmTimer);
+        confirmTimer = setTimeout(() => {
+          delete el.dataset.armed;
+          el.textContent = 'Nacht löschen';
+        }, 4000);
+        return;
+      }
+      deleteNight(el.dataset.id);
+      toast('Nacht gelöscht.');
+      setView('history');
+    },
+    wipe: (el) => {
+      if (!el.dataset.armed) {
+        el.dataset.armed = '1';
+        el.textContent = 'Wirklich alle löschen? Nochmal tippen';
+        return;
+      }
+      loadNights().forEach((n) => deleteNight(n.id));
+      toast('Alle Nächte gelöscht.');
+      setView('history');
+    },
+    resume: () => {
+      const c = resumeData;
+      resumeData = null;
+      startLive(c);
+    },
+    discardResume: () => {
+      const c = resumeData;
+      resumeData = null;
+      reportId = saveInterrupted(c);
+      setView(reportId ? 'report' : 'home');
+      if (!reportId) toast('Unter 10 Minuten gemessen, nichts gespeichert.');
+    },
+  };
+
+  function rerenderKeepScroll() {
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  }
+
+  $app.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action]');
+    if (!el || !$app.contains(el)) return;
+    const fn = actions[el.dataset.action];
+    if (fn) fn(el, e);
+  });
+
+  $app.addEventListener('input', (e) => {
+    if (e.target.id === 'alarm' && e.target.value) document.getElementById('alarm-show').textContent = e.target.value;
+  });
+
+  $app.addEventListener('click', (e) => {
+    if (e.target.id === 'alarm' && e.target.showPicker) {
+      try {
+        e.target.showPicker();
+      } catch {
+        /* nicht überall erlaubt */
+      }
+    }
+  });
+
+  $app.addEventListener('change', (e) => {
+    if (e.target.id === 'alarm' && e.target.value) {
+      settings.alarm = e.target.value;
+      saveSettings(settings);
+      rerenderKeepScroll();
+    }
+  });
+
+  // Gedrückt halten zum Beenden, damit man nachts nicht aus Versehen stoppt.
+  let holdTimer = null;
+  $app.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('[data-hold]');
+    armIdleDim();
+    if (!el) return;
+    el.classList.add('holding');
+    holdTimer = setTimeout(() => {
+      el.classList.remove('holding');
+      if (el.dataset.hold === 'end') endManually();
+    }, 1200);
+  });
+  const cancelHold = () => {
+    clearTimeout(holdTimer);
+    document.querySelectorAll('.holding').forEach((el) => el.classList.remove('holding'));
+  };
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => $app.addEventListener(ev, cancelHold));
+
+  function toast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3200);
+  }
+
+  // ---------- Start ----------
+
+  function saveInterrupted(c) {
+    const an = SleepAnalyzer.restore(c.snapshot);
+    clearCurrent();
+    if (an.epochs.length < 10) return null;
+    const s = {
+      id: c.id,
+      demo: false,
+      start: c.start,
+      alarm: c.alarm,
+      windowStart: c.windowStart,
+      settings: c.settings,
+      analyzer: an,
+      reason: 'interrupted',
+      snoozes: 0,
+      wakeAt: an.start + an.epochs.length * MIN,
+    };
+    return storeNight(s).id;
+  }
+
+  const pending = loadCurrent();
+  if (pending && pending.snapshot) {
+    if (Date.now() < pending.alarm + 30 * MIN) {
+      resumeData = pending;
+      view = 'resume';
+    } else {
+      saveInterrupted(pending);
+    }
+  }
+  render();
+
+  // Uhrzeiten auf dem Startbildschirm aktuell halten.
+  setInterval(() => {
+    if (view === 'home' && document.activeElement?.id !== 'alarm') rerenderKeepScroll();
+  }, 60_000);
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+return {  };
+})();
+})();
+</script>
+</body>
+</html>

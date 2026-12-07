@@ -19,6 +19,10 @@ Weitere Funktionen:
 - Bildschirm bleibt an (Wake Lock), dunkelt aber automatisch ab
 - Funktioniert offline und lässt sich auf den Home-Bildschirm installieren
 
+## Alles in einer Datei
+
+`dist/schlafwelle.html` enthält die komplette App in einer einzigen HTML-Datei, die man direkt öffnen kann (Doppelklick genügt). Neu bauen mit `npm run build`. Offline-Cache und Installation auf dem Home-Bildschirm gibt es nur in der normalen Version mit `index.html`.
+
 ## Auf dem Handy nutzen
 
 Browser geben Bewegungssensor und Mikrofon nur über **HTTPS** frei. Die App besteht aus statischen Dateien und braucht keinen Server-Code. Jeder HTTPS-Webspace reicht, zum Beispiel:
@@ -42,6 +46,7 @@ Die Schlafphasen werden aus Bewegungen geschätzt, nicht aus Hirnströmen wie im
 
 ```bash
 npm test          # Tests des Erkennungs-Algorithmus (Node 20+)
+npm run build     # baut dist/schlafwelle.html (alles in einer Datei)
 npm start         # lokaler Server auf http://localhost:8080 (Demo-Nacht läuft auch am Computer)
 ```
 
