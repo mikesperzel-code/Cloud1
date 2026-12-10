@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernzettel Spanisch – Unidad 2</title>
+<meta name="claude:search" content="Bunter Lernzettel für Spanisch, Unidad 2 ¡Descubre Madrid!, gestaltet wie ein Metroplan. Erklärt Relativsätze (que, lo que, donde, Präposition + el que) und das pretérito imperfecto mit Formen, Gebrauch und Übungen. Enthält die komplette Vokabelliste mit Suchfeld, Abdeck-Modus und Lückentext zum Selbsttest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, schulisch – ein Spickzettel, den man gern anschaut
+   IDEA: der Madrider Metroplan – jedes Thema ist eine Linie, Sol ist der Umstieg
+   PICTURE: drei Linien (hellblau, rot, gelb), die sich in Sol kreuzen; Stationen = Lerninhalte
+   COLOUR and TYPE: Metro-Linienfarben auf Weiß; Barlow (Beschilderung) + Nunito Sans
+   LAYOUT: Titel, Plan mit Fahrplan-Legende, dann drei farbige Linien-Abschnitte */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11151b);--ink:light-dark(#16202b,#eef2f6);--mute:light-dark(#5b6876,#a9b4c0);
+--panel:light-dark(#f3f6f9,#1a2029);--rule:light-dark(#dbe2e9,#2c3440);
+--l1:#2ca5dd;--l1s:light-dark(#e3f3fb,#13303e);--l1d:light-dark(#0e6f9e,#7cc9ef);
+--l2:#e2231a;--l2s:light-dark(#fde6e5,#3a1716);--l2d:light-dark(#b3150e,#ff8a84);
+--l3:#f6c400;--l3s:light-dark(#fff6d1,#3a3010);--l3d:light-dark(#7a5c00,#ffd84d);
+--ok:light-dark(#1d7a46,#6fdc9b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Barlow,"Arial Narrow",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+h3{font-size:21px;font-weight:700;margin:28px 0 10px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch;margin-top:22px}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mlogo{width:52px;height:52px;flex:none}
+.sub{color:var(--mute);margin-top:8px;font-size:17px}
+.plan{background:var(--panel);border-radius:18px;padding:10px;display:flex}
+.plan svg{width:100%;height:auto;display:block}
+.plan text{font-family:Barlow,sans-serif;font-weight:700;font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.plan .num{fill:#fff;stroke:none;font-size:15px}.plan .num.dk{fill:#16202b}
+.plan a:hover line,.plan a:focus line{stroke-width:15}
+.legend{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.leg{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;text-decoration:none;color:var(--ink);background:var(--s);min-height:44px;border:2px solid transparent}
+.leg:hover,.leg:focus-visible{border-color:var(--c);outline:none}
+.leg b{font-family:Barlow,sans-serif;font-size:20px;display:block;line-height:1.1}
+.leg small{color:var(--mute);font-size:14px}
+.badge{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 19px Barlow,sans-serif}
+.badge.dk{color:#16202b}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+.nav a{flex:none;padding:8px 14px;border-radius:99px;text-decoration:none;color:var(--ink);font:700 15px Barlow,sans-serif;border:2px solid var(--c)}
+.nav a:hover{background:var(--c);color:#fff}
+pre,.scroll{overflow-x:auto}
+@media(max-width:900px){.nav{position:static}}
+/* line sections */
+.line{border-top:10px solid var(--c)}
+.lhead{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.lhead .badge{width:48px;height:48px;font-size:24px}
+.kicker{color:var(--d);font:700 15px Barlow,sans-serif;display:block;margin-bottom:3px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.card.tint{background:var(--s)}
+.card h3{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+ul{padding-left:20px;margin:0 0 12px}li{margin:3px 0}
+.es{font-weight:700;color:var(--d)}
+.de{color:var(--mute);font-size:15px}
+mark{background:var(--s);color:var(--d);font-weight:700;padding:0 3px;border-radius:4px}
+.end{color:var(--l2);font-weight:800}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:700 15px Barlow,sans-serif;color:var(--mute)}
+.conj td:first-child{color:var(--mute);width:7.5em}
+.conj td{white-space:nowrap}
+/* sentence chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 14px;font-size:17px}
+.chip{padding:5px 10px;border-radius:8px;font-weight:700}
+.c-ref{background:var(--l1);color:#fff}.c-pro{background:var(--ink);color:var(--bg)}.c-rel{background:var(--l1s);color:var(--l1d)}.c-main{border:2px dashed var(--rule)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mute)}
+.keys span{display:flex;gap:6px;align-items:center}.keys i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.tip{border-left:6px solid var(--c);padding:12px 16px;background:var(--s);border-radius:0 12px 12px 0;margin:16px 0}
+.tip b{font-family:Barlow,sans-serif;font-size:18px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.words span{background:var(--bg);border:2px solid var(--c);padding:4px 10px;border-radius:99px;font-weight:700;font-size:15px}
+/* exercises & gaps */
+.ex{counter-reset:n;list-style:none;padding:0}
+.ex li{counter-increment:n;padding:8px 0 8px 36px;position:relative;border-bottom:1px dashed var(--rule)}
+.ex li::before{content:counter(n);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:800 14px/24px Barlow,sans-serif;text-align:center}
+.ex.y li::before{color:#16202b}
+.gap{cursor:pointer;border-bottom:2px solid var(--c);padding:0 4px;border-radius:3px;font-weight:700}
+.gap b{transition:opacity .15s}
+.hidegaps .gap:not(.show) b,.ex .gap:not(.show) b{opacity:0}
+.hidegaps .gap:not(.show),.ex .gap:not(.show){background:var(--s);display:inline-block;min-width:4.5em}
+.gap.show{color:var(--ok)}
+.ex .hint{color:var(--mute);font-size:14px}
+button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--c,var(--rule));background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--c);color:#16202b}
+button:focus-visible,input:focus-visible,.gap:focus-visible{outline:3px solid var(--l1);outline-offset:2px}
+/* vocab */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 18px;padding:14px;border-radius:14px;background:var(--s)}
+.tools input{font:16px "Nunito Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--c);background:var(--bg);color:var(--ink);flex:1 1 220px}
+.count{color:var(--d);font-weight:700;font-size:15px}
+.vgroup{margin-bottom:26px}
+.vgroup h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.vgroup h3 small{font:400 15px "Nunito Sans",sans-serif;color:var(--mute)}
+.voc td:first-child{font-weight:700;width:30%}
+.voc td:nth-child(2){width:30%}
+.voc td:nth-child(3){color:var(--mute);font-size:15px}
+.voc tr:nth-child(even) td{background:color-mix(in srgb,var(--s) 45%,transparent)}
+.cov{cursor:pointer}
+.hide-es .voc td:first-child:not(.rev),.hide-de .voc td:nth-child(2):not(.rev){filter:blur(7px);user-select:none}
+.note{margin:12px 0 0;padding:12px 16px;border-radius:12px;background:var(--panel);font-size:15.5px}
+.note b{font-family:Barlow,sans-serif;font-size:17px}
+.empty{color:var(--mute);padding:14px 0;display:none}
+.src{color:var(--mute);font-size:14px;margin-top:16px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ table{font-size:14px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;width:auto!important;white-space:normal}
+ .stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}
+ .stack td:empty{display:none}
+ .voc tr:nth-child(even) td{background:none}
+ .conj td:first-child{width:auto;white-space:normal;font-size:13px}
+ .conj th,.conj td{padding:8px 6px}
+}
+@media print{.nav,.tools,button{display:none}.gap b{opacity:1!important}.line{break-before:page}.hide-es .voc td,.hide-de .voc td{filter:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:20px">
+ <div class="wrap">
+  <div class="top">
+   <svg class="mlogo" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 3 49 26 26 49 3 26Z" fill="#e2231a"/><rect x="6" y="20" width="40" height="12" rx="2" fill="#2c5fb5"/><text x="26" y="30" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="800" font-size="10" fill="#fff">METRO</text></svg>
+   <div>
+    <h1>Unidad 2 · ¡Descubre Madrid!</h1>
+    <p class="sub">Lernzettel Spanisch: Relativsätze, pretérito imperfecto und alle Vokabeln der Unidad 2. Drei Linien, ein Umstieg in Sol.</p>
+   </div>
+  </div>
+  <div class="hero">
+   <div class="plan">
+    <svg viewBox="0 0 600 340" role="img" aria-label="Metroplan mit drei Linien: Relativsätze, Imperfecto und Vokabeln, die sich in Sol kreuzen">
+     <a href="#rel" aria-label="Linie 1 Relativsätze"><line x1="40" y1="170" x2="560" y2="170" stroke="#2ca5dd" stroke-width="12" stroke-linecap="round"/></a>
+     <a href="#imp" aria-label="Linie 2 Imperfecto"><line x1="120" y1="40" x2="480" y2="300" stroke="#e2231a" stroke-width="12" stroke-linecap="round"/></a>
+     <a href="#voc" aria-label="Linie 3 Vokabeln"><line x1="120" y1="300" x2="480" y2="40" stroke="#f6c400" stroke-width="12" stroke-linecap="round"/></a>
+     <g id="st"></g>
+     <rect x="282" y="152" width="36" height="36" rx="18" fill="#fff" stroke="#16202b" stroke-width="5"/>
+     <text x="300" y="216" text-anchor="middle" style="font-size:19px">Sol</text>
+    </svg>
+   </div>
+   <nav class="legend" aria-label="Fahrplan">
+    <a class="leg" href="#rel" style="--c:var(--l1);--s:var(--l1s)"><span class="badge">1</span><span><b>Relativsätze</b><small>que · lo que · donde · con el que</small></span></a>
+    <a class="leg" href="#imp" style="--c:var(--l2);--s:var(--l2s)"><span class="badge">2</span><span><b>Pretérito imperfecto</b><small>-aba / -ía · era, iba, veía · Gebrauch</small></span></a>
+    <a class="leg" href="#voc" style="--c:var(--l3);--s:var(--l3s)"><span class="badge dk">3</span><span><b>Vocabulario Unidad 2</b><small>S. 165–168 · Suche, Abdecken, Lückentext</small></span></a>
+   </nav>
+  </div>
+ </div>
+</header>
+
+<div class="nav"><div class="scroll">
+ <a href="#rel" style="--c:var(--l1)">1 · Relativsätze</a>
+ <a href="#imp" style="--c:var(--l2)">2 · Imperfecto</a>
+ <a href="#voc" style="--c:var(--l3)">3 · Vokabeln</a>
+</div></div>
+
+<!-- ============ LÍNEA 1 ============ -->
+<section id="rel" class="band line" style="--c:var(--l1);--s:var(--l1s);--d:var(--l1d)">
+ <div class="wrap">
+  <div class="lhead"><span class="badge">1</span><div><span class="kicker">Línea 1</span><h2>Relativsätze – las oraciones de relativo</h2></div></div>
+  <p>Ein Relativsatz beschreibt ein Nomen (das <b>Bezugswort</b>) genauer. Er wird mit einem <b>Relativpronomen</b> eingeleitet – im Deutschen „der, die, das, was, wo“.</p>
+
+  <div class="chips"><span class="chip c-ref">El museo</span><span class="chip c-pro">que</span><span class="chip c-rel">más me gusta</span><span class="chip c-main">es el Prado.</span></div>
+  <div class="keys"><span><i style="background:var(--l1)"></i>Bezugswort</span><span><i style="background:var(--ink)"></i>Relativpronomen</span><span><i style="background:var(--l1s);border:1px solid var(--l1)"></i>Relativsatz</span><span><i style="border:2px dashed var(--rule)"></i>Rest vom Hauptsatz</span></div>
+
+  <h3>Die Relativpronomen auf einen Blick</h3>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Pronomen</th><th>Wann?</th><th>Beispiel</th><th>Deutsch</th></tr></thead>
+   <tbody>
+    <tr><td class="es">que</td><td>Personen <b>und</b> Sachen, als Subjekt oder Objekt – das häufigste!</td><td>El tren <mark>que</mark> va a Atocha es rápido.<br>El billete <mark>que</mark> compras es barato.</td><td class="de">Der Zug, <b>der</b> nach Atocha fährt …<br>Die Fahrkarte, <b>die</b> du kaufst …</td></tr>
+    <tr><td class="es">lo que</td><td>„was“ – bezieht sich auf einen ganzen Sachverhalt oder etwas Unbestimmtes (kein Nomen davor)</td><td>Pedro ya no sabe <mark>lo que</mark> quiere decir.<br>Todo <mark>lo que</mark> respira está vivo.</td><td class="de">… weiß nicht mehr, <b>was</b> er sagen will.<br>Alles, <b>was</b> atmet, lebt.</td></tr>
+    <tr><td class="es">donde</td><td>Orte („wo“)</td><td>Atocha es la estación <mark>donde</mark> puedes coger el tren.</td><td class="de">… der Bahnhof, <b>wo</b> du den Zug nehmen kannst.</td></tr>
+    <tr><td class="es">Präp. + el / la / los / las + que</td><td>nach einer Präposition (con, en, de, para …); der Artikel richtet sich nach dem Bezugswort</td><td>El amigo <mark>con el que</mark> voy al Bernabéu es Luis.<br>La plaza <mark>en la que</mark> nos vemos es Sol.</td><td class="de">Der Freund, <b>mit dem</b> …<br>Der Platz, <b>auf dem</b> …</td></tr>
+    <tr><td class="es">Präp. + quien / quienes</td><td>nur Personen, nach Präposition (Alternative zu el/la que)</td><td>La chica <mark>con quien</mark> hablo es madrileña.</td><td class="de">Das Mädchen, <b>mit dem</b> ich spreche …</td></tr>
+   </tbody>
+  </table>
+  </div>
+
+  <div class="grid2" style="margin-top:22px">
+   <div class="card tint">
+    <h3>Merke</h3>
+    <ul>
+     <li><b>„que“ darf nie fehlen</b> – anders als im Englischen: <i>the ticket I buy</i> → <span class="es">el billete que compro</span>.</li>
+     <li><b>Kein Komma</b> vor einem notwendigen Relativsatz: <span class="es">El chico que toca la guitarra es músico.</span> (Deutsch: „Der Junge, der …“)</li>
+     <li>Nur bei einer <b>Zusatzinfo</b> stehen Kommas: <span class="es">El Retiro, que es muy grande, está en el centro.</span></li>
+    </ul>
+   </div>
+   <div class="card tint">
+    <h3>que oder lo que?</h3>
+    <p>Steht ein <b>Nomen</b> davor → <span class="es">que</span>: <i>Los cuadros <b>que</b> hay en el Prado …</i></p>
+    <p>Geht es um eine <b>ganze Sache / Aussage</b> → <span class="es">lo que</span>: <i>No entiendo <b>lo que</b> dices.</i></p>
+    <p>Und als <b>Frage</b> heißt „was?“ <span class="es">¿qué?</span>: <i>¿Qué quiere decir?</i></p>
+   </div>
+  </div>
+
+  <h3>Übung: Setze ein · <span class="de">auf die Lücke tippen zeigt die Lösung</span></h3>
+  <ol class="ex">
+   <li>Atocha es la estación <span class="gap" tabindex="0"><b>donde / en la que</b></span> puedes coger el tren.</li>
+   <li>El chico <span class="gap" tabindex="0"><b>que</b></span> toca la guitarra en la calle es músico.</li>
+   <li>No entiendo <span class="gap" tabindex="0"><b>lo que</b></span> dice el profesor.</li>
+   <li>La amiga con <span class="gap" tabindex="0"><b>la que / quien</b></span> voy al Prado se llama Ana.</li>
+   <li>Los cuadros <span class="gap" tabindex="0"><b>que</b></span> hay en el Reina Sofía son muy famosos.</li>
+   <li>El Retiro es el parque en <span class="gap" tabindex="0"><b>el que</b></span> me entretengo con mis amigos.</li>
+   <li>Todo <span class="gap" tabindex="0"><b>lo que</b></span> compras en la plaza Mayor es caro.</li>
+   <li>Los chicos con <span class="gap" tabindex="0"><b>los que / quienes</b></span> hablo son madrileños.</li>
+  </ol>
+  <button type="button" data-all="rel">Alle Lösungen zeigen</button>
+ </div>
+</section>
+
+<!-- ============ LÍNEA 2 ============ -->
+<section id="imp" class="band line" style="--c:var(--l2);--s:var(--l2s);--d:var(--l2d)">
+ <div class="wrap">
+  <div class="lhead"><span class="badge">2</span><div><span class="kicker">Línea 2</span><h2>El pretérito imperfecto</h2></div></div>
+  <p>Mit dem Imperfecto erzählst du, <b>wie es früher war</b>: Gewohnheiten, Beschreibungen und der Hintergrund einer Geschichte.</p>
+
+  <h3>Regelmäßige Formen</h3>
+  <div class="grid2">
+   <div class="card scroll">
+    <table class="conj"><thead><tr><th></th><th>hablar</th><th>comer</th><th>vivir</th></tr></thead><tbody>
+     <tr><td>yo</td><td>habl<span class="end">aba</span></td><td>com<span class="end">ía</span></td><td>viv<span class="end">ía</span></td></tr>
+     <tr><td>tú</td><td>habl<span class="end">abas</span></td><td>com<span class="end">ías</span></td><td>viv<span class="end">ías</span></td></tr>
+     <tr><td>él/ella/usted</td><td>habl<span class="end">aba</span></td><td>com<span class="end">ía</span></td><td>viv<span class="end">ía</span></td></tr>
+     <tr><td>nosotros/-as</td><td>habl<span class="end">ábamos</span></td><td>com<span class="end">íamos</span></td><td>viv<span class="end">íamos</span></td></tr>
+     <tr><td>vosotros/-as</td><td>habl<span class="end">abais</span></td><td>com<span class="end">íais</span></td><td>viv<span class="end">íais</span></td></tr>
+     <tr><td>ellos/ellas/ustedes</td><td>habl<span class="end">aban</span></td><td>com<span class="end">ían</span></td><td>viv<span class="end">ían</span></td></tr>
+    </tbody></table>
+   </div>
+   <div class="card tint">
+    <h3>Das musst du wissen</h3>
+    <ul>
+     <li><b>-ar</b> → <span class="end">-aba</span> · <b>-er</b> und <b>-ir</b> → <span class="end">-ía</span> (gleiche Endungen!)</li>
+     <li>Akzent: <span class="es">-ábamos</span> und <b>alle</b> <span class="es">-ía</span>-Formen.</li>
+     <li><b>yo</b> und <b>él/ella</b> sind gleich → Subjekt dazusagen, wenn es unklar ist.</li>
+     <li><b>Keine Stammänderung!</b> costar → <span class="es">costaba</span> (nicht „cuestaba“), servir → <span class="es">servía</span>, entretener → <span class="es">entretenía</span>, defender → <span class="es">defendía</span>, poder → <span class="es">podía</span>.</li>
+     <li><b>hay</b> → <span class="es">había</span> (es gab)</li>
+    </ul>
+   </div>
+  </div>
+
+  <h3>Nur drei unregelmäßige Verben</h3>
+  <div class="card">
+   <div class="scroll"><table class="conj"><thead><tr><th></th><th>ser</th><th>ir</th><th>ver</th></tr></thead><tbody>
+    <tr><td>yo</td><td>era</td><td>iba</td><td>veía</td></tr>
+    <tr><td>tú</td><td>eras</td><td>ibas</td><td>veías</td></tr>
+    <tr><td>él/ella/usted</td><td>era</td><td>iba</td><td>veía</td></tr>
+    <tr><td>nosotros/-as</td><td>éramos</td><td>íbamos</td><td>veíamos</td></tr>
+    <tr><td>vosotros/-as</td><td>erais</td><td>ibais</td><td>veíais</td></tr>
+    <tr><td>ellos/ellas/ustedes</td><td>eran</td><td>iban</td><td>veían</td></tr>
+   </tbody></table></div>
+  </div>
+
+  <h3>Wann benutze ich das Imperfecto?</h3>
+  <div class="grid2">
+   <div class="card tint"><h3>1 · Gewohnheiten</h3><p>Was man früher regelmäßig gemacht hat.</p><p class="es">Antes el sereno trabajaba de noche.</p><p class="es">De pequeña, iba siempre al Retiro.</p></div>
+   <div class="card tint"><h3>2 · Beschreibungen</h3><p>Personen, Orte, Zustände, Wetter, Uhrzeit, Alter.</p><p class="es">La muralla era muy alta. Hacía sol.</p><p class="es">Eran las diez. Tenía doce años.</p></div>
+   <div class="card tint"><h3>3 · Hintergrund</h3><p>Was gerade lief, während etwas passierte.</p><p class="es">Mientras yo esperaba el metro, un músico tocaba la guitarra.</p></div>
+   <div class="card tint"><h3>4 · Früher ↔ heute</h3><p>Vergleich mit der Gegenwart.</p><p class="es">Antes no había luz eléctrica.</p><p class="es">Hoy en día hay rascacielos.</p></div>
+  </div>
+
+  <div class="tip"><b>Signalwörter</b>
+   <div class="words"><span>antes</span><span>entonces</span><span>siempre</span><span>normalmente</span><span>a menudo</span><span>a veces</span><span>todos los días</span><span>cada día</span><span>de pequeño/-a</span><span>cuando era niño/-a</span><span>mientras</span><span>en los años sesenta</span><span>en el siglo XVI</span></div>
+  </div>
+
+  <div class="tip"><b>Abgrenzung zum Indefinido</b>
+   <p style="margin-top:6px">Imperfecto = <b>Wie war es?</b> (Hintergrund, Kulisse) · Indefinido = <b>Was passierte dann?</b> (einmalige, abgeschlossene Handlung)</p>
+   <p class="es" style="margin:0">Caminaba por la calle Atocha cuando vi una estatua viva.</p>
+   <p class="de" style="margin:0">Ich lief gerade die Calle Atocha entlang (Hintergrund), als ich eine lebende Statue sah (Ereignis).</p>
+  </div>
+
+  <h3>Lesetext: El sereno</h3>
+  <div class="card">
+   <p class="es" style="font-weight:400;color:var(--ink)">Antes, en Madrid, el sereno <mark>trabajaba</mark> de noche. <mark>Llevaba</mark> un uniforme y <mark>tenía</mark> las llaves de las puertas principales. Cuando una persona <mark>volvía</mark> a casa, <mark>llamaba</mark> al sereno y él <mark>abría</mark> la puerta. Las calles no <mark>tenían</mark> mucha luz, así que el sereno <mark>alumbraba</mark> el camino. Hoy en día ya no <mark>existen</mark> los serenos.</p>
+   <p class="de">Alle markierten Verben bis auf das letzte stehen im Imperfecto – das letzte ist Präsens (heute).</p>
+  </div>
+
+  <h3>Übung: Setze das Imperfecto ein</h3>
+  <ol class="ex">
+   <li>Antes la gente no <span class="gap" tabindex="0"><b>tenía</b></span> agua corriente. <span class="hint">(tener)</span></li>
+   <li>Mi abuelo siempre <span class="gap" tabindex="0"><b>iba</b></span> a pie al instituto. <span class="hint">(ir)</span></li>
+   <li>Antes el billete de metro <span class="gap" tabindex="0"><b>costaba</b></span> menos. <span class="hint">(costar)</span></li>
+   <li>Cuando <span class="gap" tabindex="0"><b>éramos</b></span> pequeños, vivíamos en Argüelles. <span class="hint">(ser, nosotros)</span></li>
+   <li>¿Dónde <span class="gap" tabindex="0"><b>vivíais</b></span> antes? <span class="hint">(vivir, vosotros)</span></li>
+   <li>La muralla <span class="gap" tabindex="0"><b>servía</b></span> para defender la ciudad. <span class="hint">(servir)</span></li>
+   <li>De pequeña, yo <span class="gap" tabindex="0"><b>veía</b></span> muchas películas. <span class="hint">(ver)</span></li>
+   <li>En el siglo XVI los actores <span class="gap" tabindex="0"><b>actuaban</b></span> en los corrales. <span class="hint">(actuar)</span></li>
+   <li>Antes no <span class="gap" tabindex="0"><b>había</b></span> rascacielos en Madrid. <span class="hint">(hay)</span></li>
+   <li>Mientras tú <span class="gap" tabindex="0"><b>hacías</b></span> la compra, yo recogía la cocina. <span class="hint">(hacer)</span></li>
+  </ol>
+  <button type="button" data-all="imp">Alle Lösungen zeigen</button>
+ </div>
+</section>
+
+<!-- ============ LÍNEA 3 ============ -->
+<section id="voc" class="band line" style="--c:var(--l3);--s:var(--l3s);--d:var(--l3d)">
+ <div class="wrap">
+  <div class="lhead"><span class="badge dk">3</span><div><span class="kicker">Línea 3</span><h2>Vocabulario Unidad 2</h2></div></div>
+  <p>Alle Vokabeln aus dem Anhang (Lista cronológica), Seiten 165–168. Die <span class="gap" style="cursor:default"><b>markierten</b></span> Wörter in den Beispielsätzen sind die Lösungen der Tilde-Lücken (~) aus dem Buch.</p>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Suchen: spanisch oder deutsch …" aria-label="Vokabeln durchsuchen">
+   <button type="button" id="bEs" aria-pressed="false">Spanisch abdecken</button>
+   <button type="button" id="bDe" aria-pressed="false">Deutsch abdecken</button>
+   <button type="button" id="bGap" aria-pressed="false">Lückentext-Modus</button>
+   <span class="count" id="cnt"></span>
+  </div>
+  <div id="vlist"></div>
+  <p class="empty" id="none">Keine Vokabel gefunden.</p>
+  <p class="src">Abgedeckte Wörter und Lücken: antippen zum Aufdecken.</p>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Lernzettel Spanisch · Unidad 2 · ¡Descubre Madrid!</div></footer>
+
+<script>
+{
+const V=[
+ {t:"¡Acércate! – Metro & Billete",p:"S. 165",items:[
+  ["(la Puerta del) Sol","Platz und Metrostation in Madrid",""],
+  ["cero","null","engl.: zero"],
+  ["la dirección (pl. direcciones)","die Richtung","¿En qué [dirección] va este metro?"],
+  ["en dirección a","in Richtung",""],
+  ["caminar","laufen","= ir a pie"],
+  ["el lugar","der Ort","= el sitio"],
+  ["la línea","die Linie","¿Adónde va esta [línea] de metro?"],
+  ["bajar(se)","aussteigen",""],
+  ["Casa de Campo","Freizeitpark in Madrid",""],
+  ["el teleférico","die Seilbahn",""],
+  ["costar (o→ue)","kosten","Una entrada para el cine [cuesta] siete euros."],
+  ["el billete","hier: die Fahrkarte; auch: der Geldschein","Antes de subirte al metro tienes que comprar un [billete]."],
+  ["depende","Das kommt darauf an.; je nach dem",""],
+  ["el billete combinado","das Kombi-Ticket",""],
+  ["sencillo/-a","einfach",""],
+  ["el billete sencillo","die einfache Fahrkarte","Si vas sólo una vez en metro compra un [billete sencillo]."],
+  ["la zona","die Zone",""],
+  ["el bono de diez","etwa: die Zehnerkarte","Si vas muchas veces en metro compra un [bono de diez]. Es más barato."],
+  ["lo que","was (Relativpronomen)","Pedro ya no sabe [lo que] quiere decir."],
+  ["la plaza de España","Platz in Madrid",""],
+  ["cambiar","umsteigen (Verkehrsmittel)","Para ir de aquí a Casa de Campo tienes que [cambiar] dos veces."],
+  ["(ser) rápido/-a","schnell","El metro es más [rápido] que el bus."],
+  ["necesitar + Inf.","etw. tun müssen",""],
+  ["respirar","atmen",""],
+  ["el aire","die Luft","engl.: air · Respirar el [aire] del campo es bueno."],
+  ["el Parque del Retiro","großer Erholungspark in Madrid",""],
+  ["Atocha","Straße und Metro-Station in Madrid",""]],
+  note:"<b>Vergleiche costar:</b> Los deberes de Mates me <b>cuestan</b> mucho. (fallen mir schwer) · ¿Cuánto <b>cuestan</b> las manzanas? (kosten)"},
+ {t:"Atocha, Prado & Recuerdos",p:"S. 166",items:[
+  ["Atocha RENFE","Fernbahnhof und U-Bahn-Station in Madrid",""],
+  ["la estación (pl. estaciones)","die Station","En la [estación] de Atocha puedes coger los buses que van hacia el norte."],
+  ["el tren","der Zug","engl.: train"],
+  ["la estación de trenes (pl. estaciones)","der Bahnhof",""],
+  ["el palmeral","der Palmengarten",""],
+  ["bajar (por una calle)","hinuntergehen, entlanggehen (eine Straße)",""],
+  ["la calle Atocha","Einkaufsstraße in Madrid",""],
+  ["el paseo del Prado","Boulevard in Madrid",""],
+  ["entretener(se) (con) (e→ie)","sich vergnügen, sich die Zeit vertreiben, sich amüsieren","En el parque [me entretengo] con mis amigos."],
+  ["la estatua","das Standbild, die Statue","En el parque hay una [estatua] de un señor muy viejo."],
+  ["la estatua viva","die lebende Statue (Straßenkünstler)",""],
+  ["(estar) vivo/-a","lebendig","Todo lo que respira está [vivo]."],
+  ["el/la músico/-a","der/die Musiker/in","Los [músicos] cantan o tocan por ejemplo la guitarra."],
+  ["la tarjeta postal","die Postkarte","Cuando voy de vacaciones le escribo una [tarjeta postal] a mi abuela."],
+  ["el recuerdo","das Souvenir, das Reiseandenken",""],
+  ["la plaza Mayor","Platz im Zentrum Madrids",""],
+  ["el estadio Santiago Bernabéu","berühmtes Fußballstadion in Madrid",""],
+  ["el club de fútbol Real Madrid","Fußballklub von Madrid",""],
+  ["Tribunal","U-Bahn-Station in Madrid",""],
+  ["el (museo del) Prado","Museum in Madrid",""],
+  ["el (museo) Reina Sofía","Museum in Madrid",""],
+  ["gratuito/-a","kostenlos","Para los chicos la entrada es [gratuita]."],
+  ["el cuadro","das Gemälde","En el Prado hay muchos [cuadros] de pintores famosos."],
+  ["por lo menos","zumindest, wenigstens",""],
+  ["subir(se)","einsteigen","≠ bajar(se)"],
+  ["Argüelles","Stadtteil in Madrid",""],
+  ["eterno/-a","endlos, unendlich",""],
+  ["colarse (o→ue)","sich vordrängeln","María no quiere hacer la cola. Ella [se cuela]."]],
+  note:"<b>Achtung – música:</b> Me gusta mucho escuchar <b>música</b>. (die Musik) · La hermana de Miguel es <b>música</b>. (die Musikerin)"},
+ {t:"¿Lo sabías? – Antes y hoy",p:"S. 167",items:[
+  ["hoy en día","heutzutage",""],
+  ["el rascacielos (pl. rascacielos)","der Wolkenkratzer",""],
+  ["la atracción (pl. atracciones)","die (kulturelle) Attraktion",""],
+  ["antes","früher","Mi abuelo siempre cuenta sobre cómo eran las cosas [antes]."],
+  ["el edificio","das Gebäude","Los rascacielos son [edificios] muy altos."],
+  ["ya no","nicht mehr",""],
+  ["existir","existieren",""],
+  ["la función (pl. funciones)","die Funktion","La [función] de este lugar ha cambiado."],
+  ["el siglo","das Jahrhundert",""],
+  ["el siglo (XVI)","das (sechzehnte) Jahrhundert",""],
+  ["la muralla","die Stadtmauer, die Mauer",""],
+  ["servir (para) a/c (e→i)","(zu etw.) dienen","Los teléfonos [sirven] para hablar con alguien."],
+  ["defender a alg., a/c (e→ie)","jdn./etw. verteidigen","engl.: to defend · La muralla sirve para [defender] la ciudad."],
+  ["la puerta","hier: das Tor",""],
+  ["es decir","das heißt",""],
+  ["salir (el sol)","aufgehen (Sonne)","En Costa Rica el sol [sale] siempre entre las 5 y las 5:30 de la mañana."],
+  ["así que","also",""],
+  ["el/la madrileño/-a","der/die Madrider/in","Los habitantes de Madrid se llaman [madrileños]."],
+  ["llamar a alg., a/c","jdn./etw. nennen","Yo [llamo] a mi hermano «Chisco», pero él se llama Francisco."],
+  ["libre adj.","frei",""],
+  ["al aire libre","Freiluft- + Nomen","En mi pueblo hay una piscina al [aire libre] y sólo abre en verano."],
+  ["el teatro al aire libre","das Freilufttheater",""],
+  ["el/la vendedor/a","der/die Verkäufer/in","En el mercado hay muchos [vendedores]: algunos venden fruta, otros carne."],
+  ["ideal adj.","ideal","En mi instituto [ideal] no hay profes."]],
+  note:"<b>Das Verb llamar hat mehrere Bedeutungen:</b> heißen – ¡Hola, me <b>llamo</b> Pablo! · jdn. nennen – A esa chica la <b>llaman</b> Nana. · jdn. anrufen – Ana <b>llama</b> a Luis (por teléfono). · jdn. rufen – Ana <b>llama</b> a Luis."},
+ {t:"Teatro, agua & oficios",p:"S. 168",items:[
+  ["el/la artista","der/die Künstler/in","engl.: the artist"],
+  ["entretener a alg.","jdn. unterhalten, belustigen","¿Te gusta [entretener] a tus amigos?"],
+  ["la persona","die Person",""],
+  ["la compra","der Kauf",""],
+  ["hacer la compra","einkaufen gehen",""],
+  ["actuar","schauspielern","engl.: to act · Los actores [actúan] en el teatro o en una película."],
+  ["afuera adv.","draußen",""],
+  ["el/la espectador/a","der/die Zuschauer/in","Los [espectadores] son los que ven una obra de teatro o una película."],
+  ["la obra (de teatro)","das (Theater)stück",""],
+  ["el patio","der Hof",""],
+  ["el corral","der Hof (veraltet), das Gehege","Antes los actores actuaban en un [corral]."],
+  ["el/la autor/a","der/die Autor/in","Mi madre escribió este libro. Ella es la [autora] del libro."],
+  ["entonces","hier: damals",""],
+  ["corriente adj.","hier: fließend",""],
+  ["el agua corriente f.","fließend Wasser, das Leitungswasser",""],
+  ["recoger a/c","etw. sammeln","Después de jugar, yo [recojo] todo y lo meto en mi armario."],
+  ["las aguas sucias","das Schmutzwasser",""],
+  ["(estar) sucio/-a","schmutzig","≠ (estar) limpio/-a · La cocina está muy [sucia]."],
+  ["el cubo","der Eimer","En el [cubo] hay agua limpia."],
+  ["tirar a/c","etw. weggießen, wegwerfen","Después de limpiar, yo [tiro] el agua sucia."],
+  ["correr","rennen","Pablo tiene que [correr] para no llegar tarde al instituto."],
+  ["esconder(se)","sich verstecken",""],
+  ["el sereno","etwa: der Nachtwächter",""],
+  ["hasta finales de","bis Ende","[Hasta finales] de este mes, Ana no puede ir al instituto."],
+  ["los años (sesenta)","die (sechziger) Jahre",""],
+  ["de noche","nachts","El sereno trabaja [de noche]."],
+  ["el uniforme","die Uniform","En América Latina casi todos los chicos llevan [uniforme] para ir al instituto."],
+  ["principal adj.","Haupt- + Nomen",""],
+  ["la puerta principal","die Haustür",""],
+  ["eléctrico/-a","elektrisch",""],
+  ["la luz eléctrica","das elektrische Licht","Antes no había [luz eléctrica]."],
+  ["la cerilla","das Streichholz","Para hacer fuego usa una [cerilla] y papel."],
+  ["alumbrar a/c","etw. beleuchten","¡No veo nada! ¿Puedes [alumbrar] el camino?"]],
+  note:"<b>Los oficios:</b> el bombero (Feuerwehrmann) · el autor (de obras) · el artista · el sereno"}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ex=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="gap" tabindex="0"><b>$1</b></span>');
+const total=V.reduce((n,g)=>n+g.items.length,0);
+const list=document.getElementById('vlist');
+list.innerHTML=V.map(g=>`<div class="vgroup"><h3>${esc(g.t)} <small>${esc(g.p)} · ${g.items.length} Wörter</small></h3>
+<div class="scroll"><table class="voc stack"><thead><tr><th>Español</th><th>Deutsch</th><th>Beispiel / Hinweis</th></tr></thead><tbody>
+${g.items.map(r=>`<tr data-k="${esc((r[0]+' '+r[1]+' '+r[2]).toLowerCase())}"><td class="cov">${esc(r[0])}</td><td class="cov">${esc(r[1])}</td><td>${ex(r[2])}</td></tr>`).join('')}
+</tbody></table></div><p class="note">${g.note}</p></div>`).join('');
+
+const sec=document.getElementById('voc'),cnt=document.getElementById('cnt'),none=document.getElementById('none'),q=document.getElementById('q');
+const filter=()=>{const s=q.value.trim().toLowerCase();let n=0;
+ for(const g of list.querySelectorAll('.vgroup')){let m=0;
+  for(const tr of g.querySelectorAll('tbody tr')){const on=!s||tr.dataset.k.includes(s);tr.style.display=on?'':'none';if(on)m++}
+  g.style.display=m?'':'none';n+=m}
+ cnt.textContent=s?`${n} von ${total} Vokabeln`:`${total} Vokabeln`;none.style.display=n?'none':'block'};
+q.addEventListener('input',filter);filter();
+
+const toggle=(id,cls)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{
+ const on=sec.classList.toggle(cls);b.setAttribute('aria-pressed',on);
+ for(const c of list.querySelectorAll('.rev'))c.classList.remove('rev');
+ for(const c of list.querySelectorAll('.gap.show'))c.classList.remove('show');
+ try{localStorage.setItem('u2-'+cls,on?'1':'')}catch(e){}
+ });
+ try{if(localStorage.getItem('u2-'+cls)){sec.classList.add(cls);b.setAttribute('aria-pressed','true')}}catch(e){}};
+toggle('bEs','hide-es');toggle('bDe','hide-de');toggle('bGap','hidegaps');
+
+const reveal=el=>{const g=el.closest('.gap');if(g){g.classList.toggle('show');return}
+ const c=el.closest('.cov');if(c&&(sec.classList.contains('hide-es')||sec.classList.contains('hide-de')))c.classList.toggle('rev')};
+document.addEventListener('click',e=>reveal(e.target));
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('gap')){e.preventDefault();reveal(e.target)}});
+for(const b of document.querySelectorAll('[data-all]'))b.addEventListener('click',()=>{
+ const gs=[...document.querySelectorAll('#'+b.dataset.all+' .ex .gap')];const all=gs.every(g=>g.classList.contains('show'));
+ gs.forEach(g=>g.classList.toggle('show',!all));b.textContent=all?'Alle Lösungen zeigen':'Lösungen verstecken'});
+
+/* stations on the plan */
+const ST=[
+ [80,170,"que","b"],[170,170,"lo que","b"],[420,170,"donde","a"],[500,170,"prep. + el que","a"],
+ [165,72.5,"-aba","ur"],[225,116,"-ía","ur"],[375,224,"era · iba · veía","ur"],[435,267.5,"hay → había","ur"],
+ [165,267.5,"Metro & Billete","dr"],[225,224.2,"Atocha & Prado","dr"],[375,115.8,"Antes y hoy","ul"],[435,72.5,"Teatro & Oficios","ul"]];
+const col=i=>i<4?"#2ca5dd":i<8?"#e2231a":"#f6c400";
+const pos=(x,y,m)=>m==="b"?[x,y+32,"middle"]:m==="a"?[x,y-17,"middle"]:m==="ul"?[x-14,y-6,"end"]:m==="ur"?[x+14,y-9,"start"]:[x+14,y+22,"start"];
+const ends=[[40,170,1],[560,170,1],[120,40,2],[480,300,2],[120,300,3],[480,40,3]];
+document.getElementById('st').innerHTML=
+ ST.map((s,i)=>{const [tx,ty,a]=pos(s[0],s[1],s[3]);return `<circle cx="${s[0]}" cy="${s[1]}" r="8" fill="#fff" stroke="${col(i)}" stroke-width="5"/><text x="${tx}" y="${ty}" text-anchor="${a}">${esc(s[2])}</text>`}).join('')+
+ ends.map(e=>`<circle cx="${e[0]}" cy="${e[1]}" r="15" fill="${["","#2ca5dd","#e2231a","#f6c400"][e[2]]}"/><text class="num${e[2]===3?' dk':''}" x="${e[0]}" y="${e[1]+5}" text-anchor="middle">${e[2]}</text>`).join('');
+}
+</script>
+</body>
+</html>
