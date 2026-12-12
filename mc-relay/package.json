@@ -1,0 +1,16 @@
+{
+  "name": "mc-relay",
+  "version": "0.1.0",
+  "description": "Minecraft Bedrock relay client (packet-level modules) for iOS and other platforms without injection",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/unit.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "bedrock-protocol": "3.59.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
