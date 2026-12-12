@@ -7,7 +7,7 @@
     "start": "node src/index.js",
     "test": "node test/unit.js"
   },
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=14" },
   "dependencies": {
     "bedrock-protocol": "3.59.0"
   },

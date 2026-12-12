@@ -7,9 +7,12 @@ apk add nodejs npm git
 
 echo "node $(node -v)"
 NODE_MAJOR=$(node -v | sed 's/^v//; s/\..*//')
-if [ "$NODE_MAJOR" -lt 18 ]; then
-  echo "STOP: Node >= 18 is required, this Alpine provides $(node -v). Send this output back."
+if [ "$NODE_MAJOR" -lt 14 ]; then
+  echo "STOP: Node >= 14 is required, this Alpine provides $(node -v). Send this output back."
   exit 1
+fi
+if [ "$NODE_MAJOR" -lt 18 ]; then
+  echo "NOTE: Node $NODE_MAJOR is below the library's official minimum (18); offline mode is tested, Xbox login is not."
 fi
 
 cd "$(dirname "$0")/.."

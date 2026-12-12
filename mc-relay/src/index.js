@@ -1,5 +1,7 @@
-// mc-relay | Node.js >=18 | Minecraft Bedrock relay client | entry point
+// mc-relay | Node.js >=14 | Minecraft Bedrock relay client | entry point
 'use strict'
+
+require('./compat')
 
 // deep imports: the package index loads raknet-native unconditionally, which needs a native build
 const { Relay } = require('bedrock-protocol/src/relay')

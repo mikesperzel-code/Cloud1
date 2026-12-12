@@ -3,7 +3,7 @@
 Relay-Client für Minecraft Bedrock Edition. Das iPhone verbindet sich nicht direkt mit dem Server, sondern mit diesem Relay. Der Relay liest und verändert die Pakete und leitet sie weiter. Dafür muss auf dem iPhone nichts injiziert werden (kein Jailbreak, kein Sideload).
 
 ## Voraussetzungen
-- Ein Rechner im selben WLAN wie das iPhone (oder ein VPS) mit Node.js 18 oder neuer. Getestet mit Node 22.
+- Ein Rechner im selben WLAN wie das iPhone (oder ein VPS) mit Node.js 14 oder neuer. Getestet mit Node 14.21.3 und 22 (`src/compat.js` gleicht unter Node 14 eine fehlende Krypto-Eigenschaft aus). Die Xbox-Anmeldung ist unter Node 14 nicht getestet.
 - Die exakte Minecraft-Version des iPhones (Pflicht, siehe unten).
 
 ## Start

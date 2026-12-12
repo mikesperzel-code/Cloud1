@@ -1,6 +1,7 @@
 // mc-relay | Node.js | isolated checks: pure math, tracker, module output, packet schema round-trip, relay boot
 'use strict'
 
+require('../src/compat')
 const assert = require('assert')
 const { Versions } = require('bedrock-protocol/src/options')
 const { createSerializer, createDeserializer } = require('bedrock-protocol/src/transforms/serializer')
