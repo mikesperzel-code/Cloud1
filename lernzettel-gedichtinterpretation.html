@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernzettel Gedichtinterpretation</title>
+<meta name="claude:search" content="Farbiger Lernzettel für Deutsch zur Gedichtinterpretation. Er fasst Metrum, Reimschema, Kadenz, Sonett, sprachliche Mittel, Epochen und den Aufbau einer Interpretation mit Satzbausteinen zusammen. Jedes Thema hat eine eigene Farbe, Betonungsmuster werden als Silbenblöcke gezeigt. Ähnlich einem Spickzettel oder einer Lernkarte für die Schule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171d);--ink:light-dark(#1c1e24,#eceef3);--mute:light-dark(#5b606b,#a7adb9);--line:light-dark(#e4e6ec,#2c3039);--card:light-dark(#f7f8fb,#1d2028);
+--pink:light-dark(#d6336c,#ff7aa6);--pinkbg:light-dark(#ffe1ec,#3e1a29);
+--blue:light-dark(#1f6fd1,#7ab4ff);--bluebg:light-dark(#e0edff,#172a45);
+--violet:light-dark(#6a3fc4,#b79cff);--violetbg:light-dark(#ece4ff,#2a2145);
+--orange:light-dark(#c45a00,#ffb066);--orangebg:light-dark(#ffeedc,#3d2812);
+--green:light-dark(#14805a,#5fd6a4);--greenbg:light-dark(#dcf6e9,#123528);
+--hero:light-dark(#1f2a6b,#101536)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2,h3{line-height:1.08;margin:0}
+h2{font:700 clamp(32px,5vw,44px)/1.05 Caveat,cursive;margin-bottom:6px}
+h3{font-size:18px;font-weight:800;margin:18px 0 8px}
+p{margin:0 0 10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+mark{padding:0 .25em;border-radius:4px;color:inherit}
+.mp{background:var(--pinkbg)}.mg{background:var(--greenbg)}.mb{background:var(--bluebg)}.mo{background:var(--orangebg)}.mv{background:var(--violetbg)}
+
+/* Hero */
+header{background:var(--hero);color:#fff;padding:36px 0 34px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+header h1{font:700 clamp(46px,8vw,76px)/1 Caveat,cursive;color:#fff}
+header .sub{color:#c9d2ff;font-size:17px;margin:10px 0 0;max-width:34em}
+.meters{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:12px}
+.mrow b{font-size:15px;color:#fff}
+.mrow b small{display:block;font-weight:600;color:#aab6f2;font-size:13px}
+.syl{display:flex;gap:5px;flex-wrap:wrap}
+.syl span{padding:9px 12px;border-radius:8px;font-weight:800;font-size:17px;background:rgba(255,255,255,.12);color:#dfe4ff}
+.syl span.s{background:#ff7aa6;color:#2a0614}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;padding:10px 14px;border-radius:999px;border:2px solid var(--c);min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--c);color:var(--bg);outline:none}
+@media(max-width:900px){nav{position:static}}
+
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+section .lead{color:var(--mute);max-width:46em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:16px 18px;border-top:5px solid var(--c)}
+.card h3{margin-top:0;color:var(--c)}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:3px 0}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--cb);color:var(--c);margin:0 4px 4px 0}
+
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--c);border-bottom:3px solid var(--c)}
+td:first-child{font-weight:800;white-space:nowrap}
+.code{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:var(--c)}
+
+.pink{--c:var(--pink);--cb:var(--pinkbg)}.blue{--c:var(--blue);--cb:var(--bluebg)}.violet{--c:var(--violet);--cb:var(--violetbg)}.orange{--c:var(--orange);--cb:var(--orangebg)}.green{--c:var(--green);--cb:var(--greenbg)}
+section.pink h2,section.blue h2,section.violet h2,section.orange h2,section.green h2{color:var(--c)}
+
+/* Sonett */
+.sonett{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.str{background:var(--card);border-radius:12px;padding:10px 14px;border-left:5px solid var(--c)}
+.str b{display:block;font-size:13px;color:var(--mute)}
+.str .rs{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:18px;letter-spacing:.12em;color:var(--c)}
+
+/* Zeitstrahl */
+.tl{display:grid;gap:8px;margin:14px 0 6px}
+.tr{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px;align-items:center}
+.tr span{font-weight:800;font-size:14.5px}
+.track{position:relative;height:26px;background:var(--card);border-radius:6px}
+.bar{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--c);min-width:8px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-left:calc(10.5em + 10px)}
+
+/* Aufbau */
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;background:var(--card);border-radius:14px;padding:16px 18px}
+.step .n{width:2.6em;height:2.6em;border-radius:50%;background:var(--c);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:18px}
+.step h3{margin-top:2px;color:var(--c)}
+.phr{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.phr li{background:var(--bg);border-left:4px solid var(--c);padding:7px 12px;border-radius:0 8px 8px 0;font-style:italic}
+.sub4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:10px}
+.sub4>div{background:var(--bg);border-radius:10px;padding:12px 14px}
+.sub4 h4{margin:0 0 6px;font-size:15.5px;color:var(--c)}
+.sub4 ul{margin:0;padding-left:1.1em;font-size:15px}
+
+.tips li{margin:6px 0}
+footer{padding:22px 0 40px;color:var(--mute);font-size:14px}
+
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:7.5em minmax(0,1fr)}.axis{margin-left:calc(7.5em + 10px)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--c);font-weight:800;font-size:13px}.stack td:empty{display:none}}
+@media print{nav{display:none}header{background:#fff;color:#000}header h1,.mrow b{color:#000}section{break-inside:avoid-page;padding:16px 0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div>
+   <h1>Gedichtinterpretation</h1>
+   <p class="sub">Lernzettel Deutsch: Metrum, Reim, Sonett, sprachliche Mittel, Epochen und der Aufbau einer Interpretation mit Satzbausteinen.</p>
+  </div>
+  <div class="meters" aria-label="Betonungsmuster der vier Metren">
+   <div class="mrow"><b>Jambus <small>x X</small></b><div class="syl"><span>ver</span><span class="s">LIEBT</span><span>ver</span><span class="s">LIEBT</span></div></div>
+   <div class="mrow"><b>Trochäus <small>X x</small></b><div class="syl"><span class="s">LIE</span><span>be</span><span class="s">LIE</span><span>be</span></div></div>
+   <div class="mrow"><b>Daktylus <small>X x x</small></b><div class="syl"><span class="s">KÖ</span><span>ni</span><span>gin</span></div></div>
+   <div class="mrow"><b>Anapäst <small>x x X</small></b><div class="syl"><span>in</span><span>der</span><span class="s">NACHT</span></div></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Abschnitte">
+ <div class="wrap scroll">
+  <a class="pink" href="#metrum" style="--c:var(--pink)">Metrum</a>
+  <a class="blue" href="#reim" style="--c:var(--blue)">Reim &amp; Kadenz</a>
+  <a class="violet" href="#sonett" style="--c:var(--violet)">Sonett</a>
+  <a class="violet" href="#mittel" style="--c:var(--violet)">Sprachliche Mittel</a>
+  <a class="orange" href="#epochen" style="--c:var(--orange)">Epochen</a>
+  <a class="green" href="#aufbau" style="--c:var(--green)">Interpretation schreiben</a>
+  <a class="green" href="#tipps" style="--c:var(--green)">Tipps</a>
+ </div>
+</nav>
+
+<main>
+
+<section id="grundbegriffe">
+ <div class="wrap">
+  <h2>Grundbegriffe</h2>
+  <div class="grid3">
+   <div class="card pink"><h3>Vers</h3><p>Eine Zeile im Gedicht. Zitiert wird mit Versangabe: <mark class="mp">(V. 3)</mark>.</p></div>
+   <div class="card blue"><h3>Strophe</h3><p>Ein Abschnitt aus mehreren Versen, getrennt durch eine Leerzeile.</p></div>
+   <div class="card violet"><h3>Lyrisches Ich</h3><p>Der Sprecher im Gedicht. <mark class="mv">Nicht gleich dem Autor!</mark> Also nie „der Autor fühlt …“, sondern „das lyrische Ich fühlt …“.</p></div>
+   <div class="card orange"><h3>Adressat</h3><p>An wen sich das lyrische Ich wendet, z. B. ein „Du“, eine Geliebte, die Natur oder niemand Bestimmtes.</p></div>
+   <div class="card green"><h3>Form ↔ Inhalt</h3><p>Immer fragen: <mark class="mg">Welche Wirkung hat die Form?</mark> Nur Merkmale aufzählen reicht nicht.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="metrum" class="pink">
+ <div class="wrap">
+  <h2>Metrum (Versmaß)</h2>
+  <p class="lead">Das Metrum ist die regelmäßige Folge von betonten (X) und unbetonten (x) Silben. Trick: Wörter laut lesen und die betonte Silbe klatschen.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Metrum</th><th>Muster</th><th>Beispiel</th><th>Wirkung</th></tr></thead>
+   <tbody>
+    <tr><td>Jambus</td><td class="code">x X</td><td>ver<b>LIEBT</b></td><td>Wirkt <mark class="mp">ruhig, fließend und natürlich</mark>. Unterstützt eine erzählende oder gefühlvolle Stimmung.</td></tr>
+    <tr><td>Trochäus</td><td class="code">X x</td><td><b>LIE</b>be</td><td>Wirkt <mark class="mp">eindringlich, kraftvoll</mark> und teilweise traurig oder melancholisch.</td></tr>
+    <tr><td>Daktylus</td><td class="code">X x x</td><td><b>KÖ</b>nigin</td><td>Wirkt <mark class="mp">tänzerisch, melodisch und feierlich</mark>. Kann eine märchenhafte oder festliche Stimmung erzeugen.</td></tr>
+    <tr><td>Anapäst</td><td class="code">x x X</td><td>in der <b>NACHT</b></td><td>Wirkt <mark class="mp">schwungvoll, lebendig und bewegt</mark>. Kann Spannung oder Aufregung erzeugen.</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p style="margin-top:12px">Zählt man die Betonungen pro Vers, erhält man die <b>Hebungen</b>: z. B. „vierhebiger Jambus“ = 4 betonte Silben pro Vers im Jambus.</p>
+ </div>
+</section>
+
+<section id="reim" class="blue">
+ <div class="wrap">
+  <h2>Reimschema &amp; Kadenz</h2>
+  <p class="lead">Gleiche Buchstaben = Versenden, die sich reimen. Neue Reimklänge bekommen den nächsten Buchstaben.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Reim</th><th>Schema</th><th>Wirkung</th></tr></thead>
+   <tbody>
+    <tr><td>Paarreim</td><td class="code">aabb</td><td>Wirkt <mark class="mb">harmonisch und melodisch</mark>, erzeugt einen gleichmäßigen Rhythmus. Klingt oft fröhlich, spielerisch oder volkstümlich. Die Verse wirken miteinander verbunden.</td></tr>
+    <tr><td>Kreuzreim</td><td class="code">abab</td><td>Wirkt <mark class="mb">abwechslungsreich und lebendig</mark>, erzeugt einen fließenden Rhythmus. Verbindet die Zeilen miteinander, kann Spannung und Bewegung erzeugen.</td></tr>
+    <tr><td>Umarmender Reim</td><td class="code">abba</td><td>Wirkt <mark class="mb">geschlossen und harmonisch</mark>. Die äußeren Verse umschließen die inneren: Gefühl von Zusammengehörigkeit und Geborgenheit. Kann ruhig und geordnet wirken.</td></tr>
+    <tr><td>Reimlosigkeit</td><td class="code">abcd</td><td>Wirkt <mark class="mb">freier und ungezwungener</mark>, weniger melodisch und regelmäßig. Kann Unruhe oder Spannung erzeugen und Gefühle und Gedanken besonders hervorheben.</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card blue"><h3>Männliche (stumpfe) Kadenz</h3><p>Der Vers endet auf einer <b>betonten</b> Silbe: „in der Nacht“. Wirkt hart, abgeschlossen, bestimmt.</p></div>
+   <div class="card blue"><h3>Weibliche (klingende) Kadenz</h3><p>Der Vers endet auf einer <b>unbetonten</b> Silbe: „Liebe“. Wirkt weich, offen, fließend.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="sonett" class="violet">
+ <div class="wrap">
+  <h2>Das Sonett</h2>
+  <p class="lead">Feste Gedichtform aus <mark class="mv">4 Strophen und 14 Versen</mark>: zwei Quartette (vierzeilige Strophen) und zwei Terzette (dreizeilige Strophen). In den Quartetten steht der umarmende Reim, in den Terzetten variiert das Reimschema.</p>
+  <div class="sonett">
+   <div class="str"><b>1. Quartett</b><span class="rs">abba</span></div>
+   <div class="str"><b>2. Quartett</b><span class="rs">abba</span></div>
+   <div class="str"><b>1. Terzett</b><span class="rs">cdc / cde</span></div>
+   <div class="str"><b>2. Terzett</b><span class="rs">dcd / cde</span></div>
+  </div>
+  <p style="margin-top:12px">Typisch: Die Quartette stellen ein Thema oder einen Gegensatz vor, die Terzette ziehen eine Folgerung. Auf diesen <b>Wendepunkt</b> zwischen Vers 8 und 9 achten.</p>
+ </div>
+</section>
+
+<section id="mittel" class="violet">
+ <div class="wrap">
+  <h2>Sprachliche Mittel</h2>
+  <p class="lead">Immer nach dem Muster: <mark class="mv">Mittel nennen → Beleg mit Vers → Wirkung erklären.</mark></p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Mittel</th><th>Erklärung</th><th>Beispiel</th><th>Wirkung</th></tr></thead>
+   <tbody>
+    <tr><td>Metapher</td><td>Bildhafter Ausdruck ohne „wie“</td><td>„ein Herz aus Stein“</td><td>Veranschaulicht, macht Gefühle greifbar</td></tr>
+    <tr><td>Vergleich</td><td>Bild mit „wie“ oder „als“</td><td>„stark wie ein Bär“</td><td>Verdeutlicht durch Bezug auf Bekanntes</td></tr>
+    <tr><td>Personifikation</td><td>Dinge oder Natur handeln wie Menschen</td><td>„Der Wind singt.“</td><td>Belebt, macht Natur nah und lebendig</td></tr>
+    <tr><td>Alliteration</td><td>Gleicher Anfangslaut aufeinanderfolgender Wörter</td><td>„Milch macht müde Männer munter“</td><td>Betont, verbindet Wörter klanglich</td></tr>
+    <tr><td>Anapher</td><td>Gleiches Wort am Anfang mehrerer Verse</td><td>„Ich will … / Ich will …“</td><td>Verstärkt, wirkt eindringlich</td></tr>
+    <tr><td>Enjambement</td><td>Satz läuft über das Versende weiter</td><td>„Ich sah dich / am Fenster stehn“</td><td>Erzeugt Fluss, Spannung oder Hervorhebung</td></tr>
+    <tr><td>Antithese</td><td>Gegenüberstellung von Gegensätzen</td><td>„Himmel und Hölle“</td><td>Zeigt Widersprüche, Zerrissenheit</td></tr>
+    <tr><td>Rhetorische Frage</td><td>Frage, die keine Antwort erwartet</td><td>„Wer kennt das nicht?“</td><td>Bezieht den Leser ein, regt zum Nachdenken an</td></tr>
+    <tr><td>Klimax</td><td>Steigerung</td><td>„Ich kam, sah, siegte.“</td><td>Baut Spannung auf, steigert Wirkung</td></tr>
+    <tr><td>Ellipse</td><td>Unvollständiger Satz</td><td>„Je früher, desto besser.“</td><td>Wirkt knapp, spontan oder aufgewühlt</td></tr>
+    <tr><td>Wiederholung</td><td>Wort oder Satz kommt mehrfach vor</td><td>„Bleib, bleib bei mir.“</td><td>Betont, prägt sich ein</td></tr>
+    <tr><td>Symbol</td><td>Gegenstand steht für eine Idee</td><td>Rose = Liebe</td><td>Verdichtet eine Bedeutung</td></tr>
+    <tr><td>Synästhesie</td><td>Vermischung von Sinneseindrücken</td><td>„goldene Töne“</td><td>Intensiviert Eindruck, typisch Romantik</td></tr>
+    <tr><td>Lautmalerei</td><td>Wort ahmt ein Geräusch nach</td><td>„summen, zischen“</td><td>Macht Geräusche hörbar, lebendig</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p style="margin-top:12px"><b>Satzbau beachten:</b> Kurze Sätze wirken abgehackt, aufgeregt oder bestimmt. Lange Sätze wirken ruhig, fließend oder nachdenklich.</p>
+ </div>
+</section>
+
+<section id="epochen" class="orange">
+ <div class="wrap">
+  <h2>Epochen</h2>
+  <p class="lead">Sturm und Drang und Romantik sind Gegenbewegungen zur <b>Aufklärung</b>, die die Vernunft in den Mittelpunkt stellte. Sie betonen dagegen das Gefühl und die Emotionen des Menschen.</p>
+  <div class="tl">
+   <div class="tr"><span>Aufklärung</span><div class="track"><div class="bar" style="left:8%;width:32%;opacity:.45"></div></div></div>
+   <div class="tr"><span>Sturm und Drang</span><div class="track"><div class="bar" style="left:26%;width:8%"></div></div></div>
+   <div class="tr"><span>Romantik</span><div class="track"><div class="bar" style="left:38%;width:18%"></div></div></div>
+   <div class="tr"><span>Neue Sachlichkeit</span><div class="track"><div class="bar" style="left:88%;width:5.2%"></div></div></div>
+  </div>
+  <div class="axis"><span>1700</span><span>1750</span><span>1800</span><span>1850</span><span>1900</span><span>1950</span></div>
+
+  <div class="grid3" style="margin-top:20px">
+   <div class="card orange">
+    <h3>Sturm und Drang</h3>
+    <p><b>ca. 1765–1785</b></p>
+    <span class="tag">Herz</span><span class="tag">Liebe</span><span class="tag">Natur</span><span class="tag">Freiheit</span><span class="tag">Genie</span>
+    <ul>
+     <li>Gefühl statt Vernunft</li>
+     <li>Subjektives Erleben steht im Zentrum</li>
+     <li>Ausdrucksstarke Sprache: Ausrufe, Gedankenstriche, Steigerungen</li>
+    </ul>
+   </div>
+   <div class="card orange">
+    <h3>Romantik</h3>
+    <p><b>ca. 1795–1840</b></p>
+    <span class="tag">Sehnsucht</span><span class="tag">Fantasie</span><span class="tag">Natur</span><span class="tag">Nacht</span><span class="tag">Märchen</span>
+    <ul>
+     <li>Abwendung von der Wirklichkeit, Flucht in Traum und Fantasie</li>
+     <li>Wanderschaft, Ferne, Vergangenheit; Symbol: die blaue Blume</li>
+     <li>Volksliedton, Synästhesien, melodische Sprache</li>
+    </ul>
+   </div>
+   <div class="card orange">
+    <h3>Neue Sachlichkeit</h3>
+    <p><b>ca. 1920–1933</b></p>
+    <span class="tag">Nüchternheit</span><span class="tag">Alltag</span><span class="tag">Großstadt</span>
+    <ul>
+     <li>Distanzierter, kühler Blick auf die Wirklichkeit</li>
+     <li>Klare, sachliche Alltagssprache statt Pathos</li>
+     <li>Gefühle werden eher beobachtet als ausgedrückt</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="aufbau" class="green">
+ <div class="wrap">
+  <h2>Eine Interpretation schreiben</h2>
+  <p class="lead">Drei Teile: Einleitung, Hauptteil, Schluss. Im Hauptteil fasst man die wichtigsten Ergebnisse geordnet zusammen.</p>
+  <div class="steps">
+
+   <div class="step"><div class="n">1</div><div>
+    <h3>Einleitung</h3>
+    <p>Nenne <mark class="mg">Art des Textes</mark>, <mark class="mg">Titel</mark>, <mark class="mg">Autor/in</mark>, <mark class="mg">Entstehungsjahr</mark> und <mark class="mg">Thema</mark>.</p>
+    <ul class="phr">
+     <li>[Autor/in] lässt in seinem/ihrem [Jahr] erschienenen Gedicht „[Titel]“ das lyrische Ich [Thema] erleben.</li>
+     <li>Beispiel: Im 1928 erschienenen Gedicht „Fast eine Romanze“ erlebt das lyrische Ich eine kurze, aber schöne erste Liebe.</li>
+    </ul>
+   </div></div>
+
+   <div class="step"><div class="n">2</div><div>
+    <h3>Hauptteil</h3>
+    <p>Inhalt strophenweise zusammenfassen, Sprechsituation bestimmen, Form und Aufbau mit Wirkung beschreiben, sprachliche Mittel deuten, Epoche einordnen.</p>
+    <div class="sub4">
+     <div><h4>Inhalt</h4><ul class="phr">
+      <li>Das Gedicht beginnt mit …, um dann in der zweiten Strophe …</li>
+      <li>Die dritte Strophe beschreibt …</li>
+      <li>So endet das Gedicht …</li></ul></div>
+     <div><h4>Sprecher/in &amp; Adressat/in</h4><ul class="phr">
+      <li>Das Gedicht wird aus der Perspektive eines lyrischen Ichs erzählt.</li>
+      <li>Es richtet sich an …</li>
+      <li>Die Gefühle des lyrischen Ichs wirken zunächst …</li>
+      <li>Im Verlauf des Gedichts verändert sich die Stimmung von … zu …</li></ul></div>
+     <div><h4>Form &amp; Aufbau</h4><ul class="phr">
+      <li>Das Gedicht besteht aus insgesamt … Strophen mit jeweils … Versen.</li>
+      <li>Das Reimschema ist ein … Das sorgt für …</li>
+      <li>Das vorherrschende Versmaß ist der … Er erzeugt eine … Wirkung.</li>
+      <li>Der Strophenbau und das Reimschema sind auffällig, weil … Dadurch wird … zum Ausdruck gebracht.</li></ul></div>
+     <div><h4>Sprache</h4><ul class="phr">
+      <li>Die Sprache des Gedichts ist überwiegend …</li>
+      <li>Auffällig ist die Verwendung von …</li>
+      <li>In Vers … findet sich eine Metapher, die …</li>
+      <li>Die Alliteration in Vers … betont …</li>
+      <li>Die Anapher in Vers … verstärkt …</li>
+      <li>Die kurzen/langen Sätze verdeutlichen … Dadurch wird die Stimmung … verstärkt.</li></ul></div>
+     <div><h4>Einordnung (Epoche)</h4><ul class="phr">
+      <li>Das Gedicht lässt sich der Epoche … zuordnen.</li>
+      <li>Diese Epoche war besonders durch … geprägt.</li>
+      <li>Ein typisches Merkmal dieser Epoche ist …, welches sich auch im Gedicht erkennen lässt.</li>
+      <li>Dies wird besonders deutlich an …</li>
+      <li>Somit weist das Gedicht typische Merkmale der … auf.</li></ul></div>
+    </div>
+   </div></div>
+
+   <div class="step"><div class="n">3</div><div>
+    <h3>Schluss</h3>
+    <p>Ergebnisse zusammenfassen und die Kernaussage nennen. Keine neuen Beobachtungen mehr.</p>
+    <ul class="phr">
+     <li>Zusammenfassend lässt sich sagen, dass …</li>
+     <li>Insgesamt wird deutlich, dass …</li>
+     <li>Die Kernaussage des Gedichts ist …</li>
+     <li>Der Autor / die Autorin möchte zeigen, dass …</li>
+    </ul>
+   </div></div>
+
+  </div>
+ </div>
+</section>
+
+<section id="tipps" class="green">
+ <div class="wrap">
+  <h2>Checkliste vor der Abgabe</h2>
+  <div class="grid2">
+   <div class="card green"><h3>Schreiben</h3><ul class="tips">
+    <li>Im <mark class="mg">Präsens</mark> schreiben.</li>
+    <li>Sachlich bleiben, keine Umgangssprache, kein „ich finde“ im Hauptteil.</li>
+    <li>Immer <b>lyrisches Ich</b>, nicht „der Autor“, wenn es um den Sprecher geht.</li>
+    <li>Jede Behauptung mit Zitat und Versangabe belegen: „…“ (V. 5).</li>
+   </ul></div>
+   <div class="card pink"><h3>Analysieren</h3><ul class="tips">
+    <li>Nie nur aufzählen: <mark class="mp">Merkmal → Beleg → Wirkung</mark>.</li>
+    <li>Metrum und Reimschema mit der Stimmung des Inhalts verbinden.</li>
+    <li>Auf Brüche achten: Wo ändert sich Reim, Rhythmus oder Stimmung? Warum?</li>
+    <li>Epochenmerkmale am Text zeigen, nicht nur behaupten.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Lernzettel Deutsch · Gedichtinterpretation · nach Unterrichtsnotizen (S. 187, S. 190)</div></footer>
+
+</body>
+</html>
