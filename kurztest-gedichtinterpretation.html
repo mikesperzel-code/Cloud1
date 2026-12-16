@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurztest Gedichtinterpretation</title>
+<meta name="claude:search" content="Interaktiver Kurztest für Deutsch zur Gedichtinterpretation mit 15 Multiple-Choice-Fragen. Abgefragt werden Metrum, Reimschema, Kadenz, Sonett, sprachliche Mittel, Epochen und der Aufbau einer Interpretation. Nach dem Auswerten zeigt der Test Punkte, richtige Lösungen und kurze Erklärungen. Ähnlich einem Quiz oder einer Lernkontrolle für die Schule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171d);--ink:light-dark(#1c1e24,#eceef3);--mute:light-dark(#5b606b,#a7adb9);--line:light-dark(#e4e6ec,#2c3039);--card:light-dark(#f7f8fb,#1d2028);
+--pink:light-dark(#d6336c,#ff7aa6);--pinkbg:light-dark(#ffe1ec,#3e1a29);
+--blue:light-dark(#1f6fd1,#7ab4ff);--bluebg:light-dark(#e0edff,#172a45);
+--violet:light-dark(#6a3fc4,#b79cff);--violetbg:light-dark(#ece4ff,#2a2145);
+--orange:light-dark(#c45a00,#ffb066);--orangebg:light-dark(#ffeedc,#3d2812);
+--green:light-dark(#14805a,#5fd6a4);--greenbg:light-dark(#dcf6e9,#123528);
+--ok:light-dark(#14805a,#5fd6a4);--okbg:light-dark(#dcf6e9,#123528);
+--bad:light-dark(#c62828,#ff8a80);--badbg:light-dark(#ffe3e1,#3d1716);
+--hero:light-dark(#1f2a6b,#101536)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--hero);color:#fff;padding:30px 0 26px}
+header h1{font:700 clamp(44px,8vw,68px)/1 Caveat,cursive;margin:0}
+header p{color:#c9d2ff;margin:8px 0 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:12px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.prog{flex:1 1 180px;height:12px;background:var(--card);border-radius:99px;overflow:hidden}
+.prog div{height:100%;width:0;background:var(--pink);transition:width .2s}
+#count{font-weight:800;font-size:15px;white-space:nowrap}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.primary{background:var(--pink);color:#fff}
+.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+main{padding:22px 0 10px}
+.q{background:var(--card);border-radius:14px;padding:16px 18px;margin-bottom:16px;border-left:6px solid var(--c)}
+.q .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.q .nr{font-weight:800;color:var(--c)}
+.q .topic{font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--cb);color:var(--c)}
+.q h2{font-size:18px;margin:0 0 10px;line-height:1.35}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:center;padding:10px 12px;min-height:44px;border-radius:10px;background:var(--bg);border:2px solid var(--line);cursor:pointer}
+.opts label:hover{border-color:var(--c)}
+.opts input{width:20px;height:20px;accent-color:var(--c);flex:none}
+.opts label.sel{border-color:var(--c)}
+.done .opts label{cursor:default}
+.opts label.right{border-color:var(--ok);background:var(--okbg)}
+.opts label.wrong{border-color:var(--bad);background:var(--badbg)}
+.expl{display:none;margin-top:10px;font-size:15px;padding:9px 12px;border-radius:10px;background:var(--bg)}
+.done .expl{display:block}
+.expl b.ok{color:var(--ok)}.expl b.no{color:var(--bad)}
+.pink{--c:var(--pink);--cb:var(--pinkbg)}.blue{--c:var(--blue);--cb:var(--bluebg)}.violet{--c:var(--violet);--cb:var(--violetbg)}.orange{--c:var(--orange);--cb:var(--orangebg)}.green{--c:var(--green);--cb:var(--greenbg)}
+#result{display:none;background:var(--hero);color:#fff;border-radius:16px;padding:20px 22px;margin:8px 0 18px}
+#result.show{display:block}
+#result .big{font:700 clamp(40px,7vw,60px)/1 Caveat,cursive}
+#result p{margin:6px 0 0;color:#dfe4ff}
+.topics{display:grid;gap:6px;margin-top:12px}
+.trow{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14.5px}
+.trow .tb{height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.trow .tb div{height:100%;background:#ff7aa6}
+.actions{display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 36px}
+#hint{color:var(--mute);font-size:14.5px;margin:0 0 30px}
+@media(prefers-reduced-motion:reduce){.prog div{transition:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <h1>Kurztest Gedichtinterpretation</h1>
+ <p>15 Fragen zu Metrum, Reim, Sonett, sprachlichen Mitteln, Epochen und Aufbau. Jeweils eine Antwort ist richtig. Dauer: ca. 10 Minuten.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+ <div class="prog" aria-hidden="true"><div id="pbar"></div></div>
+ <span id="count">0 / 15 beantwortet</span>
+ <button class="ghost" id="shuffle" type="button">Neu mischen</button>
+</div></div>
+
+<main class="wrap">
+ <div id="result" role="status"></div>
+ <form id="quiz"></form>
+ <div class="actions">
+  <button class="primary" id="check" type="button">Auswerten</button>
+  <button class="ghost" id="reset" type="button">Nochmal von vorn</button>
+ </div>
+ <p id="hint"></p>
+</main>
+
+<script>
+{
+const Q=[
+ {t:"Metrum",c:"pink",q:"Welches Metrum hat das Wort „verliebt“?",a:["Jambus (x X)","Trochäus (X x)","Daktylus (X x x)","Anapäst (x x X)"],e:"ver-LIEBT: unbetont, betont. Das ist ein Jambus."},
+ {t:"Metrum",c:"pink",q:"Welches Betonungsmuster hat der Daktylus?",a:["X x x","x x X","X x","x X"],e:"Daktylus = eine betonte, dann zwei unbetonte Silben, z. B. KÖ-ni-gin."},
+ {t:"Metrum",c:"pink",q:"„in der NACHT“ ist ein Beispiel für …",a:["einen Anapäst","einen Jambus","einen Trochäus","einen Daktylus"],e:"Zwei unbetonte Silben, dann eine betonte: x x X = Anapäst."},
+ {t:"Metrum",c:"pink",q:"Welche Wirkung wird dem Trochäus typischerweise zugeschrieben?",a:["eindringlich, kraftvoll, teils traurig oder melancholisch","ruhig, fließend und natürlich","tänzerisch, melodisch und feierlich","schwungvoll, lebendig und bewegt"],e:"Trochäus: eindringlich und kraftvoll. Ruhig und fließend wäre der Jambus."},
+ {t:"Reim",c:"blue",q:"Wie heißt das Reimschema abba?",a:["umarmender Reim","Kreuzreim","Paarreim","Schweifreim"],e:"Die äußeren Verse (a) umschließen die inneren (bb): umarmender Reim."},
+ {t:"Reim",c:"blue",q:"Welcher Reim wirkt abwechslungsreich und lebendig und erzeugt einen fließenden Rhythmus?",a:["Kreuzreim (abab)","Paarreim (aabb)","umarmender Reim (abba)","Reimlosigkeit"],e:"Kreuzreim abab: abwechslungsreich, lebendig, verbindet die Zeilen."},
+ {t:"Reim",c:"blue",q:"Was ist eine männliche (stumpfe) Kadenz?",a:["Der Vers endet auf einer betonten Silbe.","Der Vers endet auf einer unbetonten Silbe.","Zwei Verse reimen sich direkt nacheinander.","Der Satz läuft über das Versende hinaus."],e:"Männlich = betontes Versende („Nacht“). Weiblich = unbetontes Versende („Liebe“)."},
+ {t:"Sonett",c:"violet",q:"Woraus besteht ein Sonett?",a:["aus zwei Quartetten und zwei Terzetten","aus vier Quartetten","aus drei Quartetten und einem Terzett","aus zwei Terzetten und einem Quartett"],e:"4 Strophen, 14 Verse: 2 Quartette (je 4 Verse) und 2 Terzette (je 3 Verse)."},
+ {t:"Sprache",c:"violet",q:"„Der Wind singt.“ Welches sprachliche Mittel liegt vor?",a:["Personifikation","Vergleich","Alliteration","Ellipse"],e:"Der Wind bekommt eine menschliche Fähigkeit (singen): Personifikation."},
+ {t:"Sprache",c:"violet",q:"Mehrere Verse beginnen mit „Ich will …“. Wie heißt das Mittel?",a:["Anapher","Antithese","Enjambement","Klimax"],e:"Gleiches Wort am Versanfang = Anapher. Wirkung: verstärkt, eindringlich."},
+ {t:"Sprache",c:"violet",q:"Ein Satz läuft über das Versende in den nächsten Vers weiter. Das nennt man …",a:["Enjambement","Kadenz","Anapher","Synästhesie"],e:"Enjambement = Zeilensprung. Erzeugt Fluss oder Spannung."},
+ {t:"Epochen",c:"orange",q:"Welche Epoche (ca. 1795–1840) steht für Sehnsucht, Fantasie, Natur und Märchen?",a:["Romantik","Sturm und Drang","Neue Sachlichkeit","Aufklärung"],e:"Romantik: Sehnsucht, Fantasie, Abwendung von der Wirklichkeit."},
+ {t:"Epochen",c:"orange",q:"Nüchterne Sprache, Alltag, Großstadt (ca. 1920–1933): Welche Epoche ist gemeint?",a:["Neue Sachlichkeit","Romantik","Sturm und Drang","Aufklärung"],e:"Neue Sachlichkeit: kühler, distanzierter Blick, Alltagssprache."},
+ {t:"Aufbau",c:"green",q:"Was gehört NICHT in die Einleitung einer Gedichtinterpretation?",a:["die Deutung der Metaphern","der Titel","das Entstehungsjahr","das Thema"],e:"Einleitung: Textart, Titel, Autor/in, Entstehungsjahr, Thema. Die Deutung von Stilmitteln kommt in den Hauptteil."},
+ {t:"Aufbau",c:"green",q:"Wer spricht in einem Gedicht, und in welcher Zeitform schreibst du die Interpretation?",a:["das lyrische Ich, im Präsens","der Autor, im Präteritum","das lyrische Ich, im Präteritum","der Autor, im Präsens"],e:"Der Sprecher ist das lyrische Ich (nicht gleich dem Autor). Interpretationen schreibt man im Präsens."}
+];
+const N=Q.length;
+const form=document.getElementById('quiz'),res=document.getElementById('result'),hint=document.getElementById('hint');
+const pbar=document.getElementById('pbar'),count=document.getElementById('count');
+let order=[],done=false;
+
+function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function render(){
+ done=false;res.className='';res.innerHTML='';hint.textContent='';
+ order=Q.map(q=>mix(q.a.map((_,i)=>i)));
+ form.innerHTML=Q.map((q,k)=>`<fieldset class="q ${q.c}" id="q${k}" style="border-top:0;border-right:0;border-bottom:0">
+  <div class="top"><span class="nr">Frage ${k+1}</span><span class="topic">${q.t}</span></div>
+  <h2>${q.q}</h2>
+  <div class="opts">${order[k].map(i=>`<label><input type="radio" name="q${k}" value="${i}"><span>${q.a[i]}</span></label>`).join('')}</div>
+  <div class="expl" id="e${k}"></div></fieldset>`).join('');
+ update();
+}
+
+function update(){
+ const n=Q.filter((_,k)=>form.querySelector(`input[name=q${k}]:checked`)).length;
+ pbar.style.width=(n/N*100)+'%';count.textContent=`${n} / ${N} beantwortet`;
+ form.querySelectorAll('.opts label').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));
+}
+
+function check(){
+ const open=Q.map((_,k)=>k).filter(k=>!form.querySelector(`input[name=q${k}]:checked`));
+ if(open.length&&!done&&hint.dataset.warned!=='1'){
+  hint.dataset.warned='1';
+  hint.textContent=`Noch offen: Frage ${open.map(k=>k+1).join(', ')}. Nochmal auf „Auswerten“ tippen, um trotzdem abzugeben.`;
+  document.getElementById('q'+open[0]).scrollIntoView({block:'center'});return;
+ }
+ done=true;hint.dataset.warned='';hint.textContent='';
+ let pts=0;const by={};
+ Q.forEach((q,k)=>{
+  const fs=document.getElementById('q'+k),sel=form.querySelector(`input[name=q${k}]:checked`);
+  const ok=sel&&+sel.value===0;if(ok)pts++;
+  by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(ok)by[q.t][0]++;
+  fs.classList.add('done');
+  fs.querySelectorAll('input').forEach(i=>{i.disabled=true;const l=i.parentElement;
+   if(+i.value===0)l.classList.add('right');else if(i.checked)l.classList.add('wrong');});
+  document.getElementById('e'+k).innerHTML=(ok?'<b class="ok">Richtig.</b> ':sel?'<b class="no">Falsch.</b> ':'<b class="no">Nicht beantwortet.</b> ')+q.e;
+ });
+ const pct=Math.round(pts/N*100);
+ const msg=pct>=87?'Sehr stark, du bist gut vorbereitet.':pct>=67?'Gut. Schau dir die falschen Fragen nochmal an.':pct>=50?'Solide Basis, aber wiederhole die rot markierten Themen.':'Am besten den Lernzettel nochmal durchgehen und den Test wiederholen.';
+ res.innerHTML=`<div class="big">${pts} von ${N} Punkten</div><p>${pct} % · ${msg}</p>
+  <div class="topics">${Object.entries(by).map(([t,[a,b]])=>`<div class="trow"><span>${t}</span><div class="tb"><div style="width:${a/b*100}%"></div></div><span>${a}/${b}</span></div>`).join('')}</div>`;
+ res.className='show';res.scrollIntoView({block:'start'});
+}
+
+form.addEventListener('change',e=>{if(!done)update()});
+document.getElementById('check').addEventListener('click',check);
+document.getElementById('reset').addEventListener('click',()=>{render();window.scrollTo(0,0)});
+document.getElementById('shuffle').addEventListener('click',()=>{render();window.scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
