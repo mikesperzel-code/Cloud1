@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schülerbeispiel Heidenröslein</title>
+<meta name="claude:search" content="Realistisches Schülerbeispiel einer Gedichtinterpretation zu Goethes Heidenröslein, wie es ein Schüler der 9. Klasse in einer Klassenarbeit schreiben würde. Zeigt die knappen Notizen, die Gliederung, den Aufsatz mit Lehrerkommentaren am Rand und eine Bewertung mit Verbesserungsvorschlägen. Ähnlich einer korrigierten Klassenarbeit für Deutsch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171d);--ink:light-dark(#1c1e24,#eceef3);--mute:light-dark(#5b606b,#a7adb9);--line:light-dark(#e4e6ec,#2c3039);--card:light-dark(#f7f8fb,#1d2028);
+--paper:light-dark(#fbfcff,#1a1d24);--grid:light-dark(#e3e8f3,#252a35);
+--pink:light-dark(#d6336c,#ff7aa6);--pinkbg:light-dark(#ffe1ec,#3e1a29);
+--blue:light-dark(#1f6fd1,#7ab4ff);--bluebg:light-dark(#e0edff,#172a45);
+--violet:light-dark(#6a3fc4,#b79cff);--violetbg:light-dark(#ece4ff,#2a2145);
+--orange:light-dark(#c45a00,#ffb066);--orangebg:light-dark(#ffeedc,#3d2812);
+--green:light-dark(#14805a,#5fd6a4);--greenbg:light-dark(#dcf6e9,#123528);
+--red:light-dark(#c62828,#ff8a80);--redbg:light-dark(#ffe3e1,#3d1716);
+--hero:light-dark(#7a1d3a,#2a0d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;line-height:1.1}
+h2{font:700 clamp(32px,5vw,44px)/1.05 Caveat,cursive;color:var(--c,var(--ink));margin-bottom:6px}
+h3{font-size:17px;font-weight:800;margin:0 0 6px}
+p{margin:0 0 10px}
+.scroll{overflow-x:auto}
+mark{padding:0 .2em;border-radius:4px;color:inherit}
+.mp{background:var(--pinkbg)}.mb{background:var(--bluebg)}.mv{background:var(--violetbg)}
+.pink{--c:var(--pink);--cb:var(--pinkbg)}.blue{--c:var(--blue);--cb:var(--bluebg)}.violet{--c:var(--violet);--cb:var(--violetbg)}.orange{--c:var(--orange);--cb:var(--orangebg)}.green{--c:var(--green);--cb:var(--greenbg)}
+
+header{background:var(--hero);color:#fff;padding:30px 0}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
+header h1{font:700 clamp(42px,7vw,64px)/1 Caveat,cursive}
+header p{color:#ffd3e0;margin-top:10px}
+.task{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:15.5px}
+.task b{color:#ffc2d4}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;padding:10px 14px;border-radius:999px;border:2px solid var(--c);min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--c);color:var(--bg);outline:none}
+@media(max-width:900px){nav{position:static}}
+
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--mute);max-width:48em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.cols,header .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Gedicht */
+.poem{background:var(--card);border-radius:14px;padding:18px 16px;font:17px/1.7 Lora,Georgia,serif}
+.poem h3{font:600 20px Lora,Georgia,serif;margin:0 0 2px}
+.poem .by{font:14px Nunito,sans-serif;color:var(--mute);margin-bottom:12px}
+.st{margin-bottom:14px}
+.v{display:grid;grid-template-columns:2.2em minmax(0,1fr) 1.6em;gap:6px;align-items:baseline}
+.v .n{font:13px Nunito,sans-serif;color:var(--mute);text-align:right}
+.v .r{font:800 15px Nunito,sans-serif;color:var(--blue)}
+.v.ref span:nth-child(2){font-style:italic}
+
+/* Notizzettel */
+.paper{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-radius:12px;padding:16px 18px;border:1px solid var(--line);font:600 21px/1.4 Caveat,cursive;color:light-dark(#283593,#9fb3ff)}
+.paper p{margin:0 0 6px}
+.paper s{color:var(--red)}
+.paper .u{text-decoration:underline}
+.paper .hl{background:var(--pinkbg);border-radius:4px;padding:0 .2em}
+
+/* Aufsatz mit Randkommentaren */
+.essay{display:grid;gap:14px}
+.para{display:grid;grid-template-columns:minmax(0,1fr) 17em;gap:16px;align-items:start}
+@media(max-width:820px){.para{grid-template-columns:minmax(0,1fr)}}
+.txt{background:var(--paper);border-radius:12px;padding:14px 16px;border:1px solid var(--line);font:17px/1.75 Lora,Georgia,serif}
+.txt .h{font:800 14px Nunito,sans-serif;color:var(--mute);display:block;margin-bottom:2px}
+.err{text-decoration:underline wavy var(--red);text-underline-offset:3px}
+.good{text-decoration:underline var(--green);text-decoration-thickness:2px;text-underline-offset:3px}
+.cm{display:grid;gap:6px}
+.c{font:700 19px/1.25 Caveat,cursive;padding:7px 11px;border-radius:10px;border-left:4px solid}
+.c.ok{background:var(--greenbg);border-color:var(--green);color:var(--green)}
+.c.no{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.c.hm{background:var(--orangebg);border-color:var(--orange);color:var(--orange)}
+
+/* Bewertung */
+.grade{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.grade .big{font:700 64px/1 Caveat,cursive;color:var(--violet)}
+.rows{display:grid;gap:8px;margin:14px 0}
+.rw{display:grid;grid-template-columns:10em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.rw .tb{height:12px;border-radius:99px;background:var(--card);overflow:hidden}
+.rw .tb div{height:100%;background:var(--c)}
+@media(max-width:560px){.rw{grid-template-columns:7.5em minmax(0,1fr) 3em}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.box{background:var(--card);border-radius:14px;padding:14px 16px;border-top:5px solid var(--c)}
+.box h3{color:var(--c)}
+.box ul{margin:0;padding-left:1.1em}.box li{margin:4px 0}
+.up{display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:720px){.pair{grid-template-columns:minmax(0,1fr)}}
+.pair div{border-radius:12px;padding:12px 14px;font:16px/1.65 Lora,Georgia,serif}
+.pair .before{background:var(--redbg)}.pair .after{background:var(--greenbg)}
+.pair b{display:block;font:800 13px Nunito,sans-serif;margin-bottom:4px}
+.pair .before b{color:var(--red)}.pair .after b{color:var(--green)}
+footer{padding:20px 0 40px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <div>
+  <h1>Schülerbeispiel: „Heidenröslein“</h1>
+  <p>So sieht eine Interpretation aus, wie sie eine normale Schülerin oder ein normaler Schüler in 90 Minuten schreibt: mit guten Stellen, typischen Fehlern, Lehrerkommentaren und einer Bewertung.</p>
+ </div>
+ <div class="task"><b>Aufgabe:</b> Interpretiere das Gedicht „Heidenröslein“ von Johann Wolfgang von Goethe. Gehe auf Inhalt, Sprechsituation, Form und Sprache ein und ordne das Gedicht einer Epoche zu.</div>
+</div></header>
+
+<nav aria-label="Abschnitte"><div class="wrap scroll">
+ <a href="#gedicht" style="--c:var(--pink)">Gedicht</a>
+ <a href="#notizen" style="--c:var(--blue)">Notizzettel</a>
+ <a href="#aufsatz" style="--c:var(--green)">Aufsatz + Korrektur</a>
+ <a href="#bewertung" style="--c:var(--violet)">Bewertung</a>
+ <a href="#besser" style="--c:var(--orange)">So wird’s besser</a>
+</div></nav>
+
+<main>
+
+<section id="gedicht" class="pink"><div class="wrap">
+ <h2>Das Gedicht</h2>
+ <div class="cols">
+  <div class="poem">
+   <h3>Heidenröslein</h3>
+   <div class="by">Johann Wolfgang von Goethe, entstanden 1771 (in heutiger Rechtschreibung)</div>
+   <div class="st">
+    <div class="v"><span class="n">1</span><span>Sah ein Knab’ ein Röslein stehn,</span><span class="r">a</span></div>
+    <div class="v"><span class="n">2</span><span>Röslein auf der Heiden,</span><span class="r">b</span></div>
+    <div class="v"><span class="n">3</span><span>War so jung und morgenschön,</span><span class="r">a</span></div>
+    <div class="v"><span class="n">4</span><span>Lief er schnell, es nah zu sehn,</span><span class="r">a</span></div>
+    <div class="v"><span class="n">5</span><span>Sah’s mit vielen <mark class="mb">Freuden</mark>.</span><span class="r">b</span></div>
+    <div class="v ref"><span class="n">6</span><span><mark class="mv">Röslein, Röslein, Röslein rot,</mark></span><span class="r">c</span></div>
+    <div class="v ref"><span class="n">7</span><span><mark class="mv">Röslein auf der Heiden.</mark></span><span class="r">b</span></div>
+   </div>
+   <div class="st">
+    <div class="v"><span class="n">8</span><span>Knabe sprach: <mark class="mp">Ich breche dich,</mark></span><span class="r">a</span></div>
+    <div class="v"><span class="n">9</span><span>Röslein auf der Heiden!</span><span class="r">b</span></div>
+    <div class="v"><span class="n">10</span><span><mark class="mp">Röslein sprach: Ich steche dich,</mark></span><span class="r">a</span></div>
+    <div class="v"><span class="n">11</span><span>Dass du ewig denkst an mich,</span><span class="r">a</span></div>
+    <div class="v"><span class="n">12</span><span>Und ich will’s nicht leiden.</span><span class="r">b</span></div>
+    <div class="v ref"><span class="n">13</span><span><mark class="mv">Röslein, Röslein, Röslein rot,</mark></span><span class="r">c</span></div>
+    <div class="v ref"><span class="n">14</span><span><mark class="mv">Röslein auf der Heiden.</mark></span><span class="r">b</span></div>
+   </div>
+   <div class="st">
+    <div class="v"><span class="n">15</span><span>Und der <mark class="mp">wilde</mark> Knabe brach</span><span class="r">a</span></div>
+    <div class="v"><span class="n">16</span><span>’s Röslein auf der Heiden;</span><span class="r">b</span></div>
+    <div class="v"><span class="n">17</span><span>Röslein wehrte sich und stach,</span><span class="r">a</span></div>
+    <div class="v"><span class="n">18</span><span>Half ihm doch kein <mark class="mb">Weh und Ach</mark>,</span><span class="r">a</span></div>
+    <div class="v"><span class="n">19</span><span>Musst’ es eben <mark class="mb">leiden</mark>.</span><span class="r">b</span></div>
+    <div class="v ref"><span class="n">20</span><span><mark class="mv">Röslein, Röslein, Röslein rot,</mark></span><span class="r">c</span></div>
+    <div class="v ref"><span class="n">21</span><span><mark class="mv">Röslein auf der Heiden.</mark></span><span class="r">b</span></div>
+   </div>
+  </div>
+  <div>
+   <p class="lead">Das sind die Markierungen, die der Schüler beim Lesen gemacht hat: pink für die Figuren und was sie tun, blau für Gefühle, violett für den Refrain. Die Reimbuchstaben stehen am Rand.</p>
+   <p class="lead">Eine Besonderheit: Es gibt kein „Ich“, das von sich selbst erzählt. Ein Sprecher erzählt eine kleine Geschichte, und die Figuren reden in wörtlicher Rede. So ein Gedicht ist fast eine Ballade. Hier stolpern viele Schüler.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="notizen" class="blue"><div class="wrap">
+ <h2>Der Notizzettel</h2>
+ <p class="lead">So sehen echte Notizen nach 20 bis 25 Minuten aus: kurz, mit Abkürzungen und einem durchgestrichenen Fehler.</p>
+ <div class="cols">
+  <div class="paper">
+   <p class="u">1. Eindruck:</p>
+   <p>Junge + Rose, er reißt sie ab obwohl sie nicht will → traurig, irgendwie gewalt?? klingt wie Kinderlied</p>
+   <p class="u">Inhalt:</p>
+   <p>Str. 1 Junge sieht Rose, freut sich<br>Str. 2 will sie brechen, Rose droht (stechen)<br>Str. 3 bricht sie trotzdem, Rose sticht, hilft nix</p>
+   <p class="u">Sprecher:</p>
+   <p>kein lyr. Ich?? → Erzähler, Figuren reden (V. 8, 10)</p>
+  </div>
+  <div class="paper">
+   <p class="u">Form:</p>
+   <p>3 Str. × 7 Verse · Reim ababbcb · Refrain V. 6–7!</p>
+   <p>Metrum: <s>Jambus</s> → <span class="hl">Trochäus!</span> SAH ein KNAB ein RÖS-lein STEHN</p>
+   <p class="u">Stilmittel:</p>
+   <p>Personif. Rose spricht V. 10, wehrt sich V. 17<br>Allit. „Röslein rot“ V. 6<br>Wdh. „Röslein“ ganz oft<br>„Weh und Ach“ V. 18 → Schmerz<br>„wilde“ Knabe V. 15</p>
+   <p class="u">Epoche:</p>
+   <p>1771 → Sturm u. Drang (Natur, Liebe)</p>
+   <p><span class="hl">Rose = Mädchen??</span></p>
+  </div>
+ </div>
+ <div class="paper" style="margin-top:16px">
+  <p class="u">Gliederung:</p>
+  <p>E: Titel, Goethe, 1771, Thema · H: Inhalt → Sprecher → Form → Sprache → Epoche · S: Zusammenfassung + Aussage</p>
+ </div>
+</div></section>
+
+<section id="aufsatz" class="green"><div class="wrap">
+ <h2>Der Aufsatz mit Korrektur</h2>
+ <p class="lead">Links der Schülertext, rechts die Randkommentare der Lehrkraft. <span class="good">Grün unterstrichen</span> ist gelungen, <span class="err">rot gewellt</span> ist ein Fehler oder eine Schwäche.</p>
+ <div class="essay">
+
+  <div class="para">
+   <div class="txt"><span class="h">Einleitung</span>
+    Das Gedicht „Heidenröslein“ wurde von Johann Wolfgang von Goethe geschrieben und ist 1771 entstanden. <span class="good">Es handelt von einem Jungen, der eine Rose pflückt, obwohl sie das nicht will.</span>
+   </div>
+   <div class="cm">
+    <div class="c ok">Alle Basisangaben da ✓</div>
+    <div class="c hm">Thema okay, aber nur Handlung. Was ist die Deutung? Ein Satz dazu fehlt.</div>
+   </div>
+  </div>
+
+  <div class="para">
+   <div class="txt"><span class="h">Inhalt</span>
+    In der ersten Strophe sieht ein Junge eine Rose auf einer Heide. Sie ist jung und schön und er läuft schnell zu ihr hin, weil er sich freut. In der zweiten Strophe sagt der Junge zu der Rose, dass er sie brechen will. Die Rose sagt dann, dass sie ihn sticht, damit er immer an sie denkt. In der dritten Strophe <span class="err">brach</span> der Junge die Rose trotzdem. Sie wehrt sich und sticht ihn, aber es hilft ihr nichts und sie muss es leiden. <span class="err">Am Ende jeder Strophe steht immer „Röslein, Röslein, Röslein rot, Röslein auf der Heiden“.</span>
+   </div>
+   <div class="cm">
+    <div class="c ok">Strophenweise und verständlich ✓</div>
+    <div class="c no">T: Präsens! → „bricht“</div>
+    <div class="c hm">Der Refrain gehört zur Form, nicht zum Inhalt.</div>
+   </div>
+  </div>
+
+  <div class="para">
+   <div class="txt"><span class="h">Sprechsituation</span>
+    <span class="good">Es gibt kein lyrisches Ich<span class="err"> </span>das selber vorkommt, sondern ein Erzähler erzählt die Geschichte.</span> Der Junge und die Rose reden aber auch selbst (V. 8 und 10). Am Anfang ist die Stimmung fröhlich, weil der Junge sich freut (V. 5). Dann wird sie <span class="err">aber</span> traurig und gewaltvoll.
+   </div>
+   <div class="cm">
+    <div class="c ok">Gut erkannt, das schaffen viele nicht! ✓</div>
+    <div class="c no">Z: Komma vor „das“</div>
+    <div class="c hm">Woran sieht man den Stimmungswechsel? Mit Beleg, z. B. V. 8 oder V. 15.</div>
+   </div>
+  </div>
+
+  <div class="para">
+   <div class="txt"><span class="h">Form und Aufbau</span>
+    Das Gedicht hat 3 Strophen mit je 7 Versen. <span class="err">Das Reimschema ist ababbcb.</span> Das Metrum ist ein Trochäus, z. B. „SAH ein KNAB ein RÖSlein STEHN“ (V. 1). <span class="good">Der Trochäus wirkt eindringlich und kraftvoll.</span> <span class="good">Am Ende jeder Strophe gibt es einen Refrain, dadurch klingt es wie ein Lied.</span>
+   </div>
+   <div class="cm">
+    <div class="c ok">Metrum richtig bestimmt und belegt ✓</div>
+    <div class="c no">Reimschema richtig, aber welche Wirkung hat es?</div>
+    <div class="c hm">Warum passt „kraftvoll“ zu diesem Gedicht? Bezug zum Inhalt fehlt.</div>
+    <div class="c ok">Refrain + Liedcharakter gut ✓</div>
+   </div>
+  </div>
+
+  <div class="para">
+   <div class="txt"><span class="h">Sprache</span>
+    <span class="good">Im Gedicht wird die Rose personifiziert, weil sie sprechen kann (V. 10) und sich wehrt (V. 17). Dadurch wirkt sie wie ein Mensch und man hat Mitleid mit ihr.</span> Die Rose steht wahrscheinlich für ein Mädchen und der Knabe für einen Jungen. Es gibt viele Wiederholungen, z. B. „Röslein, Röslein, Röslein rot“ (V. 6). <span class="err">In Vers 6 gibt es auch eine Alliteration „Röslein rot“.</span> Das Wort „Röslein“ ist eine Verkleinerung, das wirkt niedlich und <span class="good">zeigt<span class="err"> </span>dass die Rose klein und schwach ist.</span> Der Knabe wird als „wild“ beschrieben (V. 15), <span class="good">das zeigt, dass er rücksichtslos ist.</span> „Weh und Ach“ (V. 18) zeigt, dass die Rose Schmerzen hat.
+   </div>
+   <div class="cm">
+    <div class="c ok">Personifikation mit Beleg und Wirkung: genau so ✓</div>
+    <div class="c hm">Rose = Mädchen ist die wichtigste Deutung. Nicht nur nebenbei, sondern ausführen!</div>
+    <div class="c no">Wiederholung und Alliteration: Wirkung fehlt.</div>
+    <div class="c no">Z: Komma vor „dass“</div>
+    <div class="c ok">Diminutiv und „wild“: gute eigene Beobachtungen ✓</div>
+   </div>
+  </div>
+
+  <div class="para">
+   <div class="txt"><span class="h">Epoche</span>
+    Das Gedicht lässt sich der Epoche Sturm und Drang zuordnen, weil es 1771 entstanden ist (ca. 1765–1785). Typisch für diese Epoche sind Herz, Liebe und Natur. <span class="err">Das sieht man im Gedicht an der Rose und der Heide (Natur) und an der Liebe vom Jungen zur Rose.</span>
+   </div>
+   <div class="cm">
+    <div class="c ok">Zuordnung richtig ✓</div>
+    <div class="c hm">Zu oberflächlich. Ist das wirklich Liebe? Besser: starke Gefühle, Volksliedton, einfache Sprache.</div>
+   </div>
+  </div>
+
+  <div class="para">
+   <div class="txt"><span class="h">Schluss</span>
+    Zusammenfassend lässt sich sagen, dass das Gedicht von einem Jungen handelt, der eine Rose bricht, obwohl sie sich wehrt. <span class="good">Der Autor möchte zeigen, dass man nicht einfach etwas nehmen darf, nur weil man es haben will, und dass das andere verletzt.</span> <span class="err">Mir hat das Gedicht gefallen, weil es wie ein Lied klingt.</span>
+   </div>
+   <div class="cm">
+    <div class="c ok">Gute Kernaussage ✓</div>
+    <div class="c no">Eigene Meinung war nicht gefragt, also weglassen.</div>
+   </div>
+  </div>
+
+ </div>
+</div></section>
+
+<section id="bewertung" class="violet"><div class="wrap">
+ <h2>Bewertung</h2>
+ <div class="grade">
+  <div class="big">2–3</div>
+  <div><p><b>Gesamteindruck:</b> Solide Arbeit. Alle Teile der Aufgabe sind bearbeitet, Metrum und Sprechsituation sind richtig erkannt, und es gibt eigene Beobachtungen. Punkte verloren gehen vor allem, weil öfter die <b>Wirkung</b> fehlt und die Deutung (Rose als Mädchen) nur nebenbei erwähnt wird.</p>
+  <p style="color:var(--mute);font-size:14.5px;margin:0">Das ist eine Einschätzung. Jede Lehrkraft gewichtet etwas anders.</p></div>
+ </div>
+ <div class="rows">
+  <div class="rw pink"><span>Einleitung</span><div class="tb"><div style="width:75%"></div></div><span>gut</span></div>
+  <div class="rw blue"><span>Inhalt</span><div class="tb"><div style="width:80%"></div></div><span>gut</span></div>
+  <div class="rw violet"><span>Sprechsituation</span><div class="tb"><div style="width:75%"></div></div><span>gut</span></div>
+  <div class="rw orange"><span>Form</span><div class="tb"><div style="width:60%"></div></div><span>okay</span></div>
+  <div class="rw green"><span>Sprache</span><div class="tb"><div style="width:60%"></div></div><span>okay</span></div>
+  <div class="rw orange"><span>Epoche</span><div class="tb"><div style="width:45%"></div></div><span>dünn</span></div>
+  <div class="rw pink"><span>Schluss</span><div class="tb"><div style="width:65%"></div></div><span>okay</span></div>
+  <div class="rw blue"><span>Sprache / R / Z</span><div class="tb"><div style="width:70%"></div></div><span>gut</span></div>
+ </div>
+ <div class="grid2">
+  <div class="box green"><h3>Das war gut</h3><ul>
+   <li>Erkannt, dass ein Erzähler spricht und kein lyrisches Ich</li>
+   <li>Metrum selbst korrigiert und mit Beispiel belegt</li>
+   <li>Personifikation vollständig: Beleg und Wirkung</li>
+   <li>Eigene Beobachtungen: „wild“ und die Verkleinerung „Röslein“</li>
+  </ul></div>
+  <div class="box violet"><h3>Hier gingen Punkte verloren</h3><ul>
+   <li>Reimschema, Wiederholung und Alliteration ohne Wirkung</li>
+   <li>Die Deutung (Rose = Mädchen, Gewalt) wird nicht ausgeführt</li>
+   <li>Epoche nur mit Schlagwörtern, ohne Textbeleg</li>
+   <li>Ein Tempusfehler, zwei fehlende Kommas, eigene Meinung im Schluss</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="besser" class="orange"><div class="wrap">
+ <h2>So wird’s eine 1: drei Sätze verbessert</h2>
+ <p class="lead">Du musst nicht alles neu schreiben. Meist reicht ein Satz mehr zur Wirkung.</p>
+ <div class="up">
+  <div class="pair">
+   <div class="before"><b>Vorher</b>In Vers 6 gibt es auch eine Alliteration „Röslein rot“.</div>
+   <div class="after"><b>Nachher</b>Die Alliteration „Röslein rot“ (V. 6) und die dreifache Wiederholung von „Röslein“ im Refrain wirken wie ein Kinderlied. Gerade dieser harmlose Klang steht im Gegensatz zur Gewalt in der dritten Strophe, wodurch das Geschehen noch erschreckender wirkt.</div>
+  </div>
+  <div class="pair">
+   <div class="before"><b>Vorher</b>Die Rose steht wahrscheinlich für ein Mädchen und der Knabe für einen Jungen.</div>
+   <div class="after"><b>Nachher</b>Die Rose lässt sich als Symbol für ein junges Mädchen deuten, das als „jung und morgenschön“ (V. 3) beschrieben wird. Der Knabe nimmt sie sich gegen ihren ausdrücklichen Willen („ich will’s nicht leiden“, V. 12). Das Gedicht zeigt so, wie ein Mädchen von einem jungen Mann rücksichtslos verletzt wird.</div>
+  </div>
+  <div class="pair">
+   <div class="before"><b>Vorher</b>Das sieht man im Gedicht an der Rose und der Heide (Natur) und an der Liebe vom Jungen zur Rose.</div>
+   <div class="after"><b>Nachher</b>Typisch für den Sturm und Drang sind starke, ungezügelte Gefühle. Das zeigt sich am „wilde[n] Knabe[n]“ (V. 15), der seinem Verlangen einfach folgt. Auch der schlichte Volksliedton mit Refrain ist typisch, denn die Dichter dieser Zeit orientierten sich am Volkslied.</div>
+  </div>
+ </div>
+</div></section>
+
+</main>
+<footer><div class="wrap">Schülerbeispiel zum Lernzettel Gedichtinterpretation · Gedichttext gemeinfrei (Johann Wolfgang von Goethe, 1749–1832)</div></footer>
+</body>
+</html>
