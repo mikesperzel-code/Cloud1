@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beispiel Gedichtinterpretation Mondnacht</title>
+<meta name="claude:search" content="Durchgearbeitetes Beispiel einer Gedichtinterpretation zu Eichendorffs Mondnacht. Zeigt Schritt für Schritt die Vorarbeit wie in einer Klassenarbeit: erster Eindruck, farbig markiertes Gedicht mit Reimschema und Metrum, Notizen, Gliederung, den fertigen Musteraufsatz und die Schlusskontrolle. Ähnlich einer Musterlösung oder einem Lernbeispiel für Deutsch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;600;800&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171d);--ink:light-dark(#1c1e24,#eceef3);--mute:light-dark(#5b606b,#a7adb9);--line:light-dark(#e4e6ec,#2c3039);--card:light-dark(#f7f8fb,#1d2028);
+--pink:light-dark(#d6336c,#ff7aa6);--pinkbg:light-dark(#ffe1ec,#3e1a29);
+--blue:light-dark(#1f6fd1,#7ab4ff);--bluebg:light-dark(#e0edff,#172a45);
+--violet:light-dark(#6a3fc4,#b79cff);--violetbg:light-dark(#ece4ff,#2a2145);
+--orange:light-dark(#c45a00,#ffb066);--orangebg:light-dark(#ffeedc,#3d2812);
+--green:light-dark(#14805a,#5fd6a4);--greenbg:light-dark(#dcf6e9,#123528);
+--hero:light-dark(#1f2a6b,#101536)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;line-height:1.1}
+h2{font:700 clamp(32px,5vw,44px)/1.05 Caveat,cursive;color:var(--c,var(--ink));margin-bottom:4px}
+h3{font-size:17.5px;font-weight:800;margin:16px 0 6px}
+p{margin:0 0 10px}
+.scroll{overflow-x:auto}
+mark{padding:0 .2em;border-radius:4px;color:inherit}
+.mp{background:var(--pinkbg)}.mb{background:var(--bluebg)}.mv{background:var(--violetbg)}.mo{background:var(--orangebg)}.mg{background:var(--greenbg)}
+.pink{--c:var(--pink);--cb:var(--pinkbg)}.blue{--c:var(--blue);--cb:var(--bluebg)}.violet{--c:var(--violet);--cb:var(--violetbg)}.orange{--c:var(--orange);--cb:var(--orangebg)}.green{--c:var(--green);--cb:var(--greenbg)}
+
+header{background:var(--hero);color:#fff;padding:30px 0}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
+header h1{font:700 clamp(42px,7vw,66px)/1 Caveat,cursive}
+header p{color:#c9d2ff;margin-top:10px}
+.task{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:15.5px}
+.task b{color:#ffb3cb}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;padding:10px 14px;border-radius:999px;border:2px solid var(--c);min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--c);color:var(--bg);outline:none}
+@media(max-width:900px){nav{position:static}}
+
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+.time{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--cb);color:var(--c);margin-bottom:8px}
+.lead{color:var(--mute);max-width:46em}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.cols,header .wrap{grid-template-columns:minmax(0,1fr)}}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;border-left:6px solid var(--c);margin-bottom:12px}
+.note h3{margin-top:0;color:var(--c)}
+.note ul{margin:0;padding-left:1.1em}.note li{margin:3px 0}
+.hand{font:700 22px/1.25 Caveat,cursive;color:var(--c)}
+
+/* Gedicht */
+.poem{background:var(--card);border-radius:14px;padding:18px 16px;font:17.5px/1.75 Lora,Georgia,serif}
+.poem h3{font:600 20px Lora,Georgia,serif;margin:0 0 2px}
+.poem .by{font:14px Nunito,sans-serif;color:var(--mute);margin-bottom:12px}
+.st{margin-bottom:14px}
+.v{display:grid;grid-template-columns:2.2em minmax(0,1fr) 1.6em;gap:6px;align-items:baseline}
+.v .n{font:13px Nunito,sans-serif;color:var(--mute);text-align:right}
+.v .r{font:800 15px Nunito,sans-serif;color:var(--blue)}
+.side{font:600 13px Nunito,sans-serif;color:var(--c);margin:-4px 0 6px 2.6em}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;font-size:14px}
+.legend span{padding:3px 10px;border-radius:99px;font-weight:700}
+
+.syl{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}
+.syl span{padding:5px 8px;border-radius:7px;font-weight:800;font-size:15px;background:var(--card);color:var(--mute)}
+.syl span.s{background:var(--pink);color:#fff}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--c);border-bottom:3px solid var(--c)}
+td:first-child{font-weight:800}
+
+.outline{display:grid;gap:8px}
+.ol{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;background:var(--card);border-radius:10px;padding:10px 14px}
+.ol b{color:var(--c)}
+
+/* Aufsatz */
+.essay{max-width:760px;font:17.5px/1.75 Lora,Georgia,serif}
+.essay h3{font:800 15px Nunito,sans-serif;color:var(--green);margin:22px 0 6px;text-transform:none}
+.essay p{margin:0 0 12px}
+.essay q{font-style:italic}
+.tag{font:800 12px Nunito,sans-serif;padding:1px 7px;border-radius:99px;margin-left:4px;vertical-align:2px}
+.t1{background:var(--pinkbg);color:var(--pink)}.t2{background:var(--bluebg);color:var(--blue)}.t3{background:var(--greenbg);color:var(--green)}
+
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.checks li{background:var(--card);border-radius:10px;padding:9px 14px 9px 42px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:14px;top:8px;font-weight:800;color:var(--green)}
+footer{padding:20px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.ol{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--c);font-weight:800;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header><div class="wrap">
+ <div>
+  <h1>Beispiel: „Mondnacht“ interpretieren</h1>
+  <p>Eine komplette Gedichtinterpretation, so bearbeitet wie in einer Klassenarbeit: von der Aufgabe bis zur Kontrolle.</p>
+ </div>
+ <div class="task"><b>Aufgabe (Beispiel):</b> Interpretiere das Gedicht „Mondnacht“ von Joseph von Eichendorff. Gehe dabei auf Inhalt, Sprechsituation, Form und Sprache ein und ordne das Gedicht einer literarischen Epoche zu. <br><b>Zeit:</b> 90 Minuten.</div>
+</div></header>
+
+<nav aria-label="Phasen"><div class="wrap scroll">
+ <a href="#p1" style="--c:var(--pink)">1 · Verstehen</a>
+ <a href="#p2" style="--c:var(--blue)">2 · Am Text arbeiten</a>
+ <a href="#p3" style="--c:var(--orange)">3 · Gliederung</a>
+ <a href="#p4" style="--c:var(--green)">4 · Der Aufsatz</a>
+ <a href="#p5" style="--c:var(--violet)">5 · Kontrolle</a>
+</div></nav>
+
+<main>
+
+<section id="p1" class="pink"><div class="wrap">
+ <span class="time">Phase 1 · ca. 5 Minuten</span>
+ <h2>Verstehen</h2>
+ <div class="cols">
+  <div>
+   <div class="note pink"><h3>Aufgabe gelesen: Was wird verlangt?</h3>
+    <ul><li>„Interpretiere“ bedeutet beschreiben <b>und</b> deuten.</li>
+    <li>Pflichtteile: Inhalt, Sprechsituation, Form, Sprache, <b>Epoche</b>.</li></ul></div>
+   <div class="note pink"><h3>1. Lesen, erster Eindruck</h3>
+    <p class="hand">Nacht, Natur, sehr still und friedlich · am Ende Sehnsucht, „nach Haus“ · klingt wie ein Lied</p></div>
+   <div class="note pink"><h3>2. Lesen, Inhalt pro Strophe (Randnotiz)</h3>
+    <ul><li><b>Str. 1:</b> Himmel „küsst“ Erde, Erde träumt von ihm</li>
+    <li><b>Str. 2:</b> Wind, Felder, Wälder, sternklare Nacht</li>
+    <li><b>Str. 3:</b> Seele des Ichs „fliegt“ los, wie nach Hause</li></ul></div>
+  </div>
+  <div class="poem" id="gedicht">
+   <h3>Mondnacht</h3>
+   <div class="by">Joseph von Eichendorff, 1837 (in heutiger Rechtschreibung)</div>
+   <div class="st">
+    <div class="v"><span class="n">1</span><span><mark class="mv">Es war, als hätt’</mark> der Himmel</span><span class="r">a</span></div>
+    <div class="v"><span class="n">2</span><span><mark class="mp">Die Erde <mark class="mb">still</mark> geküsst,</mark></span><span class="r">b</span></div>
+    <div class="v"><span class="n">3</span><span>Dass sie im Blütenschimmer</span><span class="r">a</span></div>
+    <div class="v"><span class="n">4</span><span>Von ihm nun <mark class="mv">träumen müsst’</mark>.</span><span class="r">b</span></div>
+   </div>
+   <div class="st">
+    <div class="v"><span class="n">5</span><span>Die Luft ging durch die Felder,</span><span class="r">c</span></div>
+    <div class="v"><span class="n">6</span><span>Die Ähren wogten sacht,</span><span class="r">d</span></div>
+    <div class="v"><span class="n">7</span><span><mark class="mb">Es rauschten leis</mark> die Wälder,</span><span class="r">c</span></div>
+    <div class="v"><span class="n">8</span><span><mark class="mv">So sternklar war die Nacht.</mark></span><span class="r">d</span></div>
+   </div>
+   <div class="st">
+    <div class="v"><span class="n">9</span><span>Und <mark class="mp">meine Seele spannte</mark></span><span class="r">e</span></div>
+    <div class="v"><span class="n">10</span><span><mark class="mp">Weit ihre Flügel aus</mark>,</span><span class="r">f</span></div>
+    <div class="v"><span class="n">11</span><span><mark class="mb">Flog</mark> durch die <mark class="mb">stillen</mark> Lande,</span><span class="r">e</span></div>
+    <div class="v"><span class="n">12</span><span><mark class="mv">Als <mark class="mb">flöge</mark> sie nach Haus.</mark></span><span class="r">f</span></div>
+   </div>
+   <div class="legend">
+    <span class="mp" style="color:var(--pink)">Bilder</span>
+    <span class="mb" style="color:var(--blue)">Klang &amp; Wiederholung</span>
+    <span class="mv" style="color:var(--violet)">Satzbau &amp; Konjunktiv</span>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="p2" class="blue"><div class="wrap">
+ <span class="time">Phase 2 · ca. 20 Minuten</span>
+ <h2>Am Text arbeiten</h2>
+ <p class="lead">Das sind die Notizen, die auf dem Konzeptpapier stehen würden. Das markierte Gedicht steht oben.</p>
+ <div class="cols">
+  <div>
+   <div class="note blue"><h3>Sprechsituation</h3>
+    <ul><li>Das „Ich“ taucht erst in <b>V. 9</b> auf („meine Seele“). Vorher beschreibt es nur, wie ein Beobachter.</li>
+    <li>Es gibt keinen Adressaten und kein „du“.</li>
+    <li>Stimmung: Str. 1–2 still und friedlich, Str. 3 befreit und sehnsüchtig. <b>Wendepunkt bei V. 9</b> (das „Und“ leitet ihn ein).</li></ul></div>
+   <div class="note blue"><h3>Form</h3>
+    <ul><li>3 Strophen mit je 4 Versen, also kein Sonett.</li>
+    <li>Reimschema <b>abab cdcd efef</b>, ein Kreuzreim.</li>
+    <li>Unreine Reime: „Himmel / Blütenschimmer“, „spannte / Lande“. Sie klingen weich und nicht hart.</li>
+    <li>Kadenz wechselt: weiblich (Himmel), männlich (geküsst) und so weiter.</li></ul></div>
+   <div class="note blue"><h3>Metrum (nur 2 Verse geprüft)</h3>
+    <div class="syl"><span>Es</span><span class="s">war,</span><span>als</span><span class="s">hätt’</span><span>der</span><span class="s">Him</span><span>mel</span></div>
+    <div class="syl"><span>Die</span><span class="s">Er</span><span>de</span><span class="s">still</span><span>ge</span><span class="s">küsst</span></div>
+    <p>x X x X x X, also ein <b>dreihebiger Jambus</b>. Er wirkt ruhig, fließend und liedhaft (Volksliedton).</p></div>
+  </div>
+  <div>
+   <div class="note violet"><h3>Sprachliche Mittel (die 6 wichtigsten)</h3>
+    <div class="scroll"><table class="stack violet">
+     <thead><tr><th>Mittel</th><th>Stelle</th><th>Wirkung</th></tr></thead>
+     <tbody>
+      <tr><td>Personifikation</td><td>Himmel küsst Erde (V. 1–2)</td><td>Himmel und Erde vereinigen sich, Bild von Liebe und Einheit</td></tr>
+      <tr><td>Konjunktiv</td><td>„als hätt’“ (V. 1), „müsst’“ (V. 4), „als flöge“ (V. 12)</td><td>Alles ist nur „wie“, traumhaft und unwirklich. Rahmen um das Gedicht</td></tr>
+      <tr><td>Lautmalerei</td><td>„rauschten leis“ (V. 7)</td><td>Die Stille wird hörbar</td></tr>
+      <tr><td>Reihung, Indikativ</td><td>Str. 2 (V. 5–8)</td><td>Ruhige, konkrete Naturbeschreibung; der Blick weitet sich bis zur „Nacht“</td></tr>
+      <tr><td>Metapher, Enjambement</td><td>Seele „spannte / Weit ihre Flügel aus“ (V. 9–10)</td><td>Seele als Vogel, Freiheit; der Satz „spannt“ sich selbst über das Versende</td></tr>
+      <tr><td>Wiederholung</td><td>„still“ (V. 2) / „stillen“ (V. 11); „Flog“ / „flöge“ (V. 11–12)</td><td>Verbindet Anfang und Ende; Wechsel vom Indikativ in den Wunsch</td></tr>
+     </tbody>
+    </table></div></div>
+   <div class="note orange"><h3>Epoche</h3>
+    <ul><li>Das Jahr 1837 liegt im Zeitraum der Romantik (ca. 1795–1840).</li>
+    <li>Signale im Text: <b>Nacht, Natur, Traum, Sehnsucht</b>, Flucht aus der Wirklichkeit (Konjunktiv), Volksliedton.</li></ul></div>
+   <div class="note green"><h3>Deutungshypothese (roter Faden)</h3>
+    <p class="hand">Das lyrische Ich erlebt die Nacht als Einheit von Himmel und Erde und fühlt Sehnsucht nach einer Heimat, die unerreichbar bleibt.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="p3" class="orange"><div class="wrap">
+ <span class="time">Phase 3 · ca. 5 Minuten</span>
+ <h2>Gliederung</h2>
+ <div class="outline">
+  <div class="ol"><b>Einleitung</b><span>Textart, Titel, Autor, 1837, Thema; dazu die Deutungshypothese</span></div>
+  <div class="ol"><b>Inhalt</b><span>Str. 1 Kuss · Str. 2 Natur · Str. 3 Seele fliegt</span></div>
+  <div class="ol"><b>Sprechsituation</b><span>Ich erst ab V. 9, kein Adressat; Stimmung von still zu sehnsüchtig</span></div>
+  <div class="ol"><b>Form</b><span>3 × 4 Verse, Kreuzreim (unrein), dreihebiger Jambus, Kadenzwechsel: Liedcharakter, Harmonie</span></div>
+  <div class="ol"><b>Sprache</b><span>Kuss (V. 1–2) · Konjunktiv-Rahmen (V. 1/12) · Str. 2 Indikativ, „rauschten leis“ (V. 7) · Flügel und Enjambement (V. 9–10) · „still“ (V. 2/11)</span></div>
+  <div class="ol"><b>Epoche</b><span>Romantik: Nacht, Natur, Sehnsucht, Traum, Volkslied</span></div>
+  <div class="ol"><b>Schluss</b><span>Kernaussage: Sehnsucht nach Einheit und Heimat, nur im „als ob“ erreichbar</span></div>
+ </div>
+</div></section>
+
+<section id="p4" class="green"><div class="wrap">
+ <span class="time">Phase 4 · ca. 50 Minuten</span>
+ <h2>Der fertige Aufsatz</h2>
+ <p class="lead">Die kleinen Markierungen zeigen das Muster im Hauptteil: <span class="tag t1">Merkmal</span> <span class="tag t2">Beleg</span> <span class="tag t3">Wirkung</span>. In der echten Arbeit lässt du sie natürlich weg.</p>
+ <div class="essay">
+
+  <h3>Einleitung</h3>
+  <p>Das Gedicht „Mondnacht“ von Joseph von Eichendorff wurde 1837 veröffentlicht und thematisiert das Erleben einer stillen, sternklaren Nacht. Das lyrische Ich nimmt die Natur als harmonische Einheit von Himmel und Erde wahr und wird dabei von einer tiefen Sehnsucht nach Heimat ergriffen. Es lässt sich die Deutung aufstellen, dass diese Heimat nur im Traum erreichbar scheint und unerfüllt bleibt.</p>
+
+  <h3>Inhalt</h3>
+  <p>Das Gedicht beginnt mit dem Bild, der Himmel habe die Erde still geküsst, sodass diese nun im Blütenschimmer von ihm träumen müsse. In der zweiten Strophe wird die nächtliche Landschaft beschrieben: Ein Wind weht über die Felder, die Ähren bewegen sich sanft, die Wälder rauschen leise, und die Nacht ist sternklar. In der dritten Strophe wendet sich das Gedicht dem Inneren des lyrischen Ichs zu. Seine Seele breitet ihre Flügel aus und fliegt durch das stille Land, als würde sie nach Hause fliegen. So endet das Gedicht.</p>
+
+  <h3>Sprechsituation</h3>
+  <p>Das Gedicht wird aus der Perspektive eines lyrischen Ichs erzählt, das sich jedoch erst in der dritten Strophe zu erkennen gibt („meine Seele“, V. 9). In den ersten beiden Strophen tritt es als stiller Beobachter der Natur auf. Ein Adressat wird nicht angesprochen. Die Stimmung wirkt zunächst ruhig und friedlich. Im Verlauf des Gedichts verändert sie sich von andächtiger Stille zu einer gelösten, aber sehnsuchtsvollen Bewegung. Die Konjunktion „Und“ (V. 9) markiert diesen Wendepunkt.</p>
+
+  <h3>Form und Aufbau</h3>
+  <p>Das Gedicht besteht aus insgesamt drei Strophen mit jeweils vier Versen. Das Reimschema ist ein durchgehender <span class="tag t1">Merkmal</span> Kreuzreim (abab cdcd efef). Das sorgt für einen fließenden Rhythmus und verbindet die Verse miteinander. Auffällig ist, dass einige Reime unrein sind, etwa <span class="tag t2">Beleg</span> „Himmel“ und „Blütenschimmer“ (V. 1/3) oder „spannte“ und „Lande“ (V. 9/11). <span class="tag t3">Wirkung</span> Dadurch klingt das Gedicht weich und schwebend statt streng und hart, was zur traumhaften Stimmung passt. Das vorherrschende Versmaß ist der dreihebige Jambus, wobei sich weibliche und männliche Kadenzen abwechseln. Der Jambus erzeugt eine ruhige, gleichmäßige Wirkung und verleiht dem Gedicht zusammen mit den kurzen Versen den Charakter eines schlichten Volksliedes.</p>
+
+  <h3>Sprache</h3>
+  <p>Die Sprache des Gedichts ist überwiegend schlicht und bildhaft. Gleich zu Beginn findet sich eine <span class="tag t1">Merkmal</span> Personifikation: Der Himmel habe <span class="tag t2">Beleg</span> „[d]ie Erde still geküsst“ (V. 2). <span class="tag t3">Wirkung</span> Himmel und Erde erscheinen wie ein Liebespaar, das sich vereinigt. Dadurch wird die Nacht als Moment vollkommener Harmonie dargestellt, in dem das Göttliche und das Irdische sich berühren.</p>
+  <p>Auffällig ist außerdem die Verwendung des Konjunktivs. Das Gedicht beginnt mit „Es war, als hätt’ der Himmel“ (V. 1) und endet mit „Als flöge sie nach Haus“ (V. 12). Dieser Konjunktiv bildet einen Rahmen um das gesamte Gedicht und zeigt, dass die beschriebene Einheit nur ein „als ob“ ist. Sie existiert im Traum und in der Vorstellung, aber nicht in der Wirklichkeit.</p>
+  <p>Die zweite Strophe steht dagegen im Indikativ und reiht kurze Hauptsätze aneinander. Die Naturbeschreibung wirkt dadurch konkret und ruhig. Die Lautmalerei in „Es rauschten leis die Wälder“ (V. 7) macht die Stille der Nacht hörbar. Der Blick weitet sich von der Luft über die Felder und Wälder bis zur „sternklar[en]“ Nacht (V. 8), die wie eine Zusammenfassung der Strophe wirkt.</p>
+  <p>In Vers 9 bis 10 findet sich eine Metapher, die die Seele des lyrischen Ichs als Vogel darstellt, der „[w]eit ihre Flügel aus[spannt]“. Das Enjambement zwischen diesen beiden Versen verstärkt das Bild, denn der Satz spannt sich selbst über das Versende hinaus. So wird das Gefühl von Freiheit und Weite auch formal spürbar. Die Wiederholung von „still“ (V. 2) in „stillen Lande“ (V. 11) verbindet Anfang und Ende des Gedichts. Bemerkenswert ist zudem der Wechsel von „Flog“ (V. 11) zu „flöge“ (V. 12): Was zunächst als tatsächliche Bewegung erscheint, wird im letzten Vers wieder zum Wunsch. Dadurch wird die Sehnsucht verstärkt, da die Heimkehr nicht wirklich gelingt.</p>
+
+  <h3>Einordnung</h3>
+  <p>Das Gedicht lässt sich der Epoche der Romantik (ca. 1795–1840) zuordnen. Diese Epoche war besonders durch die Hinwendung zu Gefühl, Fantasie und Natur sowie durch die Abwendung von der Wirklichkeit geprägt. Ein typisches Merkmal dieser Epoche ist die Sehnsucht nach etwas Unerreichbarem, welches sich auch im Gedicht erkennen lässt. Dies wird besonders deutlich an der Sehnsucht der Seele, „nach Haus“ (V. 12) zu fliegen, und am durchgehenden Konjunktiv, der das Geschehen in einen Traum verlegt. Auch die Nacht als Zeit der Ahnung und der Volksliedton sind typisch romantisch. Somit weist das Gedicht typische Merkmale der Romantik auf.</p>
+
+  <h3>Schluss</h3>
+  <p>Zusammenfassend lässt sich sagen, dass Eichendorff in „Mondnacht“ eine Nacht beschreibt, in der Himmel, Erde und Seele für einen Moment eins werden. Form und Sprache unterstützen diese Harmonie durch den ruhigen Jambus, den fließenden Kreuzreim und die weichen Klänge. Insgesamt wird jedoch deutlich, dass diese Einheit nur im „als ob“ besteht. Die Kernaussage des Gedichts ist daher die romantische Sehnsucht nach einer Heimat, die der Mensch erahnen, aber nicht wirklich erreichen kann.</p>
+ </div>
+</div></section>
+
+<section id="p5" class="violet"><div class="wrap">
+ <span class="time">Phase 5 · ca. 10 Minuten</span>
+ <h2>Kontrolle</h2>
+ <ul class="checks">
+  <li>Alles im <b>Präsens</b>; nur Zitate behalten ihre Zeitform.</li>
+  <li>Immer „das lyrische Ich“, nie „Eichendorff fühlt“.</li>
+  <li>Jedes Zitat in Anführungszeichen mit Versangabe (V. x). Angepasste Buchstaben stehen in eckigen Klammern: „[d]ie Erde“.</li>
+  <li>Jedes Stilmittel hat eine <b>Wirkung</b> und einen Bezug zur Deutung.</li>
+  <li>Alle Teile der Aufgabe sind bearbeitet: Inhalt, Sprechsituation, Form, Sprache, Epoche.</li>
+  <li>Fachbegriffe sind richtig geschrieben: Personifikation, Enjambement, Konjunktiv, Kadenz.</li>
+ </ul>
+</div></section>
+
+</main>
+<footer><div class="wrap">Musterlösung zum Lernzettel Gedichtinterpretation · Gedichttext gemeinfrei (Joseph von Eichendorff, 1788–1857)</div></footer>
+</body>
+</html>
