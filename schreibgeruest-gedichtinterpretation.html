@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schreibgerüst Gedichtinterpretation</title>
+<meta name="claude:search" content="Schreibgerüst für eine Gedichtinterpretation in Deutsch: feste Lückensätze für Einleitung, Inhalt, Sprechsituation, Form, Sprache, Epoche und Schluss. Man füllt die Lücken direkt auf der Seite aus, kann ein ausgefülltes Beispiel laden und bekommt am Ende den zusammengesetzten Aufsatz zum Kopieren. Mit Wortkasten für Wirkungen und Übergänge, ähnlich einer Schreibvorlage oder einem Lückentext.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;600;800&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171d);--ink:light-dark(#1c1e24,#eceef3);--mute:light-dark(#5b606b,#a7adb9);--line:light-dark(#e4e6ec,#2c3039);--card:light-dark(#f7f8fb,#1d2028);
+--pink:light-dark(#d6336c,#ff7aa6);--pinkbg:light-dark(#ffe1ec,#3e1a29);
+--blue:light-dark(#1f6fd1,#7ab4ff);--bluebg:light-dark(#e0edff,#172a45);
+--violet:light-dark(#6a3fc4,#b79cff);--violetbg:light-dark(#ece4ff,#2a2145);
+--orange:light-dark(#c45a00,#ffb066);--orangebg:light-dark(#ffeedc,#3d2812);
+--green:light-dark(#14805a,#5fd6a4);--greenbg:light-dark(#dcf6e9,#123528);
+--hero:light-dark(#0f5c4a,#0a2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:120px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;line-height:1.1}
+h2{font:700 clamp(32px,5vw,42px)/1.05 Caveat,cursive;color:var(--c)}
+p{margin:0 0 10px}
+.scroll{overflow-x:auto}
+.pink{--c:var(--pink);--cb:var(--pinkbg)}.blue{--c:var(--blue);--cb:var(--bluebg)}.violet{--c:var(--violet);--cb:var(--violetbg)}.orange{--c:var(--orange);--cb:var(--orangebg)}.green{--c:var(--green);--cb:var(--greenbg)}
+
+header{background:var(--hero);color:#fff;padding:30px 0 26px}
+header h1{font:700 clamp(44px,8vw,70px)/1 Caveat,cursive}
+header p{color:#c8f0e2;max-width:44em;margin-top:10px}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.how span{background:rgba(255,255,255,.12);border-radius:99px;padding:5px 12px;font-weight:700;font-size:14.5px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-top:8px;padding-bottom:8px;display:grid;gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.links{display:flex;gap:6px}
+.links a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;border:2px solid var(--c);min-height:36px;display:flex;align-items:center}
+.links a:hover,.links a:focus-visible{background:var(--c);color:var(--bg);outline:none}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.primary{background:var(--green);color:#fff}
+.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+#fill{font-weight:800;font-size:14.5px;color:var(--mute);margin-left:auto}
+@media(max-width:900px){.bar{position:static}}
+
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+.head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.tip{color:var(--mute);font-size:15px;margin:0 0 12px}
+.sent{background:var(--card);border-left:5px solid var(--c);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:8px;font:17px/2.1 Lora,Georgia,serif}
+.sent .lab{display:block;font:800 12.5px/1.4 Nunito,sans-serif;color:var(--c);margin-bottom:2px}
+.blk{border:2px dashed var(--cb);border-radius:14px;padding:10px 10px 2px;margin-bottom:12px}
+.blk>b{display:block;font-size:14px;color:var(--c);margin:0 0 6px 4px}
+input.g{font:16px/1.3 Nunito,sans-serif;color:var(--c);font-weight:700;background:var(--bg);border:0;border-bottom:2px solid var(--c);border-radius:6px 6px 0 0;padding:3px 6px;max-width:100%;vertical-align:baseline}
+input.g::placeholder{color:var(--mute);font-weight:600;font-style:italic;opacity:.85}
+input.g:focus{outline:2px solid var(--c);outline-offset:1px}
+
+.box{background:var(--card);border-radius:14px;padding:14px 16px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.words h3{font-size:15px;color:var(--c);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--cb);color:var(--c);font-weight:700;font-size:14.5px;padding:3px 10px;border-radius:99px}
+
+#out{display:none}
+#out.show{display:block}
+.essay{background:var(--card);border-radius:14px;padding:18px 20px;font:17px/1.75 Lora,Georgia,serif;max-width:760px}
+.essay h3{font:800 14px Nunito,sans-serif;color:var(--green);margin:14px 0 4px}
+.essay h3:first-child{margin-top:0}
+.essay p{margin:0}
+.essay .gap{background:var(--orangebg);color:var(--orange);border-radius:4px;padding:0 4px;font-family:Nunito,sans-serif;font-weight:800}
+#msg{font-weight:700;color:var(--green);font-size:15px}
+footer{padding:20px 0 40px;color:var(--mute);font-size:14px}
+@media print{.bar,#out,.btns{display:none}header{background:#fff;color:#000}header p,.how span{color:#000}input.g{border-bottom:1px solid #000;color:#000}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+ <h1>Schreibgerüst Gedichtinterpretation</h1>
+ <p>Feste Sätze für jeden Teil. Lern die Sätze auswendig, dann musst du in der Arbeit nur noch die Lücken füllen. Kurze, einfache Sätze sind völlig in Ordnung, denn vollständig bringt mehr Punkte als schön.</p>
+ <div class="how"><span>1 · Notizen machen</span><span>2 · Lücken füllen</span><span>3 · Sätze abschreiben</span></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+ <div class="btns">
+  <button class="primary" id="show" type="button">Fertigen Text anzeigen</button>
+  <button class="ghost" id="ex" type="button">Beispiel einfüllen (Heidenröslein)</button>
+  <button class="ghost" id="clear" type="button">Alles leeren</button>
+  <span id="fill"></span>
+ </div>
+ <div class="links scroll" id="links"></div>
+</div></div>
+
+<main id="form"></main>
+
+<section class="orange"><div class="wrap">
+ <div class="head"><h2>Wortkasten</h2></div>
+ <p class="tip">Wenn dir für „Dadurch wirkt …“ kein Wort einfällt, nimm eins von hier.</p>
+ <div class="box words">
+  <div class="green"><h3>Wirkung: positiv / ruhig</h3><div class="chips"><span>ruhig</span><span>harmonisch</span><span>fröhlich</span><span>lebendig</span><span>zärtlich</span><span>feierlich</span><span>friedlich</span><span>liedhaft</span></div></div>
+  <div class="pink"><h3>Wirkung: negativ / unruhig</h3><div class="chips"><span>traurig</span><span>bedrohlich</span><span>einsam</span><span>verzweifelt</span><span>unruhig</span><span>kalt</span><span>hart</span><span>gewaltsam</span></div></div>
+  <div class="blue"><h3>Verben statt „zeigt“</h3><div class="chips"><span>verdeutlicht</span><span>betont</span><span>verstärkt</span><span>unterstreicht</span><span>hebt hervor</span><span>macht deutlich</span></div></div>
+  <div class="violet"><h3>Übergänge</h3><div class="chips"><span>Außerdem</span><span>Auffällig ist auch</span><span>Im Gegensatz dazu</span><span>Dazu passt</span><span>Zum Beispiel</span><span>Insgesamt</span></div></div>
+ </div>
+</div></section>
+
+<section id="out" class="green"><div class="wrap">
+ <div class="head"><h2>Dein fertiger Text</h2></div>
+ <p class="tip">Orange markiert sind Lücken, die noch fehlen. Lies den Text einmal laut durch: Klingt jeder Satz vollständig?</p>
+ <div class="btns" style="margin-bottom:12px"><button class="primary" id="copy" type="button">Text kopieren</button><span id="msg" role="status"></span></div>
+ <div class="essay" id="essay"></div>
+</div></section>
+
+<footer><div class="wrap">Schreibgerüst zum Lernzettel Gedichtinterpretation · Deine Eingaben werden nur in diesem Browser gespeichert.</div></footer>
+
+<script>
+{
+const f=(k,p,e)=>({k,p,e});
+const lang=(i,v,m,z,w1,w2)=>({blk:'Stelle '+i,s:[
+ {l:'Was? Wo?',p:['In Vers ',f('l'+i+'v','Vers',v),' findet sich ',f('l'+i+'m','ein/eine + Stilmittel',m),': „',f('l'+i+'z','Zitat',z),'“.']},
+ {l:'Wirkung',p:['Dadurch wirkt ',f('l'+i+'w','was wirkt wie?',w1),'.']},
+ {l:'Bedeutung',p:['Das zeigt, dass ',f('l'+i+'b','was bedeutet das?',w2),'.']}]});
+const S=[
+ {id:'einleitung',t:'Einleitung',c:'pink',tip:'Immer gleich. Diese drei Sätze kannst du komplett auswendig lernen.',s:[
+  {l:'Titel, Autor, Jahr',p:['Das Gedicht „',f('titel','Titel','Heidenröslein'),'“ von ',f('autor','Autor/in','Johann Wolfgang von Goethe'),' ist ',f('jahr','Jahr','1771'),' entstanden.']},
+  {l:'Thema',p:['Es handelt von ',f('thema','worum geht es, kurz?','einem Jungen, der eine Rose gegen ihren Willen bricht'),'.']},
+  {l:'Deutung (Vermutung)',p:['Beim ersten Lesen entsteht der Eindruck, dass ',f('eindruck','deine Vermutung','es eigentlich um Gewalt gegen ein Mädchen geht'),'.']}]},
+ {id:'inhalt',t:'Inhalt',c:'blue',tip:'Einfach erzählen, was passiert. Im Präsens, pro Strophe ein Satz. Hat das Gedicht mehr Strophen, nimm „In der dritten/vierten Strophe …“.',s:[
+  {l:'Strophe 1',p:['In der ersten Strophe ',f('s1','was passiert?','sieht ein Junge eine junge, schöne Rose und freut sich'),'.']},
+  {l:'Strophe 2',p:['In der zweiten Strophe ',f('s2','was passiert?','droht er, sie zu brechen, und die Rose warnt ihn, dass sie ihn sticht'),'.']},
+  {l:'Letzte Strophe',p:['In der letzten Strophe ',f('s3','was passiert?','bricht er die Rose trotzdem, und ihre Gegenwehr hilft ihr nicht'),'.']}]},
+ {id:'sprechsituation',t:'Sprechsituation',c:'violet',tip:'Wer spricht? Gibt es ein „ich“, ist es ein lyrisches Ich. Erzählt jemand eine Geschichte über andere, ist es ein Erzähler.',s:[
+  {l:'Sprecher',p:['Im Gedicht spricht ',f('sprecher','ein lyrisches Ich / ein Erzähler','ein Erzähler, der eine kleine Geschichte erzählt'),'.']},
+  {l:'Adressat',p:['Es richtet sich an ',f('adr','wen? / niemand Bestimmten','niemand Bestimmten, aber der Junge und die Rose sprechen selbst (V. 8, V. 10)'),'.']},
+  {l:'Stimmung am Anfang',p:['Am Anfang ist die Stimmung ',f('st1','Stimmung','fröhlich'),', das sieht man an „',f('z1','Zitat','Sah’s mit vielen Freuden'),'“ (V. ',f('v1','Vers','5'),').']},
+  {l:'Stimmung später',p:['Später wird sie ',f('st2','Stimmung','bedrohlich und traurig'),', zum Beispiel in Vers ',f('v2','Vers','15'),'.']}]},
+ {id:'form',t:'Form',c:'orange',tip:'Zählen, Reimbuchstaben, Betonung. Nach jedem Merkmal kommt ein Satz zur Wirkung.',s:[
+  {l:'Strophen und Verse',p:['Das Gedicht besteht aus ',f('nstr','Anzahl','drei'),' Strophen mit je ',f('nvers','Anzahl','sieben'),' Versen.']},
+  {l:'Reimschema',p:['Das Reimschema ist ',f('reim','z. B. ein Kreuzreim (abab)','in jeder Strophe ababbcb'),'. Das wirkt ',f('reimw','Wirkung','gleichmäßig und liedhaft'),'.']},
+  {l:'Metrum',p:['Das Metrum ist ein ',f('metrum','Jambus / Trochäus / …','Trochäus'),', zum Beispiel „',f('mbsp','Vers mit Betonung','SAH ein KNAB ein RÖSlein STEHN'),'“ (V. ',f('mv','Vers','1'),').']},
+  {l:'Wirkung Metrum',p:['Es wirkt ',f('metw','Wirkung','eindringlich und kraftvoll'),'. Das passt zum Inhalt, weil ',f('metp','warum?','der Junge sehr bestimmt und rücksichtslos handelt'),'.']},
+  {l:'Besonderheit (optional)',p:['Auffällig ist außerdem ',f('fx','z. B. ein Refrain','der Refrain am Ende jeder Strophe'),'. Dadurch ',f('fxw','Wirkung','klingt das Gedicht wie ein Volkslied'),'.']}]},
+ {id:'sprache',t:'Sprache',c:'green',tip:'Der wichtigste Teil. Immer dieselben drei Sätze, 3- bis 5-mal wiederholt. Die Wirkung nie weglassen!',b:[
+  lang(1,'10','eine Personifikation','Röslein sprach: Ich steche dich','die Rose wie ein Mensch','sie einen eigenen Willen hat, der aber nicht beachtet wird'),
+  lang(2,'15','ein auffälliges Adjektiv','Und der wilde Knabe brach','der Junge gefährlich und rücksichtslos','er nur an sich und sein Verlangen denkt'),
+  lang(3,'6','eine Alliteration','Röslein rot','das Gedicht wie ein harmloses Kinderlied','das Grausame hinter einem schönen Klang versteckt wird')]},
+ {id:'epoche',t:'Epoche',c:'orange',tip:'Epoche über das Jahr bestimmen, dann ein Merkmal nennen und mit einem Zitat belegen.',s:[
+  {l:'Zuordnung',p:['Das Gedicht lässt sich der Epoche ',f('ep','Epoche','Sturm und Drang'),' zuordnen, weil ',f('epg','Jahr oder Merkmal','es 1771 entstanden ist'),'.']},
+  {l:'Merkmal',p:['Ein typisches Merkmal dieser Epoche ist ',f('epm','Merkmal','die Darstellung starker, ungezügelter Gefühle'),'.']},
+  {l:'Beleg',p:['Das sieht man im Gedicht an „',f('epz','Zitat','Und der wilde Knabe brach'),'“ (V. ',f('epv','Vers','15'),').']}]},
+ {id:'schluss',t:'Schluss',c:'pink',tip:'Nichts Neues mehr, nur zusammenfassen. Eigene Meinung nur, wenn die Aufgabe danach fragt.',s:[
+  {l:'Zusammenfassung',p:['Zusammenfassend lässt sich sagen, dass ',f('zf','worum geht es insgesamt?','das Gedicht von Gewalt gegen jemanden erzählt, der sich nicht wehren kann'),'.']},
+  {l:'Form + Sprache',p:['Form und Sprache unterstützen das, weil ',f('fs','warum?','der liedhafte Klang im Gegensatz zum grausamen Inhalt steht'),'.']},
+  {l:'Kernaussage',p:['Die Kernaussage des Gedichts ist, dass ',f('kern','was will das Gedicht sagen?','man niemandem etwas gegen seinen Willen antun darf'),'.']}]}
+];
+
+const KEY='schreibgeruest-gedicht-v1';
+let V={};try{V=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){V={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fields=[];
+const sentHtml=s=>`<div class="sent"><span class="lab">${s.l}</span>${s.p.map(x=>typeof x==='string'?esc(x):(fields.push(x),`<input class="g" id="i-${x.k}" data-k="${x.k}" placeholder="${esc(x.p)}" aria-label="${esc(x.p)}" autocomplete="off">`)).join('')}</div>`;
+document.getElementById('form').innerHTML=S.map(sec=>`<section id="${sec.id}" class="${sec.c}"><div class="wrap">
+ <div class="head"><h2>${sec.t}</h2></div><p class="tip">${sec.tip}</p>
+ ${sec.s?sec.s.map(sentHtml).join(''):sec.b.map(b=>`<div class="blk"><b>${b.blk}</b>${b.s.map(sentHtml).join('')}</div>`).join('')+'<p class="tip">Mehr Stellen? Einfach denselben Block im Heft noch einmal schreiben, mit „Außerdem …“ davor.</p>'}
+</div></section>`).join('');
+document.getElementById('links').innerHTML=S.map(s=>`<a href="#${s.id}" style="--c:var(--${s.c})">${s.t}</a>`).join('');
+
+const inputs=[...document.querySelectorAll('input.g')];
+const fit=el=>{el.size=Math.max(4,Math.min(64,(el.value||el.placeholder).length+1))};
+const count=()=>{const n=inputs.filter(i=>i.value.trim()).length;document.getElementById('fill').textContent=`${n} von ${inputs.length} Lücken ausgefüllt`};
+inputs.forEach(el=>{el.value=V[el.dataset.k]||'';fit(el);el.addEventListener('input',()=>{V[el.dataset.k]=el.value;save();fit(el);count();if(out.classList.contains('show'))compose()})});
+count();
+
+const out=document.getElementById('out'),essay=document.getElementById('essay'),msg=document.getElementById('msg');
+const sentText=(s,html)=>s.p.map(x=>{if(typeof x==='string')return html?esc(x):x;const v=(V[x.k]||'').trim();return v?(html?esc(v):v):(html?'<span class="gap">___</span>':'___')}).join('');
+const secSents=sec=>sec.s?sec.s:sec.b.flatMap(b=>b.s);
+function compose(){essay.innerHTML=S.map(sec=>`<h3>${sec.t}</h3><p>${secSents(sec).map(s=>sentText(s,true)).join(' ')}</p>`).join('')}
+document.getElementById('show').addEventListener('click',()=>{compose();out.classList.add('show');out.scrollIntoView({block:'start'})});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const txt=S.map(sec=>sec.t+'\n'+secSents(sec).map(s=>sentText(s,false)).join(' ')).join('\n\n');
+ try{await navigator.clipboard.writeText(txt);msg.textContent='Kopiert.'}catch(e){msg.textContent='Kopieren ging nicht. Markiere den Text und kopiere ihn von Hand.'}
+});
+document.getElementById('ex').addEventListener('click',()=>{fields.forEach(x=>{V[x.k]=x.e});save();inputs.forEach(el=>{el.value=V[el.dataset.k]||'';fit(el)});count();if(out.classList.contains('show'))compose()});
+const clr=document.getElementById('clear');let armed=null;
+clr.addEventListener('click',()=>{
+ if(!armed){clr.textContent='Wirklich alles leeren?';armed=setTimeout(()=>{clr.textContent='Alles leeren';armed=null},3000);return}
+ clearTimeout(armed);armed=null;clr.textContent='Alles leeren';
+ V={};save();inputs.forEach(el=>{el.value='';fit(el)});count();if(out.classList.contains('show'))compose();
+});
+}
+</script>
+</body>
+</html>
